@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ementa — Nani Bistrot, Porto</title>
+<meta name="description" content="Ementa do Nani Bistrot — cozinha arménia e georgiana no Porto: khinkali, khachapuri, khorovats, vinhos do Cáucaso.">
+<meta name="theme-color" content="#0E5751">
+<link rel="icon" href="/photos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    /* Brand */
+    --teal:#0E5751;
+    --teal-deep:#0A463F;
+    --coral:#EE8C75;
+    --coral-soft:#F4B5A2;
+    --cream:#F5EDE0;
+    --paper:#FBF7F0;
+    --ink:#1B1B1B;
+    --muted:#6B6B6B;
+    --line:#E5DFD0;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; padding:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', system-ui, -apple-system, sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .nani-wrap{max-width:var(--max); margin:0 auto; padding:0 32px}
+
+  /* ============ HEADER (brand block) ============ */
+  .nani-hero{
+    background:var(--teal);
+    color:var(--cream);
+    padding:24px 0 32px;
+  }
+  .nani-hero-top{
+    max-width:var(--max); margin:0 auto; padding:0 32px;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    flex-wrap:nowrap !important;
+    gap:24px;
+  }
+  .nani-hero-info{
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--coral-soft);
+    display:flex; gap:18px; align-items:center;
+  }
+  .nani-hero-info .nani-dot{width:4px;height:4px;border-radius:50%;background:var(--coral)}
+  /* nuclear-level resets so no theme/Elementor styling can force this into a square/circle */
+  .nani-lang{
+    display:inline-flex !important;
+    width:auto !important; height:auto !important;
+    min-width:0 !important; min-height:0 !important;
+    max-width:none !important; max-height:none !important;
+    aspect-ratio:auto !important;
+    flex:0 0 auto !important;
+    align-self:center !important;
+    box-sizing:border-box !important;
+    border:1px solid var(--coral) !important;
+    border-radius:999px !important;
+    overflow:hidden !important;
+    font-size:12px !important;
+    letter-spacing:.14em !important;
+    text-transform:uppercase !important;
+    line-height:1 !important;
+    padding:0 !important;
+    margin:0 !important;
+    background:transparent !important;
+  }
+  .nani-lang button{
+    background:transparent !important;
+    border:0 !important;
+    padding:7px 14px !important;
+    margin:0 !important;
+    cursor:pointer !important;
+    color:var(--coral) !important;
+    font-family:inherit !important;
+    font-weight:500 !important;
+    letter-spacing:inherit !important;
+    font-size:12px !important;
+    line-height:1.2 !important;
+    width:auto !important; height:auto !important;
+    min-width:0 !important; min-height:0 !important;
+    max-width:none !important; max-height:none !important;
+    aspect-ratio:auto !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    display:inline-block !important;
+    vertical-align:middle !important;
+    text-transform:inherit !important;
+    text-shadow:none !important;
+  }
+  .nani-lang button.active{background:var(--coral) !important; color:var(--teal-deep) !important}
+
+  .nani-hero-logo{
+    text-align:center; padding:20px 0 8px;
+  }
+  .nani-hero-logo img{
+    width:min(180px, 42%); height:auto; display:inline-block;
+  }
+  .nani-hero-tagline{
+    text-align:center; font-size:12px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--coral); margin-top:6px;
+  }
+
+  /* ============ STICKY NAV ============ */
+  .catnav{
+    position:sticky; top:0; z-index:10;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .catnav-inner{
+    max-width:var(--max); margin:0 auto; padding:0 32px;
+    display:flex; gap:28px; overflow-x:auto;
+    scrollbar-width:none;
+    white-space:nowrap;
+  }
+  .catnav-inner::-webkit-scrollbar{display:none}
+  .catnav a{
+    display:inline-block; padding:16px 0;
+    color:var(--teal); text-decoration:none;
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    font-weight:500;
+    border-bottom:2px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  .catnav a:hover{border-color:var(--coral); color:var(--coral)}
+
+  /* ============ SECTIONS ============ */
+  section.course{
+    padding:64px 0 24px;
+  }
+  section.course + section.course{
+    border-top:1px solid var(--line);
+  }
+  .course-head{
+    text-align:center; margin-bottom:48px;
+  }
+  .course-title{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:clamp(28px, 4vw, 40px);
+    color:var(--teal);
+    margin:0;
+    letter-spacing:-.01em;
+  }
+  .course-sub{
+    font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--coral); margin-top:8px; font-weight:500;
+  }
+  /* coral underline */
+  .course-title::after{
+    content:""; display:block;
+    width:48px; height:2px; background:var(--coral);
+    margin:18px auto 0;
+  }
+
+  /* DISH GRID — большие карточки с фото сверху */
+  .dishes{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:36px 28px;
+  }
+  .dish{
+    display:flex; flex-direction:column;
+  }
+  /* photo wrapper for overlays */
+  .ph-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:16px;
+    background:var(--cream);
+    isolation:isolate;
+  }
+  .ph{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    position:relative; z-index:1;
+    /* unify the photos: slight desaturation + warmth + contrast pop */
+    filter:saturate(0.92) contrast(1.07) brightness(1.02);
+    transition:transform .5s ease, filter .35s ease;
+  }
+  /* visible vignette + brand-tinted overlay — renders on TOP of img */
+  .ph-wrap::after{
+    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:
+      linear-gradient(180deg, transparent 50%, rgba(10,70,63,.42) 100%),
+      linear-gradient(135deg, rgba(238,140,117,.10), transparent 45%);
+  }
+  /* coral inner ring — definition */
+  .ph-wrap::before{
+    content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    border:1px solid rgba(238,140,117,.28);
+    border-radius:inherit;
+  }
+  /* on hover: photo pops forward — lighter overlay + bigger scale */
+  .dish:hover .ph{transform:scale(1.04); filter:saturate(1.0) contrast(1.06) brightness(1.04)}
+  .dish:hover .ph-wrap::after{
+    background:
+      linear-gradient(180deg, transparent 60%, rgba(10,70,63,.22) 100%),
+      linear-gradient(135deg, rgba(238,140,117,.06), transparent 45%);
+  }
+  .ph-wrap::after{transition:background .35s ease}
+  .ph.empty{
+    width:100%; height:100%;
+    background:
+      repeating-linear-gradient(45deg, var(--cream), var(--cream) 8px, var(--paper) 8px, var(--paper) 16px);
+    filter:none;
+  }
+  .dish-text{display:flex; flex-direction:column; gap:8px}
+  .dname-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:12px;
+  }
+  .dname{
+    font-size:18px; font-weight:600; color:var(--ink);
+    margin:0; line-height:1.25; flex:1 1 auto;
+  }
+  .dprice{
+    font-size:17px; font-weight:600; color:var(--coral);
+    white-space:nowrap;
+  }
+  .dprice small{font-size:12px; font-weight:500; color:var(--muted); margin-left:4px; letter-spacing:.04em}
+  .ddesc{
+    color:var(--muted); font-size:14px; line-height:1.5;
+    margin:0;
+  }
+
+  .course-note{
+    margin:28px auto 0; max-width:640px; text-align:center;
+    font-size:13px; color:var(--muted); line-height:1.5;
+    padding-top:20px; border-top:1px solid var(--line);
+  }
+  .course-note b{display:inline-block; margin-left:10px; color:var(--coral); font-weight:600}
+
+  /* ============ FOOTER (brand block) ============ */
+  footer{
+    background:var(--teal);
+    color:var(--cream);
+    padding:56px 32px 36px;
+    margin-top:64px;
+    text-align:center;
+  }
+  footer .footer-mark{
+    font-size:13px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--coral); margin-bottom:18px;
+  }
+  footer .footer-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:24px; max-width:780px; margin:0 auto 24px;
+    text-align:center;
+  }
+  footer .footer-grid h4{
+    margin:0 0 6px; font-size:11px; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--coral-soft); font-weight:500;
+  }
+  footer .footer-grid p{margin:0; font-size:14px; color:var(--cream)}
+  footer a{color:var(--cream); text-decoration:underline; text-decoration-color:var(--coral)}
+  footer .footer-cta{margin:8px 0 28px; text-align:center}
+  footer .footer-reserve{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 30px;
+    background:var(--coral); color:var(--teal-deep) !important;
+    text-decoration:none !important;
+    font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
+    border-radius:999px;
+    transition:background .2s, transform .2s;
+  }
+  footer .footer-reserve:hover{background:var(--coral-soft); transform:translateY(-1px)}
+  footer .copyright{
+    margin-top:28px; padding-top:24px;
+    border-top:1px solid rgba(245,237,224,.15);
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--coral-soft);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  /* Tablet: 2 columns */
+  @media (max-width:960px){
+    .dishes{grid-template-columns:repeat(2, 1fr); gap:32px 24px}
+  }
+  /* Mobile: 1 column, photo still full-width and large */
+  @media (max-width:640px){
+    .nani-hero-top{flex-direction:column; gap:14px}
+    .dishes{grid-template-columns:1fr; gap:28px}
+    .ph-wrap{aspect-ratio:3/2; border-radius:14px}
+    .dname{font-size:17px}
+    .nani-wrap, .catnav-inner, .nani-hero-top{padding-left:20px; padding-right:20px}
+    section.course{padding:48px 0 16px}
+    .course-head{margin-bottom:32px}
+    footer .footer-grid{grid-template-columns:1fr; gap:20px}
+  }
+
+  /* lang toggle */
+  [data-lang="pt"] .en{display:none}
+  [data-lang="en"] .pt{display:none}
+
+  /* ============ HOW-TO BANNER ============ */
+  .howto-banner{
+    margin:48px 0 8px;
+    background:var(--teal);
+    color:var(--cream);
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    border:0;
+    width:100%;
+    text-align:left;
+    font:inherit;
+    display:grid;
+    grid-template-columns:140px 1fr auto;
+    align-items:center;
+    gap:28px;
+    padding:24px 28px 24px 24px;
+    transition:transform .2s ease, box-shadow .25s ease;
+    position:relative;
+    outline:0;
+  }
+  .howto-banner:focus-visible{box-shadow:0 0 0 3px var(--coral)}
+  .howto-banner:hover{transform:translateY(-2px); box-shadow:0 14px 32px -16px rgba(14,87,81,.5)}
+  .howto-icon{
+    width:110px; height:110px; border-radius:14px;
+    background:var(--coral);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--teal-deep);
+    font-size:54px; line-height:1;
+  }
+  .howto-text .howto-eyebrow{
+    font-size:11px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--coral); font-weight:500; margin-bottom:6px;
+  }
+  .howto-text .howto-title{
+    font-size:24px !important; font-weight:600 !important; line-height:1.2 !important; margin:0 0 4px !important;
+    color:var(--cream) !important; display:block !important; visibility:visible !important;
+    font-family:'Inter', sans-serif !important;
+  }
+  .howto-text .howto-sub{
+    font-size:14px; color:var(--coral-soft); line-height:1.45;
+  }
+  .howto-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--coral); font-weight:600;
+  }
+  .howto-cta .howto-arrow{
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--coral);
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:background .2s, color .2s, transform .25s;
+  }
+  .howto-banner:hover .howto-cta .howto-arrow{background:var(--coral); color:var(--teal-deep); transform:translateX(4px)}
+
+  @media (max-width:780px){
+    .howto-banner{grid-template-columns:80px 1fr; gap:18px; padding:18px}
+    .howto-icon{width:80px; height:80px; font-size:38px; border-radius:12px}
+    .howto-text .howto-title{font-size:18px !important}
+    .howto-cta{display:none}
+  }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:100;
+    background:rgba(14,87,81,.78);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    display:none; align-items:flex-start; justify-content:center;
+    padding:40px 16px;
+    overflow-y:auto;
+  }
+  .modal-backdrop.open{display:flex; animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:var(--paper); color:var(--ink);
+    width:100%; max-width:960px;
+    border-radius:20px; overflow:hidden;
+    position:relative;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.4);
+    animation:slideup .35s cubic-bezier(.2,.7,.2,1);
+  }
+  @keyframes slideup{from{transform:translateY(20px); opacity:.6} to{transform:none; opacity:1}}
+  .modal-head{
+    background:var(--teal); color:var(--cream);
+    padding:36px 36px 28px; text-align:center;
+    position:relative;
+  }
+  .modal-head .modal-eyebrow{
+    font-size:11px; letter-spacing:.36em; text-transform:uppercase;
+    color:var(--coral); font-weight:500;
+  }
+  .modal-head h2{
+    font-size:clamp(26px, 4vw, 36px);
+    font-weight:600; margin:6px 0 8px; color:var(--cream);
+    letter-spacing:-.01em;
+  }
+  .modal-head p{
+    font-size:14px; color:var(--coral-soft); margin:0;
+    max-width:480px; margin:0 auto;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px;
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(245,237,224,.12); border:0; cursor:pointer;
+    color:var(--cream); font-size:18px; line-height:1;
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:background .2s;
+  }
+  .modal-close:hover{background:var(--coral); color:var(--teal-deep)}
+
+  .modal-body{padding:28px 36px 40px}
+  .steps{display:flex; flex-direction:column; gap:32px}
+  .step{
+    display:block;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:0; padding-bottom:0}
+  /* big landscape illustration banner */
+  .step-img{
+    position:relative;
+    width:100%;
+    aspect-ratio:1.83/1;     /* matches illustration ratio (~2600x1418) */
+    border-radius:14px;
+    background:var(--teal);
+    overflow:hidden;
+    margin-bottom:18px;
+    isolation:isolate;
+  }
+  .step-img img{
+    width:100%; height:100%;
+    object-fit:cover; display:block;
+  }
+  .step-img .nani-num{
+    position:absolute; top:16px; left:16px; z-index:3;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--coral); color:var(--teal-deep);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:18px;
+    box-shadow:0 8px 20px -6px rgba(0,0,0,.35);
+  }
+  .step-img.empty::after{
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg, rgba(245,237,224,.06), rgba(245,237,224,.06) 8px, transparent 8px, transparent 18px);
+  }
+  .step-img.empty::before{
+    content:"image goes here";
+    position:absolute; inset:0; z-index:1;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--coral-soft); font-size:12px; letter-spacing:.28em;
+    text-transform:uppercase;
+  }
+  .step h4{
+    margin:0 0 6px; font-size:24px; font-weight:600;
+    color:var(--teal); letter-spacing:-.005em;
+  }
+  .step p{
+    margin:0; font-size:14px; line-height:1.55; color:var(--muted);
+  }
+  .modal-footnote{
+    margin-top:32px; padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:13px; color:var(--muted); text-align:center;
+    font-style:italic;
+  }
+
+  @media (max-width:640px){
+    .modal-head{padding:30px 22px 22px}
+    .modal-body{padding:22px 18px 28px}
+    .steps{gap:24px}
+    .step{padding-bottom:22px}
+    .step-img{border-radius:10px; margin-bottom:14px}
+    .step-img .nani-num{width:34px; height:34px; font-size:14px; top:10px; left:10px}
+    .step h4{font-size:19px}
+    .step p{font-size:13.5px}
+  }
+
+  body.modal-open{overflow:hidden}
+
+  .course-note{margin:28px auto 0; max-width:640px; text-align:center; font-size:13px; color:var(--muted); line-height:1.5; padding-top:20px; border-top:1px solid var(--line)}
+  .course-note b{display:inline-block; margin-left:10px; color:var(--coral); font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="nani-hero">
+  <div class="nani-hero-top">
+    <div class="nani-hero-info"><span data-f="contact.address"></span></div>
+    <div class="nani-lang" role="tablist" aria-label="Language">
+      <button data-set="pt" class="active" aria-pressed="true">PT</button>
+      <button data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="nani-hero-logo"><a href="/" aria-label="Nani Bistrot — página inicial"><img src="/photos/logo.png" alt="Nani Bistrot" /></a></div>
+  <div class="nani-hero-tagline"><span class="pt" data-f="site.tagline_pt"></span><span class="en" data-f="site.tagline_en"></span></div>
+</header>
+
+<nav class="catnav" aria-label="Menu sections"><div class="catnav-inner" id="catnav"></div></nav>
+
+<main class="nani-wrap" id="menuRoot"></main>
+
+<div class="modal-backdrop" id="howto-khinkali" role="dialog" aria-modal="true" aria-labelledby="howto-title" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+      <div class="modal-eyebrow"><span class="pt">Guia da casa</span><span class="en">House guide</span></div>
+      <h2 id="howto-title"><span class="pt">Como comer Khinkali</span><span class="en">How to eat Khinkali</span></h2>
+      <p><span class="pt">Pequeno ritual georgiano em 4 passos. Faça como se tivesse nascido em Tbilisi.</span><span class="en">A small Georgian ritual in 4 steps. Do it like you were born in Tbilisi.</span></p>
+    </div>
+    <div class="modal-body">
+      <div class="steps" id="steps"></div>
+      <div class="modal-footnote"><span class="pt">გაიხარეთ! · Բարի ախորժակ! — saúde &amp; bom apetite</span><span class="en">გაიხარეთ! · Բարի ախորժակ! — cheers &amp; bon appétit</span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-mark">Nani Bistrot</div>
+  <div class="footer-grid">
+    <div><h4><span class="pt">Morada</span><span class="en">Address</span></h4><p data-f="contact.address"></p></div>
+    <div><h4><span class="pt">Reservas</span><span class="en">Reservations</span></h4><p><a data-tel></a><br><a data-mail></a></p></div>
+    <div><h4>Instagram</h4><p><a data-ig target="_blank" rel="noopener">@<span class="ig-h"></span></a></p></div>
+  </div>
+  <div class="footer-cta"><a class="footer-reserve" data-thefork target="_blank" rel="noopener"><span class="pt">Reservar Mesa</span><span class="en">Reserve a Table</span> <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="copyright">© <span data-f="site.year"></span> Nani Porto · <span class="pt" data-f="site.tagline_pt"></span><span class="en" data-f="site.tagline_en"></span></div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement, btns=document.querySelectorAll('.nani-lang button');
+  function set(l){ root.setAttribute('data-lang',l); btns.forEach(b=>{const a=b.dataset.set===l; b.classList.toggle('active',a); b.setAttribute('aria-pressed',a)}); try{localStorage.setItem('nani_lang',l)}catch(e){} }
+  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.set)));
+  try{ if(localStorage.getItem('nani_lang')==='en') set('en'); }catch(e){}
+})();
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const pe=(pt,en)=>(pt===en||!en)?esc(pt):`<span class="pt">${esc(pt)}</span><span class="en">${esc(en)}</span>`;
+
+function dish(d){
+  const photo=d.photo?`<div class="ph-wrap"><img class="ph" loading="lazy" src="/${esc(d.photo)}" alt="${esc(d.name_pt)}"></div>`:`<div class="ph-wrap"><div class="ph empty" aria-hidden="true"></div></div>`;
+  const tag=d.tag_pt?` <small style="font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-left:6px">${pe(d.tag_pt,d.tag_en)}</small>`:'';
+  const desc=(d.desc_pt||d.desc_en)?`<p class="ddesc">${pe(d.desc_pt,d.desc_en)}</p>`:'';
+  return `<article class="dish">${photo}<div class="dish-text"><div class="dname-row"><h3 class="dname">${pe(d.name_pt,d.name_en)}${tag}</h3><span class="dprice">${esc(d.price)}</span></div>${desc}</div></article>`;
+}
+function section(s, isKhinkali){
+  const note=s.note_pt?`<p class="course-note">${pe(s.note_pt,s.note_en)}<b>${esc(s.note_price)}</b></p>`:'';
+  const banner=isKhinkali?`<div class="howto-banner" role="button" tabindex="0" data-open="howto-khinkali" aria-haspopup="dialog">
+      <div class="howto-icon" aria-hidden="true">&#x1F95F;</div>
+      <div class="howto-text"><div class="howto-eyebrow"><span class="pt">Guia rápido</span><span class="en">Quick guide</span></div>
+      <h3 class="howto-title"><span class="pt">Como comer Khinkali corretamente</span><span class="en">How to eat Khinkali properly</span></h3>
+      <div class="howto-sub"><span class="pt">4 passos. Sem garfo, sem pressa, sem perder o caldo.</span><span class="en">4 steps. No fork, no rush, don't spill the broth.</span></div></div>
+      <div class="howto-cta"><span class="pt">Ler</span><span class="en">Read</span> <span class="howto-arrow" aria-hidden="true">&rarr;</span></div></div>`:'';
+  const single=s.dishes.length===1&&!s.dishes[0].photo;
+  const dishes=single
+    ?`<div class="dishes" style="display:flex;justify-content:center"><article class="dish" style="max-width:640px;text-align:center;display:block"><div class="dish-text" style="align-items:center"><div class="dname-row" style="justify-content:center;gap:14px"><h3 class="dname" style="flex:none">${pe(s.dishes[0].name_pt,s.dishes[0].name_en)}</h3><span class="dprice">${esc(s.dishes[0].price)}</span></div><p class="ddesc" style="text-align:center;margin-top:8px">${pe(s.dishes[0].desc_pt,s.dishes[0].desc_en)}</p></div></article></div>`
+    :`<div class="dishes">${s.dishes.map(dish).join('')}</div>`;
+  return `<section class="course" id="${esc(s.id)}"><div class="course-head"><h2 class="course-title">${pe(s.name_pt,s.name_en)}</h2>${s.sub_pt?`<div class="course-sub">${pe(s.sub_pt,s.sub_en)}</div>`:''}</div>${dishes}${note}${banner}</section>`;
+}
+function render(d){
+  document.querySelectorAll('[data-f]').forEach(el=>el.textContent=get(d,el.dataset.f)??'');
+  document.getElementById('catnav').innerHTML=d.menu.sections.map(s=>`<a href="#${esc(s.id)}">${pe(s.name_pt,s.name_en)}</a>`).join('');
+  document.getElementById('menuRoot').innerHTML=d.menu.sections.map(s=>section(s, s.id==='khinkali')).join('');
+  document.getElementById('steps').innerHTML=(d.khinkali_guide.steps||[]).map((st,i)=>`<div class="step"><div class="step-img"><span class="nani-num">${i+1}</span>${st.photo?`<img src="/${esc(st.photo)}" alt="" loading="lazy">`:''}</div><h4>${pe(st.title_pt,st.title_en)}</h4><p>${pe(st.text_pt,st.text_en)}</p></div>`).join('');
+  document.querySelectorAll('[data-thefork]').forEach(a=>a.href=d.contact.thefork);
+  document.querySelectorAll('[data-ig]').forEach(a=>a.href='https://instagram.com/'+d.contact.instagram);
+  document.querySelectorAll('.ig-h').forEach(e=>e.textContent=d.contact.instagram);
+  document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:'+d.contact.phone.replace(/\s+/g,''); a.textContent=d.contact.phone});
+  document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+d.contact.email; a.textContent=d.contact.email});
+  wireModal();
+}
+function wireModal(){
+  const open=id=>{const m=document.getElementById(id); if(!m)return; m.hidden=false; requestAnimationFrame(()=>m.classList.add('open')); document.body.classList.add('modal-open'); (m.querySelector('.modal-close')||{}).focus?.();};
+  const close=m=>{m.classList.remove('open'); document.body.classList.remove('modal-open'); setTimeout(()=>m.hidden=true,200);};
+  document.querySelectorAll('[data-open]').forEach(b=>{ b.addEventListener('click',()=>open(b.dataset.open)); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(b.dataset.open)}}); });
+  document.querySelectorAll('.modal-backdrop').forEach(m=>{ m.addEventListener('click',e=>{if(e.target===m)close(m)}); m.querySelectorAll('[data-close]').forEach(c=>c.addEventListener('click',()=>close(m))); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-backdrop.open').forEach(close); });
+}
+fetch('/data/site.json?v='+Date.now()).then(r=>r.json()).then(render).catch(e=>console.error('site.json load failed',e));
+</script>
+</body>
+</html>

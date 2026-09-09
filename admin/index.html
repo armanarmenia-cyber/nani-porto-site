@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nani — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#0E5751;--teal-d:#06332D;--coral:#EE8C75;--cream:#F5EDE0;--paper:#FBF7F0;--ink:#1B1B1B;--muted:#6B6B6B;--line:#E5DFD0;--ok:#2d8a2d;--err:#c04040}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,-apple-system,sans-serif;background:#F0EBE2;color:var(--ink);font-size:14px;line-height:1.5}
+  a{color:var(--teal)}
+  button{font-family:inherit}
+
+  /* login */
+  #login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--teal-d)}
+  #login form{background:var(--paper);padding:36px 32px;border-radius:12px;width:340px;max-width:92vw;text-align:center}
+  #login img{height:56px;margin:0 auto 18px}
+  #login input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin:10px 0 14px}
+  #login .err{color:var(--err);font-size:13px;min-height:1.2em;margin-bottom:8px}
+
+  /* app */
+  header{position:sticky;top:0;z-index:50;background:var(--teal);color:var(--cream);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header img{height:34px}
+  header h1{font-size:15px;font-weight:600;flex:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;background:var(--coral);color:var(--teal-d);transition:filter .15s}
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,237,224,.35)}
+  .btn.small{padding:6px 10px;font-size:12px}
+  .btn.danger{background:#e05252;color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .status{font-size:12px;opacity:.85;min-width:140px;text-align:right}
+  .status.ok{color:#8be08b}.status.err{color:#ffb4b4}
+
+  .tabs{display:flex;gap:4px;padding:10px 22px 0;background:var(--teal);overflow-x:auto}
+  .tab{padding:10px 16px;background:transparent;border:0;color:rgba(245,237,224,.7);font-weight:600;font-size:13px;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+  .tab.active{background:#F0EBE2;color:var(--teal)}
+
+  main{max-width:1100px;margin:0 auto;padding:22px}
+  .pane{display:none}.pane.active{display:block}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;overflow:hidden}
+  .card-h{background:var(--teal);color:var(--cream);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .card-h input{background:rgba(0,0,0,.18);border:0;color:var(--cream);font-weight:600;font-size:14px;padding:6px 8px;border-radius:6px;min-width:120px;flex:1}
+  .card-h .sp{flex:1}
+  .card-b{padding:12px 14px}
+  .grid{display:grid;gap:8px}
+  .g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 110px}
+  label{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+  input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;background:#fff}
+  textarea{resize:vertical;min-height:52px}
+  input:focus,textarea:focus{outline:2px solid var(--coral);outline-offset:-1px}
+  .dish{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:start}
+  .thumb{width:96px;height:96px;border-radius:8px;background:repeating-linear-gradient(45deg,#f3ede0,#f3ede0 6px,#faf6ee 6px,#faf6ee 12px);overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb span{position:absolute;inset:auto 0 0 0;background:rgba(6,51,45,.75);color:#fff;font-size:10px;text-align:center;padding:3px}
+  .actions{display:flex;flex-direction:column;gap:4px}
+  .actions button{background:#fff;border:1px solid var(--line);border-radius:5px;padding:4px 8px;cursor:pointer;font-size:12px;color:var(--muted)}
+  .actions button:hover{background:var(--line);color:var(--ink)}
+  .actions .del:hover{background:#e05252;color:#fff;border-color:#e05252}
+  .add{width:100%;padding:10px;border:1px dashed var(--coral);background:transparent;color:var(--coral);font-weight:600;border-radius:8px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .add:hover{background:rgba(238,140,117,.08)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .row.one{grid-template-columns:1fr}
+  .help{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--muted)}
+  .help b{color:var(--ink)}
+  .photo-field{display:flex;gap:10px;align-items:center}
+  .photo-field .thumb{width:72px;height:72px;flex:0 0 auto}
+  .igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .igrid .thumb{width:100%;aspect-ratio:1;height:auto}
+  .igrid .cell{position:relative}
+  .igrid .cell button{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:4px;font-size:11px;padding:2px 6px;cursor:pointer}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-d);color:var(--cream);padding:11px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:100}
+  #toast.show{opacity:1}#toast.ok{background:var(--ok)}#toast.err{background:var(--err)}
+  #overlay{position:fixed;inset:0;background:rgba(6,51,45,.6);display:none;align-items:center;justify-content:center;z-index:90;color:#fff;font-weight:600}
+  @media (max-width:760px){.g2,.g3,.row{grid-template-columns:1fr}.dish{grid-template-columns:72px 1fr}.actions{grid-column:1/-1;flex-direction:row}.igrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form onsubmit="login(event)">
+    <img src="/photos/logo.png" alt="Nani">
+    <div style="font-weight:600;color:var(--teal)">Nani Bistrot — Admin</div>
+    <input type="password" id="pw" placeholder="Palavra-passe / Пароль" autocomplete="current-password" required>
+    <div class="err" id="loginErr"></div>
+    <button class="btn" style="width:100%;justify-content:center" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <img src="/photos/logo.png" alt="">
+    <h1>Nani — Admin</h1>
+    <span class="status" id="status">carregado</span>
+    <a class="btn ghost small" href="/" target="_blank">Ver site ↗</a>
+    <button class="btn ghost small" onclick="reloadFromSite()">↻ Recarregar</button>
+    <button class="btn" id="saveBtn" onclick="publish()">💾 Publicar</button>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" data-tab="menu">Ementa</button>
+    <button class="tab" data-tab="about">Sobre</button>
+    <button class="tab" data-tab="wine">Vinhos</button>
+    <button class="tab" data-tab="contact">Contactos &amp; Horário</button>
+    <button class="tab" data-tab="ig">Instagram</button>
+    <button class="tab" data-tab="hero">Página inicial</button>
+  </nav>
+
+  <main>
+    <div class="help"><b>Como funciona:</b> edite os campos → <b>Publicar</b> → o site atualiza em ~30 segundos. Fotos: clique na miniatura para carregar (jpg/png, até 4 MB — são reduzidas automaticamente). Nada é guardado até clicar em Publicar.</div>
+
+    <section class="pane active" id="pane-menu">
+      <div id="sections"></div>
+      <button class="add" onclick="addSection()">+ Nova secção</button>
+    </section>
+
+    <section class="pane" id="pane-about">
+      <div class="card"><div class="card-b">
+        <div class="row"><div><label>Título (PT)</label><input type="text" data-p="about.title_pt"></div><div><label>Title (EN)</label><input type="text" data-p="about.title_en"></div></div>
+        <div class="row"><div><label>Subtítulo cursivo (PT)</label><input type="text" data-p="about.cursive_pt"></div><div><label>Cursive subtitle (EN)</label><input type="text" data-p="about.cursive_en"></div></div>
+        <div class="row"><div><label>Texto PT (um parágrafo por linha)</label><textarea rows="8" data-p="about.paragraphs_pt" data-lines></textarea></div><div><label>Text EN (one paragraph per line)</label><textarea rows="8" data-p="about.paragraphs_en" data-lines></textarea></div></div>
+        <div class="row"><div><label>Foto</label><div class="photo-field"><div class="thumb" data-photo="about.photo"></div><input type="text" data-p="about.photo" placeholder="photos/…"></div></div><div><label>Legenda na foto</label><input type="text" data-p="about.photo_tag"></div></div>
+      </div></div>
+    </section>
+
+    <section class="pane" id="pane-wine">
+      <div class="card"><div class="card-b">
+        <div class="row"><div><label>Título (PT)</label><input type="text" data-p="wine.title_pt"></div><div><label>Title (EN)</label><input type="text" data-p="wine.title_en"></div></div>
+        <div class="row"><div><label>Subtítulo cursivo (PT)</label><input type="text" data-p="wine.cursive_pt"></div><div><label>Cursive (EN)</label><input type="text" data-p="wine.cursive_en"></div></div>
+        <div class="row"><div><label>Texto (PT)</label><textarea rows="4" data-p="wine.quote_pt"></textarea></div><div><label>Text (EN)</label><textarea rows="4" data-p="wine.quote_en"></textarea></div></div>
+      </div></div>
+      <div id="wineRegions"></div>
+      <button class="add" onclick="addRegion()">+ Nova região / vinho</button>
+    </section>
+
+    <section class="pane" id="pane-contact">
+      <div class="card"><div class="card-b">
+        <div class="row"><div><label>Morada</label><input type="text" data-p="contact.address"></div><div><label>Link Google Maps</label><input type="text" data-p="contact.maps"></div></div>
+        <div class="row"><div><label>Nota da morada (PT)</label><input type="text" data-p="contact.address_note_pt"></div><div><label>Address note (EN)</label><input type="text" data-p="contact.address_note_en"></div></div>
+        <div class="row"><div><label>Telefone</label><input type="text" data-p="contact.phone"></div><div><label>Email</label><input type="text" data-p="contact.email"></div></div>
+        <div class="row"><div><label>Instagram (só o nome)</label><input type="text" data-p="contact.instagram"></div><div><label>Link de reservas (TheFork)</label><input type="text" data-p="contact.thefork"></div></div>
+        <div class="row"><div><label>Horário PT (uma linha por linha)</label><textarea rows="4" data-p="hours.lines_pt" data-lines></textarea></div><div><label>Hours EN (one line per line)</label><textarea rows="4" data-p="hours.lines_en" data-lines></textarea></div></div>
+        <div class="row"><div><label>Título da secção (PT)</label><input type="text" data-p="contact.title_pt"></div><div><label>Section title (EN)</label><input type="text" data-p="contact.title_en"></div></div>
+        <div class="row"><div><label>Ano no rodapé</label><input type="text" data-p="site.year"></div><div></div></div>
+      </div></div>
+    </section>
+
+    <section class="pane" id="pane-ig">
+      <div class="card"><div class="card-b">
+        <div class="row"><div><label>Subtítulo (PT)</label><input type="text" data-p="instagram.title_pt"></div><div><label>Subtitle (EN)</label><input type="text" data-p="instagram.title_en"></div></div>
+        <label>Fotos da grelha (clique numa para substituir)</label>
+        <div class="igrid" id="igGrid"></div>
+        <div style="margin-top:10px"><button class="add" onclick="addIg()">+ Adicionar foto</button></div>
+      </div></div>
+    </section>
+
+    <section class="pane" id="pane-hero">
+      <div class="card"><div class="card-b">
+        <div class="row"><div><label>Foto de fundo</label><div class="photo-field"><div class="thumb" data-photo="hero.photo"></div><input type="text" data-p="hero.photo"></div></div><div></div></div>
+        <div class="row"><div><label>Frases animadas PT (uma por linha)</label><textarea rows="5" data-p="hero.typewriter_pt" data-lines></textarea></div><div><label>Typewriter phrases EN</label><textarea rows="5" data-p="hero.typewriter_en" data-lines></textarea></div></div>
+        <div class="row"><div><label>Tagline (PT)</label><input type="text" data-p="site.tagline_pt"></div><div><label>Tagline (EN)</label><input type="text" data-p="site.tagline_en"></div></div>
+        <div class="row"><div><label>Ementa — título (PT)</label><input type="text" data-p="menu_cta.title_pt"></div><div><label>Menu — title (EN)</label><input type="text" data-p="menu_cta.title_en"></div></div>
+        <div class="row"><div><label>Ementa — cursivo (PT)</label><input type="text" data-p="menu_cta.cursive_pt"></div><div><label>Menu — cursive (EN)</label><input type="text" data-p="menu_cta.cursive_en"></div></div>
+        <div class="row"><div><label>Ementa — texto (PT)</label><textarea rows="3" data-p="menu_cta.text_pt"></textarea></div><div><label>Menu — text (EN)</label><textarea rows="3" data-p="menu_cta.text_en"></textarea></div></div>
+      </div></div>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+<div id="overlay">A enviar foto…</div>
+<div id="toast"></div>
+
+<script>
+const FN='/.netlify/functions/update-site';
+let PW='', SITE=null, dirty=false, photoTarget=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const set=(o,p,v)=>{const k=p.split('.');const last=k.pop();const t=k.reduce((a,x)=>a[x]=a[x]||{},o);t[last]=v};
+
+async function login(e){
+  e.preventDefault(); $('#loginErr').textContent='';
+  const pw=$('#pw').value;
+  try{
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,probe:true})});
+    if(!r.ok){ $('#loginErr').textContent='Palavra-passe errada'; return; }
+  }catch(err){ $('#loginErr').textContent='Sem ligação ao servidor'; return; }
+  PW=pw; sessionStorage.setItem('nani_admin_pw',pw);
+  $('#login').style.display='none'; $('#app').style.display='block';
+  await reloadFromSite();
+}
+async function reloadFromSite(){
+  if(dirty && !confirm('Há alterações não publicadas. Recarregar e perdê-las?')) return;
+  const r=await fetch('/data/site.json?v='+Date.now()); SITE=await r.json();
+  dirty=false; renderAll(); setStatus('carregado do site');
+}
+function setStatus(t,k){const s=$('#status'); s.textContent=t; s.className='status '+(k||'')}
+function markDirty(){ dirty=true; setStatus('alterações por publicar','err') }
+function toast(m,k){const t=$('#toast'); t.textContent=m; t.className='show '+(k||''); setTimeout(()=>t.className='',2600)}
+
+// ---------- render ----------
+function renderAll(){
+  document.querySelectorAll('[data-p]').forEach(el=>{
+    const v=get(SITE,el.dataset.p);
+    el.value = el.hasAttribute('data-lines') ? (v||[]).join('\n') : (v??'');
+    el.oninput=()=>{ set(SITE,el.dataset.p, el.hasAttribute('data-lines')? el.value.split('\n').map(s=>s.trim()).filter(Boolean) : el.value); markDirty(); syncThumbs(); };
+  });
+  renderSections(); renderRegions(); renderIg(); syncThumbs();
+}
+function thumbHtml(path,sel){ return `<div class="thumb" ${sel}>${path?`<img src="/${esc(path)}" alt="">`:''}<span>${path?'trocar':'+ foto'}</span></div>`; }
+function syncThumbs(){
+  document.querySelectorAll('.thumb[data-photo]').forEach(t=>{ const p=get(SITE,t.dataset.photo); t.innerHTML=(p?`<img src="/${esc(p)}" alt="">`:'')+`<span>${p?'trocar':'+ foto'}</span>`; t.onclick=()=>pickPhoto(v=>{set(SITE,t.dataset.photo,v); markDirty(); renderAll();}); });
+}
+function renderSections(){
+  const S=SITE.menu.sections;
+  $('#sections').innerHTML=S.map((s,si)=>`
+    <div class="card">
+      <div class="card-h">
+        <input value="${esc(s.name_pt)}" data-s="${si}" data-k="name_pt" placeholder="Nome PT">
+        <input value="${esc(s.name_en)}" data-s="${si}" data-k="name_en" placeholder="Name EN">
+        <input value="${esc(s.sub_pt||'')}" data-s="${si}" data-k="sub_pt" placeholder="Subtítulo PT" style="flex:1.2;font-weight:400;font-size:12px">
+        <input value="${esc(s.sub_en||'')}" data-s="${si}" data-k="sub_en" placeholder="Subtitle EN" style="flex:1.2;font-weight:400;font-size:12px">
+        <button class="btn ghost small" onclick="mvS(${si},-1)">↑</button><button class="btn ghost small" onclick="mvS(${si},1)">↓</button>
+        <button class="btn danger small" onclick="delS(${si})">✕</button>
+      </div>
+      <div class="card-b">
+        ${s.dishes.map((d,di)=>`
+        <div class="dish">
+          ${thumbHtml(d.photo,`data-dp="${si}:${di}"`)}
+          <div class="grid">
+            <div class="grid g3">
+              <div><label>Nome PT</label><input type="text" value="${esc(d.name_pt)}" data-d="${si}:${di}" data-k="name_pt"></div>
+              <div><label>Name EN</label><input type="text" value="${esc(d.name_en)}" data-d="${si}:${di}" data-k="name_en"></div>
+              <div><label>Preço</label><input type="text" value="${esc(d.price)}" data-d="${si}:${di}" data-k="price"></div>
+            </div>
+            <div class="grid g2">
+              <div><label>Descrição PT</label><textarea data-d="${si}:${di}" data-k="desc_pt">${esc(d.desc_pt)}</textarea></div>
+              <div><label>Description EN</label><textarea data-d="${si}:${di}" data-k="desc_en">${esc(d.desc_en)}</textarea></div>
+            </div>
+            <div class="grid g2">
+              <div><label>Etiqueta PT (ex. sex–dom)</label><input type="text" value="${esc(d.tag_pt||'')}" data-d="${si}:${di}" data-k="tag_pt"></div>
+              <div><label>Tag EN</label><input type="text" value="${esc(d.tag_en||'')}" data-d="${si}:${di}" data-k="tag_en"></div>
+            </div>
+          </div>
+          <div class="actions"><button onclick="mvD(${si},${di},-1)">↑</button><button onclick="mvD(${si},${di},1)">↓</button><button class="del" onclick="delD(${si},${di})">✕</button></div>
+        </div>`).join('')}
+        <div class="grid g3" style="margin:6px 0 10px">
+          <div><label>Nota no fim da secção (PT)</label><input type="text" value="${esc(s.note_pt||'')}" data-s="${si}" data-k="note_pt"></div>
+          <div><label>Note (EN)</label><input type="text" value="${esc(s.note_en||'')}" data-s="${si}" data-k="note_en"></div>
+          <div><label>Preço da nota</label><input type="text" value="${esc(s.note_price||'')}" data-s="${si}" data-k="note_price"></div>
+        </div>
+        <button class="add" onclick="addD(${si})">+ Prato</button>
+      </div>
+    </div>`).join('');
+  $('#sections').querySelectorAll('[data-s]').forEach(el=>el.oninput=()=>{S[+el.dataset.s][el.dataset.k]=el.value; if(el.dataset.k==='name_pt') S[+el.dataset.s].id=slug(el.value); markDirty();});
+  $('#sections').querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>{const [si,di]=el.dataset.d.split(':').map(Number); S[si].dishes[di][el.dataset.k]=el.value; markDirty();});
+  $('#sections').querySelectorAll('[data-dp]').forEach(t=>t.onclick=()=>{const [si,di]=t.dataset.dp.split(':').map(Number); pickPhoto(v=>{S[si].dishes[di].photo=v; markDirty(); renderSections();});});
+}
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sec';
+function addSection(){const n=prompt('Nome da secção (PT):'); if(!n)return; SITE.menu.sections.push({id:slug(n),name_pt:n,name_en:n,sub_pt:'',sub_en:'',note_pt:'',note_en:'',note_price:'',dishes:[]}); markDirty(); renderSections();}
+function delS(i){ if(confirm('Apagar a secção inteira?')){SITE.menu.sections.splice(i,1); markDirty(); renderSections();} }
+function mvS(i,d){const a=SITE.menu.sections,j=i+d; if(j<0||j>=a.length)return; [a[i],a[j]]=[a[j],a[i]]; markDirty(); renderSections();}
+function addD(si){SITE.menu.sections[si].dishes.push({name_pt:'',name_en:'',desc_pt:'',desc_en:'',tag_pt:'',tag_en:'',price:'0 €',photo:''}); markDirty(); renderSections();}
+function delD(si,di){ if(confirm('Apagar este prato?')){SITE.menu.sections[si].dishes.splice(di,1); markDirty(); renderSections();} }
+function mvD(si,di,d){const a=SITE.menu.sections[si].dishes,j=di+d; if(j<0||j>=a.length)return; [a[di],a[j]]=[a[j],a[di]]; markDirty(); renderSections();}
+
+function renderRegions(){
+  const R=SITE.wine.regions;
+  $('#wineRegions').innerHTML=R.map((r,i)=>`<div class="card"><div class="card-b"><div class="grid g3" style="grid-template-columns:1fr 1fr auto">
+    <div><label>Região</label><input type="text" value="${esc(r.region)}" data-r="${i}" data-k="region"></div>
+    <div><label>Nome do vinho / casta</label><input type="text" value="${esc(r.name)}" data-r="${i}" data-k="name"></div>
+    <div class="actions" style="flex-direction:row;padding-top:16px"><button onclick="mvR(${i},-1)">↑</button><button onclick="mvR(${i},1)">↓</button><button class="del" onclick="delR(${i})">✕</button></div></div>
+    <div class="grid g2" style="margin-top:8px"><div><label>Descrição PT</label><input type="text" value="${esc(r.desc_pt)}" data-r="${i}" data-k="desc_pt"></div><div><label>Description EN</label><input type="text" value="${esc(r.desc_en)}" data-r="${i}" data-k="desc_en"></div></div></div></div>`).join('');
+  $('#wineRegions').querySelectorAll('[data-r]').forEach(el=>el.oninput=()=>{R[+el.dataset.r][el.dataset.k]=el.value; markDirty();});
+}
+function addRegion(){SITE.wine.regions.push({region:'',name:'',desc_pt:'',desc_en:''}); markDirty(); renderRegions();}
+function delR(i){SITE.wine.regions.splice(i,1); markDirty(); renderRegions();}
+function mvR(i,d){const a=SITE.wine.regions,j=i+d; if(j<0||j>=a.length)return; [a[i],a[j]]=[a[j],a[i]]; markDirty(); renderRegions();}
+
+function renderIg(){
+  const P=SITE.instagram.photos;
+  $('#igGrid').innerHTML=P.map((p,i)=>`<div class="cell">${thumbHtml(p,`data-ig="${i}"`)}<button onclick="SITE.instagram.photos.splice(${i},1);markDirty();renderIg()">✕</button></div>`).join('');
+  $('#igGrid').querySelectorAll('[data-ig]').forEach(t=>t.onclick=()=>pickPhoto(v=>{SITE.instagram.photos[+t.dataset.ig]=v; markDirty(); renderIg();}));
+}
+function addIg(){ pickPhoto(v=>{SITE.instagram.photos.push(v); markDirty(); renderIg();}); }
+
+// ---------- photo upload (resize in browser → commit via function) ----------
+function pickPhoto(cb){ photoTarget=cb; $('#fileInput').value=''; $('#fileInput').click(); }
+$('#fileInput').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f||!photoTarget) return;
+  $('#overlay').style.display='flex';
+  try{
+    const b64=await resizeToJpeg(f,1600,.86);
+    const name=f.name.replace(/\.[^.]+$/,'')+'-'+Date.now().toString(36)+'.jpg';
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,upload:{name,base64:b64}})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+    photoTarget(j.path); toast('Foto carregada — não esqueça de Publicar','ok');
+  }catch(err){ toast('Erro ao carregar: '+err.message,'err'); }
+  $('#overlay').style.display='none';
+});
+function resizeToJpeg(file,max,q){ return new Promise((res,rej)=>{ const img=new Image(); img.onload=()=>{ let {width:w,height:h}=img; const s=Math.min(1,max/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s); const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); res(c.toDataURL('image/jpeg',q).split(',')[1]); }; img.onerror=rej; img.src=URL.createObjectURL(file); }); }
+
+// ---------- publish ----------
+async function publish(){
+  const b=$('#saveBtn'); b.disabled=true; setStatus('a publicar…');
+  try{
+    const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,site:SITE})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+    dirty=false; setStatus('publicado · online em ~30 s','ok'); toast('Publicado! O site atualiza em ~30 segundos.','ok');
+  }catch(err){ setStatus('erro','err'); toast('Erro: '+err.message,'err'); }
+  b.disabled=false;
+}
+// tabs
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+t.dataset.tab));});
+window.addEventListener('beforeunload',e=>{ if(dirty){e.preventDefault(); e.returnValue='';} });
+// auto-login if session has pw
+(async()=>{ const s=sessionStorage.getItem('nani_admin_pw'); if(s){ $('#pw').value=s; login(new Event('submit')); } })();
+</script>
+</body>
+</html>

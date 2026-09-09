@@ -1,0 +1,524 @@
+{
+  "site": {
+    "name": "Nani Bistrot",
+    "tagline_pt": "Cozinha Arménia & Georgiana",
+    "tagline_en": "Armenian & Georgian Cuisine",
+    "logo": "photos/logo.png",
+    "year": "2026"
+  },
+  "hero": {
+    "photo": "photos/hero.jpg",
+    "typewriter_pt": [
+      "Cozinha Arménia",
+      "Cozinha Georgiana",
+      "Rua da Torrinha 86A, Porto",
+      "desde 2023"
+    ],
+    "typewriter_en": [
+      "Armenian cuisine",
+      "Georgian cuisine",
+      "Rua da Torrinha 86A, Porto",
+      "since 2023"
+    ]
+  },
+  "contact": {
+    "address": "Rua da Torrinha 86A, Porto",
+    "address_note_pt": "Cedofeita · a 5 min da Praça da República",
+    "address_note_en": "Cedofeita · 5 min from Praça da República",
+    "maps": "https://maps.google.com/?q=Rua+da+Torrinha+86A+Porto",
+    "phone": "+351 934 258 359",
+    "email": "info@naniporto.pt",
+    "instagram": "nanibistrot",
+    "thefork": "https://widget.thefork.com/5e418a0f-9cc2-47ca-a62c-bd1ace24f1eb",
+    "title_pt": "Até já, no Porto",
+    "title_en": "See you in Porto"
+  },
+  "hours": {
+    "lines_pt": [
+      "Ter–Dom · 12:30–15:30 · 19:00–23:00",
+      "Segunda encerrado"
+    ],
+    "lines_en": [
+      "Tue–Sun · 12:30–15:30 · 19:00–23:00",
+      "Closed on Mondays"
+    ]
+  },
+  "about": {
+    "title_pt": "A primeira casa do Porto",
+    "title_en": "The first house in Porto",
+    "cursive_pt": "cozinha arménia & georgiana",
+    "cursive_en": "armenian & georgian cuisine",
+    "paragraphs_pt": [
+      "O Nani Bistrot é o primeiro restaurante do Porto dedicado exclusivamente à cozinha arménia e georgiana.",
+      "No coração da cidade, juntamos a hospitalidade calorosa do Sul do Cáucaso, o conforto da mesa em família e o toque de um bistrot contemporâneo.",
+      "Aqui pode descobrir os sabores intensos da região através do khinkali, khachapuri, grelhados e outros pratos tradicionais feitos para partilhar.",
+      "Ao lado da comida, oferecemos uma carta de vinhos cuidadosamente selecionada com produtores boutique da Geórgia e Arménia — duas das terras onde o vinho começou a ser feito."
+    ],
+    "paragraphs_en": [
+      "Nani Bistrot is Porto's first restaurant dedicated exclusively to Armenian and Georgian cuisine.",
+      "Set in the heart of the city, we bring together the warmth of South Caucasian hospitality, comforting family-style dining, and a modern bistro touch.",
+      "Here, you can explore the rich flavours of the region through khinkali, khachapuri, grilled specialities, and other traditional dishes made for sharing.",
+      "Alongside the food, Nani offers a selected wine list featuring boutique producers from Georgia and Armenia, two countries deeply rooted in the origins of winemaking."
+    ],
+    "photo": "photos/grill-plate.jpg",
+    "photo_tag": "Nani · Porto"
+  },
+  "menu_cta": {
+    "title_pt": "A nossa ementa",
+    "title_en": "Our menu",
+    "cursive_pt": "arménia & georgiana",
+    "cursive_en": "armenian & georgian",
+    "text_pt": "Khinkali, khachapuri, khorovats, vinhos do Cáucaso — actualizada com a estação.",
+    "text_en": "Khinkali, khachapuri, khorovats, wines from the Caucasus — updated with the season."
+  },
+  "wine": {
+    "title_pt": "Da terra onde tudo começou",
+    "title_en": "From where wine was born",
+    "cursive_pt": "Cáucaso, oito mil anos",
+    "cursive_en": "Caucasus, eight thousand years",
+    "quote_pt": "A Geórgia e a Arménia são duas das primeiras terras a fazer vinho — há cerca de oito mil anos, em ânforas de barro enterradas sob a terra. Trouxemos uma pequena seleção desses produtores boutique para a mesa do Porto.",
+    "quote_en": "Georgia and Armenia are two of the first lands to make wine — about eight thousand years ago, in clay vessels buried underground. We brought a small selection of those boutique producers to the Porto table.",
+    "regions": [
+      {
+        "region": "geórgia · kakheti",
+        "name": "Saperavi",
+        "desc_pt": "Tinto encorpado, fermentado em qvevri tradicional.",
+        "desc_en": "Full-bodied red, fermented in traditional qvevri."
+      },
+      {
+        "region": "arménia · vayots dzor",
+        "name": "Areni Noir",
+        "desc_pt": "Casta indígena dos vales arménios, mineral e elegante.",
+        "desc_en": "Indigenous grape of Armenian valleys, mineral and elegant."
+      },
+      {
+        "region": "geórgia · imereti",
+        "name": "Rkatsiteli",
+        "desc_pt": "Branco âmbar, contacto com a pele, complexo e estruturado.",
+        "desc_en": "Amber white, skin-contact, complex and structured."
+      }
+    ]
+  },
+  "instagram": {
+    "title_pt": "momentos, pratos, gente",
+    "title_en": "moments, dishes, people",
+    "photos": [
+      "photos/img_1808-1-2.jpg",
+      "photos/food-photography-2025-4-de-123-2.jpeg",
+      "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-1-2.jpeg",
+      "photos/food-photography-2025-96-de-123-2.jpg",
+      "photos/img_1968-2.jpg",
+      "photos/food-photography-2025-61-de-123.jpg",
+      "photos/70fc20b8-340e-4215-b0ef-22bb43817d80-4.jpeg",
+      "photos/2782ecd2-ea34-4845-9795-3def8c19eb62-2.jpeg",
+      "photos/dd8c0374-77c4-4571-a732-f88f5aeb3603-1.jpeg",
+      "photos/food-photography-2025-63-de-123-2.jpg",
+      "photos/food-photography-2025-7-de-123-2.jpg",
+      "photos/img_0879-2.jpeg"
+    ]
+  },
+  "menu": {
+    "sections": [
+      {
+        "id": "entradas",
+        "name_pt": "Entradas",
+        "name_en": "Appetizers",
+        "sub_pt": "Para começar",
+        "sub_en": "To begin",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Pkhali",
+            "name_en": "Pkhali",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Entrada georgiana de legumes assados e nozes, servida em pequenas bolas com pão.",
+            "desc_en": "Georgian appetizer of roasted vegetables and walnuts, served as small balls with bread.",
+            "price": "7 €",
+            "photo": "photos/img_1808-1.jpg"
+          },
+          {
+            "name_pt": "Rolinhos de Berinjela",
+            "name_en": "Eggplant Rolls",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Fatias finas de beringela assada recheadas com creme de nozes e queijo, regadas com xarope de romã.",
+            "desc_en": "Roasted eggplant wrapped around walnut-cheese spread, finished with pomegranate molasses.",
+            "price": "9 €",
+            "photo": "photos/dd8c0374-77c4-4571-a732-f88f5aeb3603-1.jpeg"
+          },
+          {
+            "name_pt": "Pickles Caseiros",
+            "name_en": "House Pickles",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Tomate, pimentos e repolho, feitos cá em casa.",
+            "desc_en": "Tomato, bell pepper and cabbage, made in-house.",
+            "price": "3 €",
+            "photo": "photos/img_1806.jpg"
+          },
+          {
+            "name_pt": "«Gazpacho» Branco Arménio",
+            "name_en": "Armenian White «Gazpacho»",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Sopa fria arménia à base de iogurte, pepino e ervas frescas.",
+            "desc_en": "Cold Armenian soup with yoghurt, cucumber and fresh herbs.",
+            "price": "6 €",
+            "photo": "photos/nani_gazpacho.jpg"
+          },
+          {
+            "name_pt": "Caviar Arménio de Legumes e Ervas",
+            "name_en": "Armenian Vegetable Caviar",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Legumes salteados com ervas aromáticas — receita tradicional arménia.",
+            "desc_en": "Sautéed vegetables with aromatic herbs — traditional Armenian recipe.",
+            "price": "8 €",
+            "photo": "photos/img_0879.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "saladas",
+        "name_pt": "Salada de Legumes da Horta",
+        "name_en": "Salad with Garden Vegetables",
+        "sub_pt": "Legumes da horta",
+        "sub_en": "Garden vegetables",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Legumes Frescos e Ervas",
+            "name_en": "Fresh Vegetables &amp; Herbs",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Tomate e pepino, cebola roxa, coentros e azeite aromático.",
+            "desc_en": "Chunky tomato–cucumber, red onion, coriander and aromatic oil.",
+            "price": "9 €",
+            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63.jpeg"
+          },
+          {
+            "name_pt": "Legumes e Molho de Nozes",
+            "name_en": "Vegetables &amp; Walnut Dressing",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Legumes frescos com molho cremoso de nozes, alho e ervas.",
+            "desc_en": "Fresh vegetables dressed in a garlicky walnut-herb vinaigrette.",
+            "price": "10 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "pao-achatado",
+        "name_pt": "Pão Achatado",
+        "name_en": "Stuffed Flatbread",
+        "sub_pt": "Qutab · à chapa",
+        "sub_en": "Qutab · griddled",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Pão Achatado com Queijo e Ervas",
+            "name_en": "Stuffed Flatbread, Cheese &amp; Herbs",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Pastel fino e crocante, recheado com queijo derretido e ervas frescas.",
+            "desc_en": "Paper-thin griddled flatbread filled with melting cheese and fresh herbs.",
+            "price": "8 €",
+            "photo": "photos/70fc20b8-340e-4215-b0ef-22bb43817d80-4.jpeg"
+          },
+          {
+            "name_pt": "Pão Achatado de Carne",
+            "name_en": "Stuffed Flatbread, Meat",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Pastel fino e crocante recheado com carne de vaca picada e temperada.",
+            "desc_en": "Paper-thin flatbread stuffed with juicy spiced beef mince.",
+            "price": "8 €",
+            "photo": "photos/e5a4440b-fad8-4b83-9836-745a99067176.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "quentes",
+        "name_pt": "Quentes",
+        "name_en": "Hot Dishes",
+        "sub_pt": "Conforto de panela",
+        "sub_en": "Comfort from the pan",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Canja de Galinha Arménia",
+            "name_en": "Armenian Chicken Soup",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Caldo leve com frango desfiado e massa torrada (arishta · արիշտա), com ervas frescas.",
+            "desc_en": "Clear broth with pulled chicken and toasted noodles (arishta · արիշտա), with fresh herbs.",
+            "price": "6 €",
+            "photo": "photos/food-photography-2025-7-de-123.jpg"
+          },
+          {
+            "name_pt": "Lobio",
+            "name_en": "Lobio",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Feijão vermelho cozido com tomate, alho e especiarias georgianas.",
+            "desc_en": "Slow-cooked red beans with tomato, garlic and Georgian spices.",
+            "price": "8 €",
+            "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg"
+          },
+          {
+            "name_pt": "sex–dom",
+            "name_en": "fri–sun",
+            "tag_pt": "sex–dom",
+            "tag_en": "fri–sun",
+            "desc_pt": "Folhas de videira recheadas com carne temperada e arroz — receita ancestral arménia. Só de sexta a domingo.",
+            "desc_en": "Handpicked vine leaves from the Douro vineyards stuffed with seasoned meat and rice — ancestral Armenian recipe. Friday to Sunday only.",
+            "price": "12 €",
+            "photo": "photos/nani_dolma.jpg"
+          }
+        ]
+      },
+      {
+        "id": "khinkali",
+        "name_pt": "Dumplings Georgianos",
+        "name_en": "Khinkali",
+        "sub_pt": "ხინკალი · Quincáli · 3 un.",
+        "sub_en": "ხინკალი · 3 pcs",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Carne",
+            "name_en": "Beef",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Recheados com carne de vaca temperada e caldo rico.",
+            "desc_en": "Filled with seasoned beef and rich broth.",
+            "price": "9 €",
+            "photo": "photos/food-photography-2025-4-de-123.jpeg"
+          },
+          {
+            "name_pt": "Borrego",
+            "name_en": "Lamb",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Recheados com borrego temperado e caldo.",
+            "desc_en": "Filled with seasoned lamb and broth.",
+            "price": "9 €",
+            "photo": "photos/alto-nani-food-photography-2025-27-de-65.jpeg"
+          },
+          {
+            "name_pt": "Cogumelos",
+            "name_en": "Mushroom",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Versão vegetariana com cogumelos salteados, tomilho e um toque de natas.",
+            "desc_en": "Vegetarian version with sautéed mushrooms, thyme and a touch of cream.",
+            "price": "9 €",
+            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63-1.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "khachapuri",
+        "name_pt": "Pastel com Queijo Tradicional",
+        "name_en": "Khachapuri",
+        "sub_pt": "ხაჭაპური · Cachápuri",
+        "sub_en": "ხაჭაპური · Georgian cheese bread",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Ajariano",
+            "name_en": "Adjarian",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Pão em forma de barco, recheado com queijos georgianos e portugueses, coberto com gema de ovo e manteiga.",
+            "desc_en": "Boat-shaped bread filled with Georgian and Portuguese cheeses, topped with egg yolk and butter.",
+            "price": "17 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-1.jpeg"
+          },
+          {
+            "name_pt": "Megreliano",
+            "name_en": "Megrelian",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Pão georgiano recheado e coberto com uma mistura de queijos salgados da Geórgia.",
+            "desc_en": "Georgian cheese bread filled and topped with salty Georgian cheeses.",
+            "price": "17 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2-1.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "grill",
+        "name_pt": "Grelhados Arménios",
+        "name_en": "Armenian BBQ",
+        "sub_pt": "Khorovats · խորոված · brasa & lavash (լավաշ)",
+        "sub_en": "Khorovats · խորոված · charcoal & lavash (լավաշ)",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Grelhados Mistos",
+            "name_en": "Mixed Grill",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Para partilhar: seleção de kebabs e carnes grelhadas.",
+            "desc_en": "To share: a selection of kebabs and grilled meats.",
+            "price": "35 €",
+            "photo": "photos/food-photography-2025-96-de-123.jpg"
+          },
+          {
+            "name_pt": "Kebab de Carne",
+            "name_en": "Beef Kebab",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Carne picada de vaca grelhada, cebolas marinadas, sobre lavash.",
+            "desc_en": "Ground beef kebab grilled with marinated onions on soft lavash.",
+            "price": "18 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2-2.jpeg"
+          },
+          {
+            "name_pt": "Kebab de Frango",
+            "name_en": "Chicken Kebab",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Espetada de frango moído com ervas e especiarias, na brasa.",
+            "desc_en": "Ground chicken skewer with herbs and spices, grilled over flame.",
+            "price": "16 €",
+            "photo": "photos/food-photography-2025-63-de-123.jpg"
+          },
+          {
+            "name_pt": "Frango",
+            "name_en": "Chicken Thigh",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Frango grelhado no estilo arménio, suculento e bem temperado.",
+            "desc_en": "Smoky, paprika-marinated chicken thigh, Armenian style.",
+            "price": "16 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-2.jpeg"
+          },
+          {
+            "name_pt": "Porco",
+            "name_en": "Pork",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Porco grelhado no estilo tradicional arménio.",
+            "desc_en": "Pork skewers, traditional Armenian style.",
+            "price": "16 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-5.jpeg"
+          },
+          {
+            "name_pt": "Costeletas de Borrego",
+            "name_en": "Lamb Chops",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Costeletas grelhadas no ponto, temperadas com sal e pimenta.",
+            "desc_en": "Lamb chops grilled medium with just salt and pepper.",
+            "price": "24 €",
+            "photo": "photos/img_1968.jpg"
+          }
+        ]
+      },
+      {
+        "id": "acompanhamentos",
+        "name_pt": "Acompanhamentos e Molhos",
+        "name_en": "Sides & Sauces",
+        "sub_pt": "Para acompanhar",
+        "sub_en": "On the side",
+        "note_pt": "Molhos à parte — Adjika georgiana ou creme azedo",
+        "note_en": "Sauces on the side — Georgian adjika or sour cream",
+        "note_price": "1.5 €",
+        "dishes": [
+          {
+            "name_pt": "Legumes Grelhados",
+            "name_en": "Grilled Vegetables",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Legumes variados, batatas, lavash com molho da casa.",
+            "desc_en": "Mixed vegetables, potatoes, served on lavash with house sauce.",
+            "price": "12 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-3.jpeg"
+          },
+          {
+            "name_pt": "Batatas Assadas",
+            "name_en": "Baked Potatoes",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Batatinhas douradas e crocantes com manteiga, alho e ervas.",
+            "desc_en": "Golden crispy baby potatoes with butter, garlic and herbs.",
+            "price": "6 €",
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-6.jpeg"
+          }
+        ]
+      },
+      {
+        "id": "doces",
+        "name_pt": "Doces Caseiros",
+        "name_en": "Homemade Sweets",
+        "sub_pt": "Feitos em casa",
+        "sub_en": "Made in-house",
+        "note_pt": "",
+        "note_en": "",
+        "note_price": "",
+        "dishes": [
+          {
+            "name_pt": "Pergunte ao empregado de mesa",
+            "name_en": "Ask your waiter",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Paqlava, halva caseira, pastel de Nani e outras surpresas da estação.",
+            "desc_en": "Pakhlava, homemade khalva, Nani pie and other seasonal surprises.",
+            "price": "6 €",
+            "photo": ""
+          }
+        ]
+      }
+    ]
+  },
+  "khinkali_guide": {
+    "steps": [
+      {
+        "photo": "photos/khi1.jpeg",
+        "title_pt": "Agarra pelo topo",
+        "title_en": "Pick up the Khinkali by the top",
+        "text_pt": "O khinkali tem uma \"trança\" — segure por aí, sem garfo.",
+        "text_en": "Khinkali has a twisted \"topknot\" — that's the handle. No fork."
+      },
+      {
+        "photo": "photos/khi2.jpeg",
+        "title_pt": "Morde de leve",
+        "title_en": "Take a small bite",
+        "text_pt": "Uma pequena dentada na lateral — vai sair vapor, está quente lá dentro.",
+        "text_en": "A small bite on the side — steam will escape, it's hot inside."
+      },
+      {
+        "photo": "photos/khi3.jpeg",
+        "title_pt": "Sorve o caldo",
+        "title_en": "Drink the flavourful broth",
+        "text_pt": "É a parte mais importante — devagar, sem perder uma gota.",
+        "text_en": "This is the whole point — slowly, don't lose a drop."
+      },
+      {
+        "photo": "photos/khi4.jpeg",
+        "title_pt": "Come o resto, deixa a ponta",
+        "title_en": "Eat the rest, leave the \"tail\"",
+        "text_pt": "A trança no topo deixa-se no prato. No final, conta-se — é assim que se sabe quantos comeu.",
+        "text_en": "The thick twisted top stays on the plate. At the end you count them — that's how you know how many you ate."
+      }
+    ]
+  }
+}
