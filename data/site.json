@@ -35,12 +35,10 @@
   },
   "hours": {
     "lines_pt": [
-      "Ter–Dom · 12:00–16:30 · 18:30–23:00",
-      "Segunda encerrado"
+      "Toda a semana · 12:00–16:30 · 18:30–23:00"
     ],
     "lines_en": [
-      "Tue–Sun · 12:00–16:30 · 18:30–23:00",
-      "Closed on Mondays"
+      "Every day · 12:00–16:30 · 18:30–23:00"
     ]
   },
   "about": {
