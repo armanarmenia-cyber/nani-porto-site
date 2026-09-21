@@ -135,7 +135,7 @@
             "desc_pt": "Entrada georgiana de legumes assados e nozes, servida em pequenas bolas com pão.",
             "desc_en": "Georgian appetizer of roasted vegetables and walnuts, served as small balls with bread.",
             "price": "7 €",
-            "photo": "photos/img_1808-1.jpg"
+            "photo": "photos/muazh7tq.jpg"
           },
           {
             "name_pt": "Rolinhos de Berinjela",
@@ -145,7 +145,7 @@
             "desc_pt": "Fatias finas de beringela assada recheadas com creme de nozes e queijo, regadas com xarope de romã.",
             "desc_en": "Roasted eggplant wrapped around walnut-cheese spread, finished with pomegranate molasses.",
             "price": "9 €",
-            "photo": "photos/dd8c0374-77c4-4571-a732-f88f5aeb3603-1.jpeg"
+            "photo": "photos/50646aa2-4f36-4fc1-850a-b5dfa1b7c1ca-muaziium.jpg"
           },
           {
             "name_pt": "Pickles Caseiros",
@@ -155,7 +155,7 @@
             "desc_pt": "Tomate, pimentos e repolho, feitos cá em casa.",
             "desc_en": "Tomato, bell pepper and cabbage, made in-house.",
             "price": "3 €",
-            "photo": "photos/img_1806.jpg"
+            "photo": "photos/img_6658_18-muazjj99.jpg"
           },
           {
             "name_pt": "«Gazpacho» Branco Arménio",
@@ -165,7 +165,7 @@
             "desc_pt": "Sopa fria arménia à base de iogurte, pepino e ervas frescas.",
             "desc_en": "Cold Armenian soup with yoghurt, cucumber and fresh herbs.",
             "price": "6 €",
-            "photo": "photos/nani_gazpacho.jpg"
+            "photo": "photos/p6030573-muazkzl8.jpg"
           },
           {
             "name_pt": "Caviar Arménio de Legumes e Ervas",
@@ -281,7 +281,7 @@
             "desc_pt": "Folhas de videira recheadas com carne temperada e arroz — receita ancestral arménia. Só de sexta a domingo.",
             "desc_en": "Handpicked vine leaves from the Douro vineyards stuffed with seasoned meat and rice — ancestral Armenian recipe. Friday to Sunday only.",
             "price": "12 €",
-            "photo": "photos/nani_dolma.jpg"
+            "photo": "photos/img_1396-muazk6lh.jpg"
           }
         ]
       },
@@ -338,24 +338,24 @@
         "note_price": "",
         "dishes": [
           {
-            "name_pt": "Ajariano",
-            "name_en": "Adjarian",
+            "name_pt": "Ajareano",
+            "name_en": "Adjarean",
             "tag_pt": "",
             "tag_en": "",
             "desc_pt": "Pão em forma de barco, recheado com queijos georgianos e portugueses, coberto com gema de ovo e manteiga.",
             "desc_en": "Boat-shaped bread filled with Georgian and Portuguese cheeses, topped with egg yolk and butter.",
             "price": "17 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-1.jpeg"
+            "photo": "photos/muazlp9d.jpg"
           },
           {
-            "name_pt": "Megreliano",
-            "name_en": "Megrelian",
+            "name_pt": "Megreleano",
+            "name_en": "Megrelean",
             "tag_pt": "",
             "tag_en": "",
             "desc_pt": "Pão georgiano recheado e coberto com uma mistura de queijos salgados da Geórgia.",
             "desc_en": "Georgian cheese bread filled and topped with salty Georgian cheeses.",
             "price": "17 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2-1.jpeg"
+            "photo": "photos/img_6658_69-muazmhre.jpg"
           }
         ]
       },
@@ -369,36 +369,6 @@
         "note_en": "",
         "note_price": "",
         "dishes": [
-          {
-            "name_pt": "Grelhados Mistos",
-            "name_en": "Mixed Grill",
-            "tag_pt": "",
-            "tag_en": "",
-            "desc_pt": "Para partilhar: seleção de kebabs e carnes grelhadas.",
-            "desc_en": "To share: a selection of kebabs and grilled meats.",
-            "price": "35 €",
-            "photo": "photos/food-photography-2025-96-de-123.jpg"
-          },
-          {
-            "name_pt": "Kebab de Carne",
-            "name_en": "Beef Kebab",
-            "tag_pt": "",
-            "tag_en": "",
-            "desc_pt": "Carne picada de vaca grelhada, cebolas marinadas, sobre lavash.",
-            "desc_en": "Ground beef kebab grilled with marinated onions on soft lavash.",
-            "price": "18 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2-2.jpeg"
-          },
-          {
-            "name_pt": "Kebab de Frango",
-            "name_en": "Chicken Kebab",
-            "tag_pt": "",
-            "tag_en": "",
-            "desc_pt": "Espetada de frango moído com ervas e especiarias, na brasa.",
-            "desc_en": "Ground chicken skewer with herbs and spices, grilled over flame.",
-            "price": "16 €",
-            "photo": "photos/food-photography-2025-63-de-123.jpg"
-          },
           {
             "name_pt": "Frango",
             "name_en": "Chicken Thigh",
@@ -418,6 +388,36 @@
             "desc_en": "Pork skewers, traditional Armenian style.",
             "price": "16 €",
             "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-5.jpeg"
+          },
+          {
+            "name_pt": "Kebab de Frango",
+            "name_en": "Chicken Kebab",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Espetada de frango moído com ervas e especiarias, na brasa.",
+            "desc_en": "Ground chicken skewer with herbs and spices, grilled over flame.",
+            "price": "16 €",
+            "photo": "photos/food-photography-2025-63-de-123.jpg"
+          },
+          {
+            "name_pt": "Kebab de Carne",
+            "name_en": "Beef Kebab",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Carne picada de vaca grelhada, cebolas marinadas, sobre lavash.",
+            "desc_en": "Ground beef kebab grilled with marinated onions on soft lavash.",
+            "price": "18 €",
+            "photo": "photos/1--muazp279.jpg"
+          },
+          {
+            "name_pt": "Grelhados Mistos",
+            "name_en": "Mixed Grill",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Para partilhar: seleção de kebabs e carnes grelhadas.",
+            "desc_en": "To share: a selection of kebabs and grilled meats.",
+            "price": "35 €",
+            "photo": "photos/food-photography-2025-96-de-123.jpg"
           },
           {
             "name_pt": "Costeletas de Borrego",
@@ -449,7 +449,7 @@
             "desc_pt": "Legumes variados, batatas, lavash com molho da casa.",
             "desc_en": "Mixed vegetables, potatoes, served on lavash with house sauce.",
             "price": "12 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-1-3.jpeg"
+            "photo": "photos/muazpl1s.jpg"
           },
           {
             "name_pt": "Batatas Assadas",
