@@ -1,10 +1,42 @@
 # Nani Bistrot — site
 
 Static site on Netlify. All editable content lives in `data/site.json`;
-the team edits it at `/admin` (password) → Netlify Function commits to GitHub → auto-deploy.
+the team edits it at `/admin` (password) → Netlify Function commits to GitHub →
+Netlify runs the build → new HTML is online in about a minute.
 
-- `index.html` — homepage (renders from site.json)
-- `menu/index.html` — full menu (renders from site.json)
+## Build
+
+`node scripts/build.mjs` (no dependencies, Node 18+) reads `data/site.json` and writes `dist/`:
+
+| URL          | Page                     |
+|--------------|--------------------------|
+| `/`          | homepage, Portuguese     |
+| `/en/`       | homepage, English        |
+| `/menu/`     | menu, Portuguese         |
+| `/en/menu/`  | menu, English            |
+
+plus `sitemap.xml`, `robots.txt` and copies of `photos/`, `data/`, `admin/`.
+Every page is complete HTML (dishes, prices, hours, contacts, khinkali guide) and works without JavaScript.
+If the build fails (e.g. broken `site.json`), Netlify keeps the last good version online.
+
+Local preview: `node scripts/build.mjs && npx serve dist` (or `python3 -m http.server -d dist`).
+
+## Files
+
+- `src/pages.mjs` — page templates, SEO titles/descriptions, JSON-LD (Restaurant), hreflang
+- `src/css/home.css`, `src/css/menu.css` — styles (unchanged design)
+- `scripts/build.mjs` — build + data checks
 - `admin/index.html` — team editor
 - `netlify/functions/update-site.mjs` — save + photo upload
 - `photos/` — all images
+
+## Rules worth knowing
+
+- Section `id`s in `site.json` are the `#anchors` used in links (`/menu/#khinkali`, `/menu/#grill`).
+  The admin keeps them fixed when a section is renamed. The section with id `khinkali` shows the guide
+  (`/menu/#como-comer-khinkali`, `/en/menu/#how-to-eat-khinkali`).
+- Opening hours for Google (JSON-LD) are read from the PT hours lines in the admin, e.g.
+  `Toda a semana · 12:00–16:30 · 18:30–23:00` or `Seg–Sex · 12:00–15:00` / `Sáb, Dom · 12:00–23:00`.
+  If a line can't be understood, the build leaves hours out of JSON-LD and prints a warning.
+- Address format: `Rua da Torrinha 86A, 4050-609 Porto` (the postal code goes into JSON-LD).
+- SEO titles, descriptions and the subtitle under the logo are fixed in `src/pages.mjs`.

@@ -1,20 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt" data-lang="pt">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Nani Bistrot — Cozinha Arménia &amp; Georgiana, Porto</title>
-<meta name="description" content="Nani Bistrot — primeira casa do Porto dedicada à cozinha arménia e georgiana. Khinkali, khachapuri, vinhos do Cáucaso. Rua da Torrinha 86A.">
-<meta property="og:title" content="Nani Bistrot — Porto">
-<meta property="og:description" content="Cozinha arménia & georgiana no Porto. Rua da Torrinha 86A.">
-<meta property="og:image" content="/photos/hero.jpg">
-<meta name="theme-color" content="#06332D">
-<link rel="icon" href="/photos/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Serif+Display:ital@0;1&family=Inconsolata:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-
   :root{
     --teal:#0E5751;
     --teal-deep:#0A463F;
@@ -88,7 +71,7 @@
     width:auto !important; height:auto !important;
     background:transparent !important;
   }
-  .lang-switch button{
+  .lang-switch button, .lang-switch a{
     background:transparent !important; border:0 !important;
     padding:9px 16px !important; margin:0 !important;
     color:var(--coral) !important;
@@ -98,7 +81,7 @@
     text-transform:uppercase !important;
     display:inline-block !important;
   }
-  .lang-switch button.active{background:var(--coral) !important; color:var(--teal-darker) !important}
+  .lang-switch button.active, .lang-switch a.active{background:var(--coral) !important; color:var(--teal-darker) !important}
 
   .btn-reserve{
     display:inline-flex; align-items:center; gap:12px;
@@ -121,7 +104,7 @@
     .site-header nav a:not(.lang-switch){display:none}
     .header-logo{height:44px !important}
     .btn-reserve{padding:10px 18px; font-size:11px}
-    .lang-switch button{padding:7px 12px !important; font-size:11px !important}
+    .lang-switch button, .lang-switch a{padding:7px 12px !important; font-size:11px !important}
   }
 
   /* ============ HERO — as on the live site: mountains + teal tint + Inconsolata glitch + typewriter ============ */
@@ -135,7 +118,7 @@
   }
   .hero-bg{
     position:absolute; inset:0; z-index:-2;
-    background-image:url('photos/hero.jpg');
+    background-image:url('/photos/hero.jpg');
     background-size:cover; background-position:center;
     filter:saturate(.8) contrast(1.02) brightness(.95);
     transform:scale(1.04);
@@ -648,197 +631,16 @@
   }
 
   .js-hide{visibility:hidden}
-</style>
-</head>
-<body>
 
-<header class="site-header" id="siteHeader">
-  <nav class="nav-left" aria-label="Primary">
-    <a href="#about"><span class="pt">Sobre</span><span class="en">About</span></a>
-    <a href="/menu/"><span class="pt">Ementa</span><span class="en">Menu</span></a>
-    <a href="#wine"><span class="pt">Vinhos</span><span class="en">Wine</span></a>
-    <a href="#gallery">Instagram</a>
-    <a href="#contact"><span class="pt">Contactos</span><span class="en">Contact</span></a>
-  </nav>
-  <a href="/" aria-label="Nani — Home"><img class="header-logo" src="photos/logo.png" alt="Nani Bistrot"></a>
-  <div class="nav-right">
-    <div class="lang-switch" role="tablist" aria-label="Language">
-      <button data-set="pt" class="active" aria-pressed="true">PT</button>
-      <button data-set="en" aria-pressed="false">EN</button>
-    </div>
-    <a data-thefork target="_blank" rel="noopener" class="btn-reserve"><span class="pt">Reservar</span><span class="en">Book</span></a>
-  </div>
-</header>
-
-<section class="hero" id="top">
-  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <div class="hero-content">
-    <h1 class="hero-title" data-text="Nani Bistrot">Nani Bistrot</h1>
-    <p class="hero-sub"><span class="typewriter" id="typewriter">&nbsp;</span></p>
-    <div class="hero-ctas">
-      <a data-thefork target="_blank" rel="noopener" class="hero-cta"><span class="pt">Reservar Mesa</span><span class="en">Book a Table</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
-      <a href="/menu/" class="hero-cta ghost"><span class="pt">Ver Ementa</span><span class="en">View Menu</span></a>
-    </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div></div>
-</section>
-
-<section class="section about" id="about">
-  <div class="section-ghost" aria-hidden="true">SOBRE</div>
-  <div class="story-grid">
-    <div class="story-photo">
-      <img id="aboutPhoto" src="" alt="">
-      <div class="story-photo-tag"><span id="aboutTag"></span><span>Torrinha 86A</span></div>
-    </div>
-    <div class="story-text">
-      <span class="kicker"><span class="pt">sobre</span><span class="en">about</span></span>
-      <h2 class="section-title"><span class="pt" data-f="about.title_pt"></span><span class="en" data-f="about.title_en"></span></h2>
-      <span class="cursive-accent">~ <span class="pt" data-f="about.cursive_pt"></span><span class="en" data-f="about.cursive_en"></span></span>
-      <div id="aboutParas"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section menu-section" id="menu">
-  <div class="section-ghost" aria-hidden="true">EMENTA</div>
-  <div class="menu-wrap">
-    <span class="kicker center"><span class="pt">ementa</span><span class="en">menu</span></span>
-    <h2 class="section-title"><span class="pt" data-f="menu_cta.title_pt"></span><span class="en" data-f="menu_cta.title_en"></span></h2>
-    <span class="cursive-accent">~ <span class="pt" data-f="menu_cta.cursive_pt"></span><span class="en" data-f="menu_cta.cursive_en"></span></span>
-    <p class="menu-cta-text"><span class="pt" data-f="menu_cta.text_pt"></span><span class="en" data-f="menu_cta.text_en"></span></p>
-    <a href="/menu/" class="menu-cta-button"><span class="pt">Ver Ementa Completa</span><span class="en">View Full Menu</span> <span class="arr">&rarr;</span></a>
-    <div class="menu-teaser" id="menuTeaser"></div>
-  </div>
-</section>
-
-<section class="section wine" id="wine">
-  <div class="section-ghost" aria-hidden="true">8.000</div>
-  <div class="wine-wrap">
-    <span class="kicker center"><span class="pt">vinhos</span><span class="en">wine</span></span>
-    <h2 class="section-title"><span class="pt" data-f="wine.title_pt"></span><span class="en" data-f="wine.title_en"></span></h2>
-    <span class="cursive-accent">~ <span class="pt" data-f="wine.cursive_pt"></span><span class="en" data-f="wine.cursive_en"></span></span>
-    <p class="wine-quote"><span class="pt" data-f="wine.quote_pt"></span><span class="en" data-f="wine.quote_en"></span></p>
-    <div class="wine-highlights" id="wineRegions"></div>
-  </div>
-</section>
-
-<section class="section instagram" id="gallery">
-  <div class="section-ghost" aria-hidden="true">@NANIBISTROT</div>
-  <div class="ig-head">
-    <span class="kicker center"><span class="pt">da nossa cozinha</span><span class="en">from our kitchen</span></span>
-    <h2 class="section-title">@<span id="igHandle">nanibistrot</span></h2>
-    <span class="cursive-accent">~ <span class="pt" data-f="instagram.title_pt"></span><span class="en" data-f="instagram.title_en"></span></span>
-  </div>
-  <div class="ig-grid" id="igGrid"></div>
-  <div class="ig-foot"><a data-ig class="ig-follow" target="_blank" rel="noopener"><span>@<span class="ig-h">nanibistrot</span></span> <span class="arr">↗</span></a></div>
-</section>
-
-<section class="section contact" id="contact">
-  <div class="section-ghost" aria-hidden="true">PORTO</div>
-  <div class="contact-grid">
-    <div class="contact-text">
-      <span class="kicker"><span class="pt">contactos</span><span class="en">contact</span></span>
-      <h2 class="section-title"><span class="pt" data-f="contact.title_pt"></span><span class="en" data-f="contact.title_en"></span></h2>
-      <span class="cursive-accent">~ <span data-f="contact.address"></span></span>
-      <div class="contact-rows">
-        <div class="contact-row">
-          <h4><span class="pt">Morada</span><span class="en">Address</span></h4>
-          <a data-maps target="_blank" rel="noopener"><span data-f="contact.address"></span></a>
-          <small><span class="pt" data-f="contact.address_note_pt"></span><span class="en" data-f="contact.address_note_en"></span></small>
-        </div>
-        <div class="contact-row">
-          <h4><span class="pt">Horário</span><span class="en">Hours</span></h4>
-          <p id="hoursPt" class="pt"></p><p id="hoursEn" class="en"></p>
-        </div>
-        <div class="contact-row">
-          <h4><span class="pt">Reservas</span><span class="en">Reservations</span></h4>
-          <a data-tel></a>
-          <a data-mail></a>
-        </div>
-        <div class="contact-row">
-          <h4>Instagram</h4>
-          <a data-ig target="_blank" rel="noopener">@<span class="ig-h">nanibistrot</span></a>
-        </div>
-      </div>
-      <div class="contact-ctas">
-        <a data-thefork target="_blank" rel="noopener" class="hero-cta"><span class="pt">Reservar Mesa</span><span class="en">Book a Table</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <a href="/menu/" class="hero-cta ghost"><span class="pt">Ver Ementa</span><span class="en">View Menu</span></a>
-      </div>
-    </div>
-    <div class="contact-map">
-      <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="" title="Nani Bistrot — mapa"></iframe>
-      <span class="map-tag">Nani · Torrinha 86A</span>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-top">
-    <a href="#top" aria-label="Nani Bistrot"><img src="photos/logo.png" alt="Nani Bistrot"></a>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="#about"><span class="pt">Sobre</span><span class="en">About</span></a>
-      <a href="/menu/"><span class="pt">Ementa</span><span class="en">Menu</span></a>
-      <a href="#wine"><span class="pt">Vinhos</span><span class="en">Wine</span></a>
-      <a href="#gallery">Instagram</a>
-      <a href="#contact"><span class="pt">Contactos</span><span class="en">Contact</span></a>
-    </nav>
-    <a data-thefork target="_blank" rel="noopener" class="btn-reserve"><span class="pt">Reservar</span><span class="en">Book</span></a>
-  </div>
-  <div class="footer-bottom">
-    <span>© <span data-f="site.year"></span> Nani Porto · <span class="pt" data-f="site.tagline_pt"></span><span class="en" data-f="site.tagline_en"></span></span>
-    <span class="sisters"><span class="pt">Da mesma família:</span><span class="en">From the same family:</span> <a href="https://altoporto.pt" target="_blank" rel="noopener">alto porto</a></span>
-    <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
-  </div>
-</footer>
-
-<script>
-(function(){
-  const h=document.getElementById('siteHeader');
-  const u=()=>h.classList.toggle('scrolled',window.scrollY>80); u(); addEventListener('scroll',u,{passive:true});
-})();
-(function(){
-  const root=document.documentElement, btns=document.querySelectorAll('.lang-switch button');
-  function set(l){ root.setAttribute('data-lang',l); btns.forEach(b=>{const a=b.dataset.set===l; b.classList.toggle('active',a); b.setAttribute('aria-pressed',a)}); try{localStorage.setItem('nani_lang',l)}catch(e){} }
-  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.set)));
-  try{ if(localStorage.getItem('nani_lang')==='en') set('en'); }catch(e){}
-})();
-
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
-let SITE=null;
-
-async function load(){
-  const r=await fetch('/data/site.json?v='+Date.now()); SITE=await r.json(); render(SITE);
-}
-function render(d){
-  document.querySelectorAll('[data-f]').forEach(el=>{ el.textContent=get(d,el.dataset.f)??''; });
-  document.getElementById('heroBg').style.backgroundImage=`url('${d.hero.photo}')`;
-  const ap=document.getElementById('aboutPhoto'); ap.src=d.about.photo; ap.alt=d.about.title_pt; document.getElementById('aboutTag').textContent=d.about.photo_tag||'';
-  document.getElementById('aboutParas').innerHTML=d.about.paragraphs_pt.map((p,i)=>`<p class="story-para"><span class="pt">${esc(p)}</span><span class="en">${esc(d.about.paragraphs_en[i]||p)}</span></p>`).join('');
-  document.getElementById('menuTeaser').innerHTML=d.menu.sections.map(s=>`<span><span class="pt">${esc(s.name_pt)}</span><span class="en">${esc(s.name_en)}</span></span>`).join('<span class="dot">·</span>');
-  document.getElementById('wineRegions').innerHTML=d.wine.regions.map(r=>`<div class="wine-region"><span class="wine-region-flag">${esc(r.region)}</span><h3 class="wine-region-name">${esc(r.name)}</h3><p class="wine-region-desc"><span class="pt">${esc(r.desc_pt)}</span><span class="en">${esc(r.desc_en)}</span></p></div>`).join('');
-  const ig='https://instagram.com/'+d.contact.instagram;
-  document.getElementById('igHandle').textContent=d.contact.instagram; document.querySelectorAll('.ig-h').forEach(e=>e.textContent=d.contact.instagram);
-  document.querySelectorAll('[data-ig]').forEach(a=>a.href=ig);
-  document.getElementById('igGrid').innerHTML=d.instagram.photos.filter(Boolean).map(p=>`<a class="ig-tile" href="${ig}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="" loading="lazy"><span class="ig-tile-icon">view ↗</span></a>`).join('');
-  document.querySelectorAll('[data-thefork]').forEach(a=>a.href=d.contact.thefork);
-  document.querySelectorAll('[data-maps]').forEach(a=>a.href=d.contact.maps);
-  document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:'+d.contact.phone.replace(/\s+/g,''); a.textContent=d.contact.phone});
-  document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+d.contact.email; a.textContent=d.contact.email});
-  document.getElementById('hoursPt').innerHTML=(d.hours.lines_pt||[]).map(esc).join('<br>');
-  document.getElementById('hoursEn').innerHTML=(d.hours.lines_en||[]).map(esc).join('<br>');
-  document.getElementById('mapFrame').src='https://www.google.com/maps?q='+encodeURIComponent(d.contact.address)+'&output=embed';
-  startTypewriter(d.hero);
-}
-function startTypewriter(hero){
-  const el=document.getElementById('typewriter'); let p=0,c=0,del=false;
-  const cur=()=>{const l=document.documentElement.dataset.lang==='en'?hero.typewriter_en:hero.typewriter_pt; return l[p%l.length];};
-  function tick(){ const t=cur();
-    if(!del){ c++; el.textContent=t.substring(0,c); if(c>=t.length){del=true; setTimeout(tick,1800); return;} setTimeout(tick,70+Math.random()*40); }
-    else { c--; el.textContent=t.substring(0,c); if(c<=0){del=false; p++; setTimeout(tick,500); return;} setTimeout(tick,35); } }
-  setTimeout(tick,600);
-}
-load().catch(e=>console.error('site.json load failed',e));
-</script>
-</body>
-</html>
+  /* ============ SEO release additions ============ */
+  .lang-switch a{text-decoration:none !important}
+  .hero-lede{
+    font-family:'DM Serif Display', Georgia, serif;
+    font-style:italic; font-weight:400;
+    font-size:clamp(19px, 2.2vw, 28px);
+    line-height:1.25;
+    color:var(--cream);
+    margin:-6px 0 22px;
+  }
+  @media (max-width:640px){ .hero-lede{font-size:19px; margin:-10px 0 18px} }
+  .contact-row p + p{margin-top:2px}

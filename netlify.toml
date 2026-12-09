@@ -1,10 +1,29 @@
-# Nani Bistrot — static site on Netlify. No build step.
+# Nani Bistrot — static site on Netlify.
+# Every push (including each "Publicar" in /admin) runs the build below:
+# it turns data/site.json into complete HTML pages in dist/.
+# If the build fails, Netlify keeps the previous version online.
 [build]
-  publish = "."
-  command = ""
+  publish = "dist"
+  command = "node scripts/build.mjs"
+
+[build.environment]
+  NODE_VERSION = "20"
 
 [functions]
   directory = "netlify/functions"
+
+# One canonical host: https://naniporto.pt (no www).
+[[redirects]]
+  from = "https://www.naniporto.pt/*"
+  to = "https://naniporto.pt/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.naniporto.pt/*"
+  to = "https://naniporto.pt/:splat"
+  status = 301
+  force = true
 
 [[headers]]
   for = "/data/*.json"
