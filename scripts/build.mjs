@@ -22,6 +22,10 @@ const warn = (m) => { warnings.push(m); console.warn("⚠︎ " + m); };
 const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "data/site.json"), "utf8"));
 const site = decodeEntities(raw);
 validate(site);
+// Dishes marked "Ocultar no site" in /admin (hidden: true) stay in site.json but are not published.
+site.menu.sections = site.menu.sections
+  .map((s) => ({ ...s, dishes: (s.dishes || []).filter((x) => !x.hidden) }))
+  .filter((s) => s.dishes.length);
 
 const css = {
   home: fs.readFileSync(path.join(ROOT, "src/css/home.css"), "utf8"),

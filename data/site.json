@@ -128,6 +128,16 @@
         "note_price": "",
         "dishes": [
           {
+            "name_pt": "Pão Caseiro",
+            "name_en": "Homemade Bread",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Pão feito em casa.",
+            "desc_en": "Bread made in-house.",
+            "price": "2 €",
+            "photo": ""
+          },
+          {
             "name_pt": "Pkhali",
             "name_en": "Pkhali",
             "tag_pt": "",
@@ -165,7 +175,8 @@
             "desc_pt": "Sopa fria arménia à base de iogurte, pepino e ervas frescas.",
             "desc_en": "Cold Armenian soup with yoghurt, cucumber and fresh herbs.",
             "price": "6 €",
-            "photo": "photos/p6030573-muazkzl8.jpg"
+            "photo": "photos/p6030573-muazkzl8.jpg",
+            "hidden": true
           },
           {
             "name_pt": "Caviar Arménio de Legumes e Ervas",
@@ -253,6 +264,16 @@
         "note_en": "",
         "note_price": "",
         "dishes": [
+          {
+            "name_pt": "Khashlama Arménia",
+            "name_en": "Armenian Khashlama",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Prato tradicional arménio: carne cozinhada lentamente com legumes, no seu próprio caldo. Simples, reconfortante e cheio de sabor.",
+            "desc_en": "Traditional Armenian dish: meat slow-cooked with vegetables in its own broth. Simple, hearty and full of flavour.",
+            "price": "12 €",
+            "photo": ""
+          },
           {
             "name_pt": "Canja de Galinha Arménia",
             "name_en": "Armenian Chicken Soup",
@@ -356,6 +377,16 @@
             "desc_en": "Georgian cheese bread filled and topped with salty Georgian cheeses.",
             "price": "17 €",
             "photo": "photos/img_6658_69-muazmhre.jpg"
+          },
+          {
+            "name_pt": "Aquele com Estragão",
+            "name_en": "The One with Tarragon",
+            "tag_pt": "",
+            "tag_en": "",
+            "desc_pt": "Khachapuri imeretiano: pão redondo recheado com queijo, com um toque de estragão.",
+            "desc_en": "Imeretian khachapuri: round bread filled with cheese, with a touch of tarragon.",
+            "price": "17 €",
+            "photo": ""
           }
         ]
       },
@@ -452,12 +483,12 @@
             "photo": "photos/muazpl1s.jpg"
           },
           {
-            "name_pt": "Batatas Assadas",
-            "name_en": "Baked Potatoes",
+            "name_pt": "Batatinhas com Azeite de Alho",
+            "name_en": "Baby Potatoes with Garlic Oil",
             "tag_pt": "",
             "tag_en": "",
-            "desc_pt": "Batatinhas douradas e crocantes com manteiga, alho e ervas.",
-            "desc_en": "Golden crispy baby potatoes with butter, garlic and herbs.",
+            "desc_pt": "Batatinhas douradas e crocantes com azeite de alho.",
+            "desc_en": "Golden, crispy baby potatoes with garlic oil.",
             "price": "6 €",
             "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-6.jpeg"
           }

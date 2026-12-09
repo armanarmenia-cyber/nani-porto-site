@@ -226,7 +226,7 @@ function renderSections(){
       </div>
       <div class="card-b">
         ${s.dishes.map((d,di)=>`
-        <div class="dish">
+        <div class="dish"${d.hidden?' style="opacity:.55"':''}>
           ${thumbHtml(d.photo,`data-dp="${si}:${di}"`)}
           <div class="grid">
             <div class="grid g3">
@@ -242,6 +242,7 @@ function renderSections(){
               <div><label>Etiqueta PT (ex. sex–dom)</label><input type="text" value="${esc(d.tag_pt||'')}" data-d="${si}:${di}" data-k="tag_pt"></div>
               <div><label>Tag EN</label><input type="text" value="${esc(d.tag_en||'')}" data-d="${si}:${di}" data-k="tag_en"></div>
             </div>
+            <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:var(--ink);margin:2px 0 0"><input type="checkbox" data-hide="${si}:${di}" ${d.hidden?'checked':''}> Ocultar no site (ex.: fora de época)</label>
           </div>
           <div class="actions"><button onclick="mvD(${si},${di},-1)">↑</button><button onclick="mvD(${si},${di},1)">↓</button><button class="del" onclick="delD(${si},${di})">✕</button></div>
         </div>`).join('')}
@@ -255,6 +256,7 @@ function renderSections(){
     </div>`).join('');
   $('#sections').querySelectorAll('[data-s]').forEach(el=>el.oninput=()=>{S[+el.dataset.s][el.dataset.k]=el.value; if(el.dataset.k==='name_pt' && !S[+el.dataset.s].id) S[+el.dataset.s].id=slug(el.value); markDirty(); /* id stays fixed after creation: it is the #anchor in links */});
   $('#sections').querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>{const [si,di]=el.dataset.d.split(':').map(Number); S[si].dishes[di][el.dataset.k]=el.value; markDirty();});
+  $('#sections').querySelectorAll('[data-hide]').forEach(el=>el.onchange=()=>{const [si,di]=el.dataset.hide.split(':').map(Number); const d=S[si].dishes[di]; if(el.checked) d.hidden=true; else delete d.hidden; markDirty(); renderSections();});
   $('#sections').querySelectorAll('[data-dp]').forEach(t=>t.onclick=()=>{const [si,di]=t.dataset.dp.split(':').map(Number); pickPhoto(v=>{S[si].dishes[di].photo=v; markDirty(); renderSections();});});
 }
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sec';
