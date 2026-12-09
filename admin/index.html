@@ -107,7 +107,7 @@
   </nav>
 
   <main>
-    <div class="help"><b>Como funciona:</b> edite os campos → <b>Publicar</b> → o site atualiza em ~30 segundos. Fotos: clique na miniatura para carregar (jpg/png, até 4 MB — são reduzidas automaticamente). Nada é guardado até clicar em Publicar.</div>
+    <div class="help"><b>Como funciona:</b> edite os campos → <b>Publicar</b> → o site atualiza em ~1 minuto. Fotos: clique na miniatura para carregar (jpg/png, até 4 MB — são reduzidas automaticamente). Nada é guardado até clicar em Publicar.</div>
 
     <section class="pane active" id="pane-menu">
       <div id="sections"></div>
@@ -253,7 +253,7 @@ function renderSections(){
         <button class="add" onclick="addD(${si})">+ Prato</button>
       </div>
     </div>`).join('');
-  $('#sections').querySelectorAll('[data-s]').forEach(el=>el.oninput=()=>{S[+el.dataset.s][el.dataset.k]=el.value; if(el.dataset.k==='name_pt') S[+el.dataset.s].id=slug(el.value); markDirty();});
+  $('#sections').querySelectorAll('[data-s]').forEach(el=>el.oninput=()=>{S[+el.dataset.s][el.dataset.k]=el.value; if(el.dataset.k==='name_pt' && !S[+el.dataset.s].id) S[+el.dataset.s].id=slug(el.value); markDirty(); /* id stays fixed after creation: it is the #anchor in links */});
   $('#sections').querySelectorAll('[data-d]').forEach(el=>el.oninput=()=>{const [si,di]=el.dataset.d.split(':').map(Number); S[si].dishes[di][el.dataset.k]=el.value; markDirty();});
   $('#sections').querySelectorAll('[data-dp]').forEach(t=>t.onclick=()=>{const [si,di]=t.dataset.dp.split(':').map(Number); pickPhoto(v=>{S[si].dishes[di].photo=v; markDirty(); renderSections();});});
 }
@@ -307,7 +307,7 @@ async function publish(){
   try{
     const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,site:SITE})});
     const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
-    dirty=false; setStatus('publicado · online em ~30 s','ok'); toast('Publicado! O site atualiza em ~30 segundos.','ok');
+    dirty=false; setStatus('publicado · online em ~1 min','ok'); toast('Publicado! O site atualiza em ~1 minuto.','ok');
   }catch(err){ setStatus('erro','err'); toast('Erro: '+err.message,'err'); }
   b.disabled=false;
 }

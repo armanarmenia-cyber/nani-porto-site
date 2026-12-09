@@ -22,7 +22,7 @@
     ]
   },
   "contact": {
-    "address": "Rua da Torrinha 86A, Porto",
+    "address": "Rua da Torrinha 86A, 4050-609 Porto",
     "address_note_pt": "Cedofeita · a 5 min da Praça da República",
     "address_note_en": "Cedofeita · 5 min from Praça da República",
     "maps": "https://maps.google.com/?q=Rua+da+Torrinha+86A+Porto",
@@ -191,7 +191,7 @@
         "dishes": [
           {
             "name_pt": "Legumes Frescos e Ervas",
-            "name_en": "Fresh Vegetables &amp; Herbs",
+            "name_en": "Fresh Vegetables & Herbs",
             "tag_pt": "",
             "tag_en": "",
             "desc_pt": "Tomate e pepino, cebola roxa, coentros e azeite aromático.",
@@ -201,7 +201,7 @@
           },
           {
             "name_pt": "Legumes e Molho de Nozes",
-            "name_en": "Vegetables &amp; Walnut Dressing",
+            "name_en": "Vegetables & Walnut Dressing",
             "tag_pt": "",
             "tag_en": "",
             "desc_pt": "Legumes frescos com molho cremoso de nozes, alho e ervas.",
@@ -223,7 +223,7 @@
         "dishes": [
           {
             "name_pt": "Pão Achatado com Queijo e Ervas",
-            "name_en": "Stuffed Flatbread, Cheese &amp; Herbs",
+            "name_en": "Stuffed Flatbread, Cheese & Herbs",
             "tag_pt": "",
             "tag_en": "",
             "desc_pt": "Pastel fino e crocante, recheado com queijo derretido e ervas frescas.",
@@ -274,10 +274,10 @@
             "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg"
           },
           {
-            "name_pt": "sex–dom",
-            "name_en": "fri–sun",
-            "tag_pt": "sex–dom",
-            "tag_en": "fri–sun",
+            "name_pt": "Dolma",
+            "name_en": "Dolma",
+            "tag_pt": "sex.–dom.",
+            "tag_en": "Fri–Sun",
             "desc_pt": "Folhas de videira recheadas com carne temperada e arroz — receita ancestral arménia. Só de sexta a domingo.",
             "desc_en": "Handpicked vine leaves from the Douro vineyards stuffed with seasoned meat and rice — ancestral Armenian recipe. Friday to Sunday only.",
             "price": "12 €",
@@ -287,10 +287,10 @@
       },
       {
         "id": "khinkali",
-        "name_pt": "Dumplings Georgianos",
+        "name_pt": "Khinkali · Dumplings georgianos",
         "name_en": "Khinkali",
         "sub_pt": "ხინკალი · Quincáli · 3 un.",
-        "sub_en": "ხინკალი · 3 pcs",
+        "sub_en": "ხინკალი · Georgian dumplings · 3 pcs",
         "note_pt": "",
         "note_en": "",
         "note_price": "",
@@ -329,7 +329,7 @@
       },
       {
         "id": "khachapuri",
-        "name_pt": "Pastel com Queijo Tradicional",
+        "name_pt": "Khachapuri · Pão georgiano com queijo",
         "name_en": "Khachapuri",
         "sub_pt": "ხაჭაპური · Cachápuri",
         "sub_en": "ხაჭაპური · Georgian cheese bread",
@@ -361,9 +361,9 @@
       },
       {
         "id": "grill",
-        "name_pt": "Grelhados Arménios",
+        "name_pt": "Khorovats · Grelhados arménios",
         "name_en": "Armenian BBQ",
-        "sub_pt": "Khorovats · խորոված · brasa & lavash (լավաշ)",
+        "sub_pt": "խորոված · brasa & lavash (լավաշ)",
         "sub_en": "Khorovats · խորոված · charcoal & lavash (լավաշ)",
         "note_pt": "",
         "note_en": "",
