@@ -14,6 +14,8 @@ Netlify runs the build → new HTML is online in about a minute.
 | `/en/`       | homepage, English        |
 | `/menu/`     | menu, Portuguese         |
 | `/en/menu/`  | menu, English            |
+| `/vinhos/`   | wine list, Portuguese    |
+| `/en/wine/`  | wine list, English       |
 
 plus `sitemap.xml`, `robots.txt` and copies of `photos/`, `data/`, `admin/`.
 Every page is complete HTML (dishes, prices, hours, contacts, khinkali guide) and works without JavaScript.
@@ -40,3 +42,9 @@ Local preview: `node scripts/build.mjs && npx serve dist` (or `python3 -m http.s
   If a line can't be understood, the build leaves hours out of JSON-LD and prints a warning.
 - Address format: `Rua da Torrinha 86A, 4050-609 Porto` (the postal code goes into JSON-LD).
 - SEO titles, descriptions and the subtitle under the logo are fixed in `src/pages.mjs`.
+- Dishes: "Ocultar no site" hides a dish (seasonal); "Dieta" marks it vegan / vegetarian
+  (shown as a label on the menu and as `suitableForDiet` in the Menu JSON-LD).
+- Wine list (`wine_list` in `site.json`) and press links (`press`) are not in the admin yet:
+  edit them in `site.json`. Prices: `glass` / `bottle`, or `price` for a single price.
+- On Netlify, photos are served through the Netlify Image CDN (`/.netlify/images?...`),
+  resized and in WebP/AVIF. Local builds use the original files (`IMG_CDN=1` to test the URLs).

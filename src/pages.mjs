@@ -5,8 +5,8 @@
 export const ORIGIN = "https://naniporto.pt";
 
 const URLS = {
-  pt: { home: "/", menu: "/menu/" },
-  en: { home: "/en/", menu: "/en/menu/" },
+  pt: { home: "/", menu: "/menu/", wine: "/vinhos/" },
+  en: { home: "/en/", menu: "/en/menu/", wine: "/en/wine/" },
 };
 const HTML_LANG = { pt: "pt-PT", en: "en" };
 const OG_LOCALE = { pt: "pt_PT", en: "en_GB" };
@@ -20,7 +20,7 @@ const T = {
     homeTitle: "Nani Bistrot | Restaurante arménio e georgiano no Porto",
     homeDesc: "Restaurante arménio e georgiano na Rua da Torrinha, no Porto. Khinkali, khachapuri, grelhados arménios e vinhos do Cáucaso.",
     menuTitle: "Ementa do Nani Bistrot | Khinkali, khachapuri e grelhados",
-    menuDesc: "Consulte a ementa do Nani Bistrot no Porto, com pratos arménios e georgianos, descrições e preços.",
+    menuDesc: "Consulte a ementa do Nani Bistrot no Porto: pratos arménios e georgianos, opções vegan e vegetarianas, descrições e preços.",
     menuH1: "Ementa",
     cuisine: ["Arménia", "Georgiana"],
     about: "Sobre", menu: "Ementa", wine: "Vinhos", contact: "Contactos",
@@ -35,13 +35,23 @@ const T = {
     guideIntro: "Pequeno ritual georgiano em 4 passos. Faça como se tivesse nascido em Tbilisi.",
     guideFoot: "გაიხარეთ! · Բարի ախորժակ! — saúde & bom apetite",
     pricesNote: "Preços em euros, IVA incluído.",
+    wineTitle: "Vinhos arménios e georgianos no Porto | Nani Bistrot",
+    wineDesc: "Carta de vinhos do Nani Bistrot no Porto: vinhos da Arménia e da Geórgia, laranjas de qvevri e karas, tintos de Saperavi e Areni. A copo e à garrafa.",
+    wineH1: "Carta de vinhos",
+    wineTagline: "Vinhos da Arménia e da Geórgia",
+    wineIntro: "Pequenos produtores da Arménia e da Geórgia, duas das terras mais antigas do vinho: brancos de altitude, laranjas feitos em qvevri e karas, tintos de Saperavi e Areni. A copo ou à garrafa.",
+    wineCta: "Ver carta de vinhos", wineSections: "Secções da carta de vinhos",
+    glass: "copo", bottle: "garrafa", dose: "dose",
+    pressKicker: "imprensa", pressTitle: "Na imprensa",
+    vegan: "vegan", vegetarian: "vegetariano",
+    veganLegend: "sem produtos de origem animal", vegLegend: "sem carne nem peixe",
   },
   en: {
     subtitle: "Armenian and Georgian restaurant in Porto",
     homeTitle: "Nani Bistrot | Armenian and Georgian Restaurant in Porto",
     homeDesc: "Armenian and Georgian restaurant on Rua da Torrinha in Porto. Explore khinkali, khachapuri, Armenian barbecue and Caucasus wines.",
     menuTitle: "Nani Bistrot Menu | Khinkali, Khachapuri and Armenian BBQ",
-    menuDesc: "Explore the Nani Bistrot menu in Porto, with Armenian and Georgian dishes, descriptions and prices.",
+    menuDesc: "Explore the Nani Bistrot menu in Porto: Armenian and Georgian dishes, vegan and vegetarian options, descriptions and prices.",
     menuH1: "Menu",
     cuisine: ["Armenian", "Georgian"],
     about: "About", menu: "Menu", wine: "Wine", contact: "Contact",
@@ -56,6 +66,16 @@ const T = {
     guideIntro: "A small Georgian ritual in 4 steps. Do it like you were born in Tbilisi.",
     guideFoot: "გაიხარეთ! · Բარի ախորժակ! — cheers & bon appétit",
     pricesNote: "Prices in euros, VAT included.",
+    wineTitle: "Armenian and Georgian Wines in Porto | Nani Bistrot",
+    wineDesc: "The Nani Bistrot wine list in Porto: Armenian and Georgian wines, qvevri and karas orange wines, Saperavi and Areni reds, by the glass or bottle.",
+    wineH1: "Wine list",
+    wineTagline: "Wines from Armenia and Georgia",
+    wineIntro: "Small producers from Armenia and Georgia, two of the oldest wine lands on earth: high-altitude whites, orange wines made in qvevri and karas, Saperavi and Areni reds. By the glass or bottle.",
+    wineCta: "View wine list", wineSections: "Wine list sections",
+    glass: "glass", bottle: "bottle", dose: "shot",
+    pressKicker: "press", pressTitle: "In the press",
+    vegan: "vegan", vegetarian: "vegetarian",
+    veganLegend: "no animal products", vegLegend: "no meat or fish",
   },
 };
 
@@ -68,6 +88,21 @@ const igUrl = (h) => "https://instagram.com/" + String(h).replace(/^@/, "");
 const phoneText = (p) => esc(p).replace(/ /g, "&nbsp;");
 const lines = (arr) => (arr || []).map(esc).join("<br>");
 const jsonForScript = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
+const ldScript = (data) => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n</script>\n`;
+// On Netlify, photos go through the Netlify Image CDN (resized; WebP/AVIF when the
+// browser supports it). Locally (no NETLIFY env) the original files are used.
+const CDN = process.env.NETLIFY === "true" || process.env.IMG_CDN === "1";
+const img = (p, w) => {
+  const s = src(p);
+  if (!s || !CDN || !/\.(jpe?g|png|webp)$/i.test(s)) return s;
+  return `/.netlify/images?url=${encodeURIComponent(s)}&w=${w}&q=75`;
+};
+const money = (v, lang) => (lang === "pt" ? String(v).replace(".", ",") : String(v)) + " €";
+const priceNumber = (v) => { const m = String(v ?? "").match(/\d+(?:[.,]\d+)?/); return m ? m[0].replace(",", ".") : null; };
+const DIET_URL = { vegan: "https://schema.org/VeganDiet", vegetarian: "https://schema.org/VegetarianDiet" };
+const dietPill = (diet, lang) =>
+  diet === "vegan" ? ` <small class="ddiet">${T[lang].vegan}</small>`
+  : diet === "vegetarian" ? ` <small class="ddiet veg">${T[lang].vegetarian}</small>` : "";
 
 function head({ lang, title, desc, path, altPath, css, extra = "", themeColor }) {
   const other = lang === "pt" ? "en" : "pt";
@@ -171,7 +206,7 @@ function restaurantJsonLd(d, lang, warn) {
     sameAs: d.contact.instagram ? [igUrl(d.contact.instagram)] : undefined,
     openingHoursSpecification: hours || undefined,
   };
-  return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}\n</script>\n`;
+  return ldScript(data);
 }
 
 // =====================================================================
@@ -193,7 +228,7 @@ export function homePage(d, lang, css, warn) {
   return `${head({
     lang, title: t.homeTitle, desc: t.homeDesc, path: u.home,
     altPath: URLS[lang === "pt" ? "en" : "pt"].home, css, themeColor: "#06332D",
-    extra: fonts + restaurantJsonLd(d, lang, warn),
+    extra: fonts + `<link rel="preload" as="image" href="${esc(img(d.hero.photo, 1800))}" fetchpriority="high">\n` + restaurantJsonLd(d, lang, warn),
   })}
 <body>
 
@@ -208,7 +243,7 @@ export function homePage(d, lang, css, warn) {
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(src(d.hero.photo))}')"></div>
+  <div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(img(d.hero.photo, 1800))}')"></div>
   <div class="hero-content">
     <h1 class="hero-title" data-text="${esc(d.site.name)}">${esc(d.site.name)}</h1>
     <p class="hero-lede">${esc(t.subtitle)}</p>
@@ -225,7 +260,7 @@ export function homePage(d, lang, css, warn) {
   <div class="section-ghost" aria-hidden="true">SOBRE</div>
   <div class="story-grid">
     <div class="story-photo">
-      <img src="${esc(src(d.about.photo))}" alt="${esc(d.site.name)} — ${esc(L(d.about, "title", lang))}" loading="lazy">
+      <img src="${esc(img(d.about.photo, 1000))}" alt="${esc(d.site.name)} — ${esc(L(d.about, "title", lang))}" loading="lazy">
       <div class="story-photo-tag"><span>${esc(d.about.photo_tag || "")}</span><span>Torrinha 86A</span></div>
     </div>
     <div class="story-text">
@@ -259,9 +294,10 @@ export function homePage(d, lang, css, warn) {
     <div class="wine-highlights">${(d.wine.regions || []).map((r) => `
       <div class="wine-region"><span class="wine-region-flag">${esc(r.region)}</span><h3 class="wine-region-name">${esc(r.name)}</h3><p class="wine-region-desc">${esc(L(r, "desc", lang))}</p></div>`).join("")}
     </div>
+    ${d.wine_list ? `<div class="wine-cta"><a href="${u.wine}" class="menu-cta-button">${t.wineCta} <span class="arr">&rarr;</span></a></div>` : ""}
   </div>
 </section>
-
+${pressSection(d, lang)}
 <section class="section instagram" id="gallery">
   <div class="section-ghost" aria-hidden="true">@NANIBISTROT</div>
   <div class="ig-head">
@@ -270,7 +306,7 @@ export function homePage(d, lang, css, warn) {
     <span class="cursive-accent">~ ${esc(L(d.instagram, "title", lang))}</span>
   </div>
   <div class="ig-grid">${(d.instagram.photos || []).filter(Boolean).map((p) => `
-    <a class="ig-tile" href="${ig}" target="_blank" rel="noopener" aria-label="Instagram @${esc(c.instagram)}"><img src="${esc(src(p))}" alt="" loading="lazy"><span class="ig-tile-icon">view ↗</span></a>`).join("")}
+    <a class="ig-tile" href="${ig}" target="_blank" rel="noopener" aria-label="Instagram @${esc(c.instagram)}"><img src="${esc(img(p, 500))}" alt="" loading="lazy"><span class="ig-tile-icon">view ↗</span></a>`).join("")}
   </div>
   <div class="ig-foot"><a href="${ig}" class="ig-follow" target="_blank" rel="noopener"><span>@${esc(c.instagram)}</span> <span class="arr">↗</span></a></div>
 </section>
@@ -373,9 +409,9 @@ export function menuPage(d, lang, css) {
   const dish = (x) => {
     const name = L(x, "name", lang), tag = L(x, "tag", lang), desc = L(x, "desc", lang);
     const photo = x.photo
-      ? `<div class="ph-wrap"><img class="ph" loading="lazy" src="${esc(src(x.photo))}" alt="${esc(name)}"></div>`
+      ? `<div class="ph-wrap"><img class="ph" loading="lazy" src="${esc(img(x.photo, 800))}" alt="${esc(name)}"></div>`
       : `<div class="ph-wrap"><div class="ph empty" aria-hidden="true"></div></div>`;
-    return `<article class="dish">${photo}<div class="dish-text"><div class="dname-row"><h3 class="dname">${esc(name)}${tag ? ` <small class="dtag">${esc(tag)}</small>` : ""}</h3><span class="dprice">${esc(x.price)}</span></div>${desc ? `<p class="ddesc">${esc(desc)}</p>` : ""}</div></article>`;
+    return `<article class="dish">${photo}<div class="dish-text"><div class="dname-row"><h3 class="dname">${esc(name)}${tag ? ` <small class="dtag">${esc(tag)}</small>` : ""}${dietPill(x.diet, lang)}</h3><span class="dprice">${esc(x.price)}</span></div>${desc ? `<p class="ddesc">${esc(desc)}</p>` : ""}</div></article>`;
   };
 
   const guide = () => {
@@ -398,7 +434,7 @@ export function menuPage(d, lang, css) {
     </div>
     <div class="modal-body">
       <ol class="steps">${steps.map((st, i) => `
-        <li class="step"><div class="step-img"><span class="nani-num">${i + 1}</span>${st.photo ? `<img src="${esc(src(st.photo))}" alt="${esc(L(st, "title", lang))}" loading="lazy">` : ""}</div><h4>${esc(L(st, "title", lang))}</h4><p>${esc(L(st, "text", lang))}</p></li>`).join("")}
+        <li class="step"><div class="step-img"><span class="nani-num">${i + 1}</span>${st.photo ? `<img src="${esc(img(st.photo, 900))}" alt="${esc(L(st, "title", lang))}" loading="lazy">` : ""}</div><h4>${esc(L(st, "title", lang))}</h4><p>${esc(L(st, "text", lang))}</p></li>`).join("")}
       </ol>
       <div class="modal-footnote">${esc(t.guideFoot)}</div>
     </div>
@@ -418,27 +454,60 @@ export function menuPage(d, lang, css) {
 <section class="course" id="${esc(s.id)}"><div class="course-head"><h2 class="course-title">${esc(L(s, "name", lang))}</h2>${sub ? `<div class="course-sub">${esc(sub)}</div>` : ""}</div>${body}${note}${s.id === "khinkali" ? guide() : ""}</section>`;
   };
 
+  const hasDiet = sections.some((s) => s.dishes.some((x) => x.diet));
+  const legend = hasDiet
+    ? `\n<p class="diet-legend"><small class="ddiet">${t.vegan}</small> ${esc(t.veganLegend)} &nbsp;·&nbsp; <small class="ddiet veg">${t.vegetarian}</small> ${esc(t.vegLegend)}</p>`
+    : "";
+  const wineLink = d.wine_list
+    ? `\n<section class="course wine-teaser" id="vinhos"><div class="course-head"><h2 class="course-title">${t.wine}</h2><div class="course-sub">${esc(t.wineTagline)}</div></div><p class="wine-teaser-text">${esc(t.wineIntro)}</p><p class="wine-teaser-cta"><a class="nani-btn" href="${u.wine}">${t.wineCta} <span aria-hidden="true">&rarr;</span></a></p></section>`
+    : "";
+
   return `${head({
     lang, title: t.menuTitle, desc: t.menuDesc, path: u.menu,
-    altPath: URLS[lang === "pt" ? "en" : "pt"].menu, css, themeColor: "#0E5751", extra: fonts,
+    altPath: URLS[lang === "pt" ? "en" : "pt"].menu, css, themeColor: "#0E5751", extra: fonts + menuJsonLd(d, lang),
   })}
 <body>
+${subHeader(d, lang, "menu", t.menuH1, t.subtitle)}
 
+<nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
+
+<main class="nani-wrap">${legend}${sections.map(section).join("")}${wineLink}
+<p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
+</main>
+${subFooter(d, lang)}
+<script>
+(function(){
+  // Open the khinkali guide when the URL points at it (also old #howto-khinkali links).
+  var ids=['como-comer-khinkali','how-to-eat-khinkali','howto-khinkali'];
+  function sync(){ var h=decodeURIComponent(location.hash.slice(1)); if(ids.indexOf(h)<0) return;
+    var g=document.querySelector('details.howto'); if(!g) return; g.open=true; g.scrollIntoView(); }
+  sync(); addEventListener('hashchange',sync);
+})();
+${LANG_LINK_SCRIPT}
+</script>
+</body>
+</html>
+`;
+}
+
+// Header/footer shared by the menu and the wine list.
+function subHeader(d, lang, page, h1, tagline) {
+  const t = T[lang], u = URLS[lang], c = d.contact;
+  return `
 <header class="nani-hero">
   <div class="nani-hero-top">
     <div class="nani-hero-info"><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></div>
-    ${langLinks(lang, URLS.pt.menu, URLS.en.menu, "nani-lang")}
+    ${langLinks(lang, URLS.pt[page], URLS.en[page], "nani-lang")}
   </div>
-  <h1 class="nani-hero-logo"><a href="${u.home}" aria-label="${esc(t.home)}"><img src="/photos/logo.png" alt="${esc(d.site.name)} · ${t.menuH1}" /></a></h1>
-  <p class="nani-hero-tagline">${esc(t.subtitle)}</p>
-</header>
+  <h1 class="nani-hero-logo"><a href="${u.home}" aria-label="${esc(t.home)}"><img src="/photos/logo.png" alt="${esc(d.site.name)} · ${esc(h1)}" /></a></h1>
+  <p class="nani-hero-tagline">${esc(tagline)}</p>
+</header>`;
+}
 
-<nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}</div></nav>
-
-<main class="nani-wrap">${sections.map(section).join("")}
-<p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
-</main>
-
+function subFooter(d, lang) {
+  const t = T[lang], c = d.contact;
+  const ig = igUrl(c.instagram), fork = esc(c.thefork);
+  return `
 <footer>
   <div class="footer-mark">Nani Bistrot</div>
   <div class="footer-grid">
@@ -449,15 +518,95 @@ export function menuPage(d, lang, css) {
   <div class="footer-cta"><a class="footer-reserve" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a></div>
   <div class="copyright">© ${esc(d.site.year)} Nani Porto · ${esc(L(d.site, "tagline", lang))}</div>
 </footer>
+`;
+}
 
+// schema.org Menu: sections, dishes, prices and vegan/vegetarian flags.
+function menuJsonLd(d, lang) {
+  const u = URLS[lang];
+  return ldScript({
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    "@id": `${ORIGIN}${u.menu}#menu`,
+    name: lang === "pt" ? "Ementa do Nani Bistrot" : "Nani Bistrot menu",
+    url: ORIGIN + u.menu,
+    inLanguage: HTML_LANG[lang],
+    hasMenuSection: d.menu.sections.map((s) => ({
+      "@type": "MenuSection",
+      name: L(s, "name", lang),
+      hasMenuItem: s.dishes.map((x) => {
+        const price = priceNumber(x.price);
+        return {
+          "@type": "MenuItem",
+          name: L(x, "name", lang),
+          description: L(x, "desc", lang) || undefined,
+          offers: price ? { "@type": "Offer", price, priceCurrency: "EUR" } : undefined,
+          suitableForDiet: DIET_URL[x.diet],
+        };
+      }),
+    })),
+  });
+}
+
+// =====================================================================
+// PRESS (homepage section)
+// =====================================================================
+function pressSection(d, lang) {
+  const t = T[lang], items = d.press || [];
+  if (!items.length) return "";
+  return `
+<section class="section press" id="press">
+  <div class="press-wrap">
+    <span class="kicker center">${t.pressKicker}</span>
+    <h2 class="section-title">${t.pressTitle}</h2>
+    <ul class="press-list">${items.map((p) => `
+      <li><a class="press-item" href="${esc(p.url)}" target="_blank" rel="noopener" hreflang="pt"><span class="press-outlet">${esc(p.outlet)}${p.year ? ` · ${esc(p.year)}` : ""}</span><span class="press-title">${esc(L(p, "title", lang))}</span><span class="press-arr" aria-hidden="true">↗</span></a></li>`).join("")}
+    </ul>
+  </div>
+</section>
+`;
+}
+
+// =====================================================================
+// WINE LIST
+// =====================================================================
+export function winePage(d, lang, css) {
+  const t = T[lang], u = URLS[lang];
+  const fonts = `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n`;
+  const sections = d.wine_list.sections;
+  const price = (it, kind) => {
+    const g = it.glass, b = it.bottle;
+    const small = kind === "spirit" ? t.dose : t.glass;
+    if (g && b) return `${small} ${money(g, lang)} · ${t.bottle} ${money(b, lang)}`;
+    if (b) return `${t.bottle} ${money(b, lang)}`;
+    return money(g ?? it.price, lang);
+  };
+  const row = (it, kind) => {
+    const name = it.name || L(it, "name", lang);
+    const notes = L(it, "notes", lang);
+    return `<li class="wrow"><div class="wtop"><h3 class="wname">${esc(name)}</h3><span class="wprice">${esc(price(it, kind))}</span></div>${notes ? `<p class="wnote">${esc(notes)}</p>` : ""}</li>`;
+  };
+  const section = (s) => {
+    const sub = L(s, "sub", lang);
+    return `
+<section class="course" id="${esc(s.id)}"><div class="course-head"><h2 class="course-title">${esc(L(s, "name", lang))}</h2>${sub ? `<div class="course-sub">${esc(sub)}</div>` : ""}</div><ul class="wlist">${s.items.map((it) => row(it, s.kind)).join("")}</ul></section>`;
+  };
+  return `${head({
+    lang, title: t.wineTitle, desc: t.wineDesc, path: u.wine,
+    altPath: URLS[lang === "pt" ? "en" : "pt"].wine, css, themeColor: "#0E5751", extra: fonts,
+  })}
+<body>
+${subHeader(d, lang, "wine", t.wineH1, t.wineTagline)}
+
+<nav class="catnav" aria-label="${esc(t.wineSections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
+
+<main class="nani-wrap">
+<p class="wine-intro">${esc(t.wineIntro)}</p>${sections.map(section).join("")}
+<p class="wine-teaser-cta"><a class="nani-btn" href="${u.menu}">${t.viewFullMenu} <span aria-hidden="true">&rarr;</span></a></p>
+<p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
+</main>
+${subFooter(d, lang)}
 <script>
-(function(){
-  // Open the khinkali guide when the URL points at it (also old #howto-khinkali links).
-  var ids=['como-comer-khinkali','how-to-eat-khinkali','howto-khinkali'];
-  function sync(){ var h=decodeURIComponent(location.hash.slice(1)); if(ids.indexOf(h)<0) return;
-    var g=document.querySelector('details.howto'); if(!g) return; g.open=true; g.scrollIntoView(); }
-  sync(); addEventListener('hashchange',sync);
-})();
 ${LANG_LINK_SCRIPT}
 </script>
 </body>

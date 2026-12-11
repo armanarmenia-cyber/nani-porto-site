@@ -510,3 +510,40 @@
   }
   ol.steps{list-style:none; margin:0; padding:0}
   footer .footer-grid p + p{margin-top:4px}
+
+  /* vegan / vegetarian labels */
+  .ddiet{
+    display:inline-block; vertical-align:2px; margin-left:8px;
+    padding:2px 8px; border-radius:999px;
+    border:1px solid var(--teal); color:var(--teal);
+    font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; line-height:1.35;
+  }
+  .ddiet.veg{border-color:var(--coral); color:#B4614D}
+  .diet-legend{margin:32px auto 0; text-align:center; font-size:13px; color:var(--muted); line-height:2}
+  .diet-legend .ddiet{margin:0 4px 0 0}
+
+  /* buttons + wine teaser on the menu */
+  .nani-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 30px; border-radius:999px;
+    background:var(--teal); color:var(--cream) !important; text-decoration:none !important;
+    font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
+    transition:background .2s, transform .2s;
+  }
+  .nani-btn:hover{background:var(--teal-deep); transform:translateY(-1px)}
+  .wine-teaser-text{max-width:640px; margin:0 auto; text-align:center; font-size:15px; line-height:1.7; color:var(--muted)}
+  .wine-teaser-cta{text-align:center; margin:28px 0 8px}
+
+  /* wine list page */
+  .wine-intro{max-width:680px; margin:48px auto 0; text-align:center; font-size:16px; line-height:1.75; color:var(--ink)}
+  ul.wlist{list-style:none; margin:0 auto; padding:0; max-width:760px}
+  .wrow{padding:16px 0; border-bottom:1px dashed var(--line)}
+  .wrow:last-child{border-bottom:0}
+  .wtop{display:flex; align-items:baseline; gap:16px}
+  .wname{margin:0; flex:1; font-size:17px; font-weight:600; color:var(--ink); letter-spacing:-.005em}
+  .wprice{white-space:nowrap; color:var(--coral); font-weight:600; font-size:14px}
+  .wnote{margin:4px 0 0; font-size:13px; color:var(--muted); line-height:1.5}
+  @media (max-width:640px){
+    .wtop{flex-wrap:wrap; gap:4px}
+    .wprice{width:100%}
+  }

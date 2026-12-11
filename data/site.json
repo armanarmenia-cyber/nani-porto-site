@@ -145,7 +145,8 @@
             "desc_pt": "Entrada georgiana de legumes assados e nozes, servida em pequenas bolas com pão.",
             "desc_en": "Georgian appetizer of roasted vegetables and walnuts, served as small balls with bread.",
             "price": "7 €",
-            "photo": "photos/mub0bant.jpg"
+            "photo": "photos/mub0bant.jpg",
+            "diet": "vegan"
           },
           {
             "name_pt": "Rolinhos de Berinjela",
@@ -155,7 +156,8 @@
             "desc_pt": "Fatias finas de beringela assada recheadas com creme de nozes e queijo, regadas com xarope de romã.",
             "desc_en": "Roasted eggplant wrapped around walnut-cheese spread, finished with pomegranate molasses.",
             "price": "9 €",
-            "photo": "photos/mub0f7ja.jpg"
+            "photo": "photos/mub0f7ja.jpg",
+            "diet": "vegetarian"
           },
           {
             "name_pt": "Pickles Caseiros",
@@ -165,7 +167,8 @@
             "desc_pt": "legumes da horta sazonais em pickle",
             "desc_en": "seasonal pickled farm vegetables, made in-house.",
             "price": "3 €",
-            "photo": "photos/img_6658_18-mub0c2lv.jpg"
+            "photo": "photos/img_6658_18-mub0c2lv.jpg",
+            "diet": "vegan"
           },
           {
             "name_pt": "«Gazpacho» Branco Arménio",
@@ -186,7 +189,8 @@
             "desc_pt": "Legumes salteados com ervas aromáticas — receita tradicional arménia.",
             "desc_en": "Sautéed vegetables with aromatic herbs — traditional Armenian recipe.",
             "price": "8 €",
-            "photo": "photos/img_0879.jpeg"
+            "photo": "photos/img_0879.jpeg",
+            "diet": "vegan"
           }
         ]
       },
@@ -208,7 +212,8 @@
             "desc_pt": "Tomate e pepino, cebola roxa, coentros e azeite aromático.",
             "desc_en": "Chunky tomato–cucumber, red onion, coriander and aromatic oil.",
             "price": "9 €",
-            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63.jpeg"
+            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63.jpeg",
+            "diet": "vegan"
           },
           {
             "name_pt": "Legumes e Molho de Nozes",
@@ -218,7 +223,8 @@
             "desc_pt": "Legumes frescos com molho cremoso de nozes, alho e ervas.",
             "desc_en": "Fresh vegetables dressed in a garlicky walnut-herb vinaigrette.",
             "price": "10 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2.jpeg"
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-2.jpeg",
+            "diet": "vegan"
           }
         ]
       },
@@ -240,7 +246,8 @@
             "desc_pt": "Pastel fino e crocante, recheado com queijo derretido e ervas frescas.",
             "desc_en": "Paper-thin griddled flatbread filled with melting cheese and fresh herbs.",
             "price": "8 €",
-            "photo": "photos/70fc20b8-340e-4215-b0ef-22bb43817d80-4.jpeg"
+            "photo": "photos/70fc20b8-340e-4215-b0ef-22bb43817d80-4.jpeg",
+            "diet": "vegetarian"
           },
           {
             "name_pt": "Pão Achatado de Carne",
@@ -292,7 +299,8 @@
             "desc_pt": "Feijão vermelho cozido com tomate, alho e especiarias georgianas.",
             "desc_en": "Slow-cooked red beans with tomato, garlic and Georgian spices.",
             "price": "8 €",
-            "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg"
+            "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg",
+            "diet": "vegan"
           },
           {
             "name_pt": "Dolma",
@@ -344,7 +352,8 @@
             "desc_pt": "Versão vegetariana com cogumelos salteados, tomilho e um toque de natas.",
             "desc_en": "Vegetarian version with sautéed mushrooms, thyme and a touch of cream.",
             "price": "9 €",
-            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63-1.jpeg"
+            "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63-1.jpeg",
+            "diet": "vegetarian"
           }
         ]
       },
@@ -366,7 +375,8 @@
             "desc_pt": "Pão em forma de barco, recheado com queijos georgianos e portugueses, coberto com gema de ovo e manteiga.",
             "desc_en": "Boat-shaped bread filled with Georgian and Portuguese cheeses, topped with egg yolk and butter.",
             "price": "17 €",
-            "photo": "photos/muazlp9d.jpg"
+            "photo": "photos/muazlp9d.jpg",
+            "diet": "vegetarian"
           },
           {
             "name_pt": "Megreleano",
@@ -376,7 +386,8 @@
             "desc_pt": "Pão georgiano recheado e coberto com uma mistura de queijos salgados da Geórgia.",
             "desc_en": "Georgian cheese bread filled and topped with salty Georgian cheeses.",
             "price": "17 €",
-            "photo": "photos/img_6658_69-muazmhre.jpg"
+            "photo": "photos/img_6658_69-muazmhre.jpg",
+            "diet": "vegetarian"
           },
           {
             "name_pt": "Aquele com Estragão",
@@ -386,7 +397,8 @@
             "desc_pt": "Khachapuri imeretiano: pão redondo recheado com queijo, com um toque de estragão.",
             "desc_en": "Imeretian khachapuri: round bread filled with cheese, with a touch of tarragon.",
             "price": "17 €",
-            "photo": ""
+            "photo": "",
+            "diet": "vegetarian"
           }
         ]
       },
@@ -480,7 +492,8 @@
             "desc_pt": "Legumes variados, batatas, lavash com molho da casa.",
             "desc_en": "Mixed vegetables, potatoes, served on lavash with house sauce.",
             "price": "12 €",
-            "photo": "photos/muazpl1s.jpg"
+            "photo": "photos/muazpl1s.jpg",
+            "diet": "vegan"
           },
           {
             "name_pt": "Batatinhas com Azeite de Alho",
@@ -490,7 +503,8 @@
             "desc_pt": "Batatinhas douradas e crocantes com azeite de alho.",
             "desc_en": "Golden, crispy baby potatoes with garlic oil.",
             "price": "6 €",
-            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-6.jpeg"
+            "photo": "photos/7f4ae9ca0446cbc23e71d8d395a98428-6.jpeg",
+            "diet": "vegan"
           }
         ]
       },
@@ -549,5 +563,296 @@
         "text_en": "The thick twisted top stays on the plate. At the end you count them — that's how you know how many you ate."
       }
     ]
-  }
+  },
+  "wine_list": {
+    "sections": [
+      {
+        "id": "brancos",
+        "name_pt": "Brancos",
+        "name_en": "White",
+        "items": [
+          {
+            "name": "Kef by Karas",
+            "notes_pt": "Arménia · Kangun & Chenin Blanc",
+            "notes_en": "Armenia · Kangun & Chenin Blanc",
+            "glass": "6",
+            "bottle": "24"
+          },
+          {
+            "name": "Koncho Tsinandali",
+            "notes_pt": "Geórgia · Rkatsiteli & Mtsvane · Kakheti",
+            "notes_en": "Georgia · Rkatsiteli & Mtsvane · Kakheti",
+            "glass": "6",
+            "bottle": "22"
+          },
+          {
+            "name": "Sparkling Extra Brut",
+            "notes_pt": "Arménia · Rkatsiteli · Charmat",
+            "notes_en": "Armenia · Rkatsiteli · Charmat",
+            "glass": "7",
+            "bottle": "27"
+          },
+          {
+            "name": "Hin Areni Voskehat",
+            "notes_pt": "Arménia · Voskehat · Vayots Dzor · vinha de altitude",
+            "notes_en": "Armenia · Voskehat · Vayots Dzor · high-altitude",
+            "bottle": "27"
+          },
+          {
+            "name": "Sparkling Keush Ultra",
+            "notes_pt": "Arménia · Areni Blanc de Noir · método tradicional",
+            "notes_en": "Armenia · Areni Blanc de Noir · traditional method",
+            "bottle": "42"
+          },
+          {
+            "name": "NOA Cuvée Reserve",
+            "notes_pt": "Arménia · 5 castas autóctones · estágio em barrica",
+            "notes_en": "Armenia · 5 native grapes · barrel-aged",
+            "bottle": "42"
+          },
+          {
+            "name": "Zorah Voski",
+            "notes_pt": "Arménia · Voskehat & Garandmak · vinha de altitude",
+            "notes_en": "Armenia · Voskehat & Garandmak · high-altitude",
+            "bottle": "43"
+          },
+          {
+            "name": "Tiko Estate Pet-Nat",
+            "notes_pt": "Geórgia · pét-nat · intervenção mínima",
+            "notes_en": "Georgia · pét-nat · low intervention",
+            "bottle": "45"
+          }
+        ]
+      },
+      {
+        "id": "laranja",
+        "name_pt": "Laranja",
+        "name_en": "Orange",
+        "sub_pt": "vinhos de curtimenta",
+        "sub_en": "skin-contact wines",
+        "items": [
+          {
+            "name": "Chona's Marani Kisi",
+            "notes_pt": "Geórgia · Kisi & Mtsvane · qvevri",
+            "notes_en": "Georgia · Kisi & Mtsvane · qvevri",
+            "glass": "7",
+            "bottle": "35"
+          },
+          {
+            "name": "Karas Kraki Ktor",
+            "notes_pt": "Arménia · Kangun · karas",
+            "notes_en": "Armenia · Kangun · karas",
+            "glass": "8",
+            "bottle": "45"
+          },
+          {
+            "name": "Glekhuri Kisi Qvevri",
+            "notes_pt": "Geórgia · Kisi · qvevri · Kisiskhevi",
+            "notes_en": "Georgia · Kisi · qvevri · Kisiskhevi",
+            "bottle": "38"
+          }
+        ]
+      },
+      {
+        "id": "meio-doces",
+        "name_pt": "Prazer culposo",
+        "name_en": "Guilty pleasure",
+        "sub_pt": "meio-doces",
+        "sub_en": "semi-sweet",
+        "items": [
+          {
+            "name": "Armenia Pomegranate",
+            "notes_pt": "Arménia · romã · meio-doce",
+            "notes_en": "Armenia · pomegranate · semi-sweet",
+            "glass": "6",
+            "bottle": "24"
+          },
+          {
+            "name": "Koncho Kindzmarauli",
+            "notes_pt": "Geórgia · Saperavi · meio-doce",
+            "notes_en": "Georgia · Saperavi · semi-sweet",
+            "glass": "7",
+            "bottle": "26"
+          }
+        ]
+      },
+      {
+        "id": "tintos",
+        "name_pt": "Tintos",
+        "name_en": "Red",
+        "items": [
+          {
+            "name": "Kef by Karas",
+            "notes_pt": "Arménia · Areni & Malbec",
+            "notes_en": "Armenia · Areni & Malbec",
+            "glass": "6",
+            "bottle": "24"
+          },
+          {
+            "name": "Koncho Saperavi",
+            "notes_pt": "Geórgia · Saperavi · Kakheti",
+            "notes_en": "Georgia · Saperavi · Kakheti",
+            "glass": "6",
+            "bottle": "22"
+          },
+          {
+            "name": "Hin Areni Areni Noir 2020",
+            "notes_pt": "Arménia · Areni Noir · Vayots Dzor",
+            "notes_en": "Armenia · Areni Noir · Vayots Dzor",
+            "bottle": "27"
+          },
+          {
+            "name": "Orilo Saperavi Khashmi 2020",
+            "notes_pt": "Geórgia · Saperavi · vinha única em Khashmi",
+            "notes_en": "Georgia · Saperavi · Khashmi single vineyard",
+            "bottle": "35"
+          },
+          {
+            "name": "Glekhuri Kisiskhevi Saperavi",
+            "notes_pt": "Geórgia · Saperavi · qvevri · Glekhuri",
+            "notes_en": "Georgia · Saperavi · qvevri · Glekhuri",
+            "bottle": "35"
+          },
+          {
+            "name": "Kraki Ktor Syrah Volcanic 2022",
+            "notes_pt": "Arménia · Syrah · solo vulcânico",
+            "notes_en": "Armenia · Syrah · volcanic soil",
+            "bottle": "37"
+          },
+          {
+            "name": "Zorah Karasi Areni 2021",
+            "notes_pt": "Arménia · Areni · karas · Vayots Dzor",
+            "notes_en": "Armenia · Areni · karas · Vayots Dzor",
+            "bottle": "55"
+          },
+          {
+            "name": "Grand Karas 2018",
+            "notes_pt": "Arménia · Syrah, Montepulciano, Ancellotta",
+            "notes_en": "Armenia · Syrah, Montepulciano, Ancellotta",
+            "bottle": "65"
+          }
+        ]
+      },
+      {
+        "id": "destilados",
+        "name_pt": "Destilados",
+        "name_en": "Spirits",
+        "kind": "spirit",
+        "items": [
+          {
+            "name": "Ararat Coffee / Apricot",
+            "price": "5"
+          },
+          {
+            "name": "Ararat 7 Years",
+            "price": "5"
+          },
+          {
+            "name": "Ararat 10 Years",
+            "price": "6.5"
+          },
+          {
+            "name": "Chacha",
+            "glass": "3.5",
+            "bottle": "69"
+          },
+          {
+            "name": "Vodka",
+            "glass": "3",
+            "bottle": "40"
+          }
+        ]
+      },
+      {
+        "id": "outras-bebidas",
+        "name_pt": "Outras bebidas",
+        "name_en": "Other drinks",
+        "kind": "other",
+        "items": [
+          {
+            "name_pt": "Água",
+            "name_en": "Water",
+            "price": "3"
+          },
+          {
+            "name_pt": "Refrigerantes",
+            "name_en": "Soft drinks",
+            "price": "2"
+          },
+          {
+            "name_pt": "Kompot caseiro",
+            "name_en": "Homemade kompot",
+            "price": "3"
+          },
+          {
+            "name": "Super Bock",
+            "price": "2.5"
+          },
+          {
+            "name_pt": "Cerveja artesanal",
+            "name_en": "Craft beer",
+            "price": "4"
+          },
+          {
+            "name_pt": "Cerveja arménia",
+            "name_en": "Armenian beer",
+            "price": "5"
+          },
+          {
+            "name_pt": "Limonada artesanal",
+            "name_en": "Craft lemonade",
+            "price": "3.5"
+          },
+          {
+            "name_pt": "Limonada georgiana",
+            "name_en": "Georgian lemonade",
+            "price": "6"
+          },
+          {
+            "name": "Espresso",
+            "price": "1"
+          },
+          {
+            "name": "Americano",
+            "price": "2"
+          },
+          {
+            "name_pt": "Chá",
+            "name_en": "Tea",
+            "price": "3.5"
+          }
+        ]
+      }
+    ]
+  },
+  "press": [
+    {
+      "outlet": "Time Out Porto",
+      "year": "2026",
+      "title_pt": "Os 50 melhores restaurantes do Porto",
+      "title_en": "The 50 best restaurants in Porto",
+      "url": "https://www.timeout.pt/porto/pt/restaurantes/os-melhores-restaurantes-no-porto"
+    },
+    {
+      "outlet": "Time Out Porto",
+      "year": "2026",
+      "title_pt": "Já comeu folhas de videira? O Nani Bistrot quer que vá apanhá-las ao Douro",
+      "title_en": "Vine leaves from the Douro for Nani's dolma",
+      "url": "https://www.timeout.pt/porto/pt/noticias/ja-comeu-folhas-de-videira-o-nani-bistrot-quer-que-va-apanha-las-ao-douro-052926"
+    },
+    {
+      "outlet": "Time Out Porto",
+      "year": "",
+      "title_pt": "Os melhores restaurantes de comida do mundo no Porto",
+      "title_en": "The best world-cuisine restaurants in Porto",
+      "url": "https://www.timeout.pt/porto/pt/restaurantes/os-melhores-restaurantes-do-mundo-no-porto"
+    },
+    {
+      "outlet": "Time Out Porto",
+      "year": "2024",
+      "title_pt": "Nani: a cozinha arménio-georgiana chegou ao Porto",
+      "title_en": "Nani: Armenian-Georgian cooking arrives in Porto",
+      "url": "https://www.timeout.pt/porto/pt/noticias/nani-bistrot-032024"
+    }
+  ]
 }

@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { homePage, menuPage, ORIGIN } from "../src/pages.mjs";
+import { homePage, menuPage, winePage, ORIGIN } from "../src/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -42,9 +42,14 @@ const pages = {
   "menu/index.html": menuPage(site, "pt", css.menu),
   "en/menu/index.html": menuPage(site, "en", css.menu),
 };
+const hasWine = site.wine_list?.sections?.some((s) => s.items?.length);
+if (hasWine) {
+  pages["vinhos/index.html"] = winePage(site, "pt", css.menu);
+  pages["en/wine/index.html"] = winePage(site, "en", css.menu);
+}
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
 
-write("sitemap.xml", sitemap(["/", "/menu/", "/en/", "/en/menu/"]));
+write("sitemap.xml", sitemap(["/", "/menu/", "/en/", "/en/menu/", ...(hasWine ? ["/vinhos/", "/en/wine/"] : [])]));
 write("robots.txt", [
   "User-agent: *",
   "Disallow: /admin/",
@@ -109,5 +114,8 @@ function validate(d) {
       if (x.photo && !fs.existsSync(path.join(ROOT, x.photo))) warn(`photo not found: ${x.photo} (dish "${x.name_pt}")`);
     }
   }
+  for (const s of d.wine_list?.sections || [])
+    for (const it of s.items || [])
+      if (!(it.price || it.glass || it.bottle)) warn(`wine list: "${it.name || it.name_pt}" has no price`);
   if (!ids.has("khinkali")) warn('no section with id "khinkali" — the khinkali guide will not be shown');
 }
