@@ -552,15 +552,12 @@
   .nani-btn.ghost{background:transparent; color:var(--teal) !important; border:1px solid var(--teal)}
   .nani-btn.ghost:hover{background:rgba(14,87,81,.06)}
   .xmas-intro{text-align:center; padding:64px 0 8px; max-width:720px; margin:0 auto}
-  .xmas-title{
-    margin:0; font-family:'DM Serif Display', Georgia, serif; font-weight:400;
-    font-size:clamp(44px, 7vw, 76px); line-height:1; color:var(--teal); letter-spacing:-.01em;
-  }
-  .xmas-when{margin:14px 0 0; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:#B4614D; font-weight:600}
+  .xmas-title{margin:0; font-weight:400; font-size:clamp(64px, 10vw, 124px); line-height:1; color:var(--teal)}
+  .xmas-when{margin:18px 0 0; font-size:14px; line-height:1; color:#B4614D}
   .xmas-lede{margin:24px auto 0; max-width:620px; text-wrap:balance; font-size:18px; line-height:1.6; color:var(--ink)}
   .xmas-price{margin:22px 0 0; display:flex; flex-direction:column; align-items:center; gap:4px}
-  .xmas-price .xp{font-family:'DM Serif Display', Georgia, serif; font-size:34px; line-height:1.1; color:var(--teal)}
-  .xmas-price .xp-per{font-size:13px; letter-spacing:.06em; color:var(--muted)}
+  .xmas-price .xp{font-size:46px; line-height:1.1; color:var(--teal)}
+  .xmas-price .xp-per{margin-top:6px; font-size:11px; line-height:1; color:var(--muted)}
   .xmas-ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:30px 0 0}
 
   .xmas-menus{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; padding:56px 0 0}
@@ -571,11 +568,8 @@
   .xmas-card .ph-wrap{margin-bottom:0; border-radius:14px}
   .xmas-card-body{padding:22px 10px 12px}
   .xmas-num{font-size:12px; letter-spacing:.2em; color:#B4614D; font-weight:600}
-  .xmas-name{
-    margin:6px 0 0; font-family:'DM Serif Display', Georgia, serif; font-weight:400;
-    font-size:34px; line-height:1.05; color:var(--teal);
-  }
-  .xmas-tag{margin-top:8px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  .xmas-name{margin:8px 0 0; font-weight:400; font-size:52px; line-height:1; color:var(--teal)}
+  .xmas-tag{margin-top:10px; font-size:12px; line-height:1; color:var(--muted)}
   ul.xmas-items{list-style:none; margin:20px 0 0; padding:18px 0 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:14px}
   .xmas-items li{display:flex; flex-direction:column; gap:2px}
   .xi-name{font-size:16px; font-weight:600; color:var(--ink); line-height:1.3}
@@ -586,7 +580,7 @@
     background:var(--coral); color:#06332D;
     display:flex; align-items:baseline; justify-content:center; gap:8px 18px; flex-wrap:wrap; text-align:center;
   }
-  .xmas-band .xb-k{font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:700}
+  .xmas-band .xb-k{font-size:12px; line-height:1}
   .xmas-band .xb-t{font-size:17px; font-weight:500}
 
   ul.xmas-notes{list-style:none; margin:36px auto 0; padding:0; max-width:680px; display:flex; flex-direction:column; gap:12px}
@@ -602,7 +596,7 @@
     transition:background .2s;
   }
   .xmas-banner:hover{background:var(--coral-soft)}
-  .xmas-banner .xb-k{font-family:'Inter', sans-serif; font-weight:700; font-size:16px}
+  .xmas-banner .xb-k{font-size:24px; line-height:1}
   .xmas-banner .xb-t{font-size:14px}
   .xmas-banner .xb-cta{font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; border-bottom:1px solid currentColor}
 
@@ -611,9 +605,17 @@
   }
   @media (max-width:640px){
     .xmas-intro{padding-top:44px}
+    .xmas-title{font-size:clamp(44px, 14vw, 64px)}
+    .xmas-when{font-size:12px}
     .xmas-lede{font-size:16px}
     .xmas-band{border-radius:22px; padding:18px 20px}
     .xmas-band .xb-t{font-size:15px}
     .xmas-ctas{flex-direction:column; align-items:stretch; padding:0 8px}
     .xmas-ctas .nani-btn{justify-content:center}
   }
+
+  /* brand type outlines (Maltiner Display / Altone), see scripts/brand-type.py */
+  .bt{display:inline-block; overflow:visible; flex:none}
+  .bt-m{vertical-align:-.25em}
+  .bt-a{vertical-align:-.3em}
+  .vh{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}

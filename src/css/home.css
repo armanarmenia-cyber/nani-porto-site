@@ -684,7 +684,7 @@
     transition:background .25s, transform .25s;
   }
   .hero-xmas:hover{background:rgba(6,51,45,.8); transform:translateY(-2px)}
-  .hero-xmas .xb-k{font-family:'DM Serif Display', serif; font-size:18px; color:var(--coral)}
+  .hero-xmas .xb-k{font-size:24px; line-height:1; color:var(--coral)}
   .hero-xmas .xb-t{font-size:13px; font-weight:400}
   .hero-xmas .xb-cta{font:600 11px/1 'Inconsolata', monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--coral)}
   @media (max-width:640px){
@@ -693,13 +693,15 @@
 
   /* ============ NATAL — block right after the hero ============ */
   .xh-wrap{position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:0 60px; text-align:center}
+  .xh-title{font-size:clamp(64px, 9.5vw, 128px); line-height:1; margin:0}
+  .xh-when{margin:20px 0 30px; font-size:15px; line-height:1; color:var(--coral)}
   .xh-lede{
     font-family:'Inter', sans-serif; font-weight:300; font-size:17px; line-height:1.7;
     color:rgba(245,237,224,.78); max-width:560px; margin:0 auto; text-wrap:balance;
   }
   .xh-price{margin:22px 0 0; display:flex; flex-direction:column; align-items:center; gap:6px}
-  .xh-price span{font-family:'DM Serif Display', Georgia, serif; font-size:clamp(32px, 3.6vw, 44px); line-height:1.1; color:var(--cream)}
-  .xh-price small{font:500 11px/1.4 'Inconsolata', monospace; letter-spacing:.26em; text-transform:uppercase; color:var(--coral-soft)}
+  .xh-price span{font-size:clamp(40px, 4.4vw, 54px); line-height:1.1; color:var(--cream)}
+  .xh-price small{margin-top:6px; font-size:11px; line-height:1; color:var(--coral-soft)}
   .xh-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin:52px 0 0; text-align:left}
   .xh-card{
     display:flex; flex-direction:column; padding:12px;
@@ -712,7 +714,7 @@
   .xh-card:hover .xh-ph img{transform:scale(1.04)}
   .xh-body{padding:22px 10px 12px}
   .xh-num{font:500 11px/1 'Inconsolata', monospace; letter-spacing:.3em; color:var(--coral)}
-  .xh-name{margin:8px 0 16px; font-family:'DM Serif Display', Georgia, serif; font-weight:400; font-size:34px; line-height:1.05; color:var(--cream)}
+  .xh-name{margin:10px 0 16px; font-weight:400; font-size:52px; line-height:1; color:var(--cream)}
   .xh-items{list-style:none; margin:0; padding:16px 0 0; border-top:1px solid rgba(238,140,117,.22); display:flex; flex-direction:column; gap:7px}
   .xh-items li{font-size:15px; line-height:1.4; color:rgba(245,237,224,.82)}
   .xh-band{
@@ -720,7 +722,7 @@
     display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:6px 18px;
     font-size:16px; font-weight:500;
   }
-  .xh-band .xb-k{font:700 11px/1.4 'Inconsolata', monospace; letter-spacing:.26em; text-transform:uppercase}
+  .xh-band .xb-k{font-size:12px; line-height:1}
   .xh-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:40px}
   .xh-more{
     display:inline-block; margin-top:26px; padding-bottom:4px;
@@ -736,8 +738,16 @@
     .xh-grid{margin-top:40px; gap:16px}
     .xh-ph{aspect-ratio:16/7}
     .xh-body{padding:16px 8px 8px}
-    .xh-name{font-size:30px; margin:6px 0 12px}
+    .xh-name{font-size:44px; margin:8px 0 12px}
+    .xh-title{font-size:clamp(44px, 14vw, 64px)}
+    .xh-when{font-size:12px; margin:16px 0 24px}
     .xh-band{padding:16px 18px; font-size:15px}
     .xh-ctas{flex-direction:column; align-items:stretch}
     .xh-ctas .hero-cta{justify-content:center}
   }
+
+  /* brand type outlines (Maltiner Display / Altone), see scripts/brand-type.py */
+  .bt{display:inline-block; overflow:visible; flex:none}
+  .bt-m{vertical-align:-.25em}
+  .bt-a{vertical-align:-.3em}
+  .vh{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}

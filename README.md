@@ -62,3 +62,18 @@ and the ready message `christmas.<lang>.wa_text`.
 Preview images for shared links: `photos/natal-og-pt.jpg`, `photos/natal-og-en.jpg`.
 Next year: update `until`, the copy and the menus; delete the block to remove the pages.
 
+## Brand fonts (Maltiner Display, Altone)
+
+The Christmas headings, menu names, price and small labels use the brand fonts
+of the printed menu. The fonts are licensed for desktop use, so their files are
+**not** on the site: `scripts/brand-type.py` turns those strings into SVG
+outlines (`src/brand-type.json`), and the build inlines them with the real text
+next to them for Google and screen readers. After changing the Christmas copy,
+run (on the Mac with the fonts installed):
+
+    pip3 install fonttools uharfbuzz
+    python3 scripts/brand-type.py ~/Library/Fonts/MaltinerDisplay.ttf ~/Library/Fonts/Altone-Regular.ttf
+
+A string without outlines falls back to plain text and the build prints a warning.
+Never commit the font files.
+
