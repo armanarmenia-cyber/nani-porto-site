@@ -31,7 +31,8 @@
     "instagram": "nanibistrot",
     "thefork": "https://widget.thefork.com/5e418a0f-9cc2-47ca-a62c-bd1ace24f1eb",
     "title_pt": "Até já, no Porto",
-    "title_en": "See you in Porto"
+    "title_en": "See you in Porto",
+    "whatsapp": "+351 934 258 359"
   },
   "hours": {
     "lines_pt": [
@@ -890,7 +891,11 @@
       "meta_title": "Jantar de Natal no Porto · 24 e 25 de dezembro | Nani Bistrot",
       "meta_desc": "Natal no Nani Bistrot: três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. 24 e 25 de dezembro, ao jantar, na Rua da Torrinha, Porto.",
       "banner": "24 e 25 de dezembro, ao jantar · menus para dois, 36 € por pessoa",
-      "banner_cta": "Ver menus de Natal"
+      "banner_cta": "Ver menus de Natal",
+      "kicker": "natal",
+      "when_long": "24 e 25 de dezembro, ao jantar",
+      "wa_text": "Olá! Gostaria de reservar uma mesa para o Natal.",
+      "more": "Ver os menus em detalhe"
     },
     "en": {
       "title": "Christmas at Nani",
@@ -909,7 +914,11 @@
       "meta_title": "Christmas Dinner in Porto · 24 & 25 December | Nani Bistrot",
       "meta_desc": "Christmas at Nani Bistrot: three Armenian-Georgian menus for two to share, €36 per person with water and wine. 24 & 25 December, dinner, Rua da Torrinha, Porto.",
       "banner": "24 & 25 December, dinner · menus for two, €36 per person",
-      "banner_cta": "See the Christmas menus"
+      "banner_cta": "See the Christmas menus",
+      "kicker": "christmas",
+      "when_long": "24 & 25 December, dinner",
+      "wa_text": "Hello, I'd like to book a table for Christmas.",
+      "more": "See the menus in detail"
     },
     "menus": [
       {

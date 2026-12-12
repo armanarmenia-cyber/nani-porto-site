@@ -55,8 +55,10 @@ Local preview: `node scripts/build.mjs && npx serve dist` (or `python3 -m http.s
 
 `christmas` in `site.json` (not in the admin): PT/EN copy, the three menus and
 `until` (YYYY-MM-DD). While it exists, `/natal/` and `/en/christmas/` are built.
-The pill in the homepage hero and the banner on top of the menu link to it and
-disappear after `until` (left out of new builds and removed in the browser).
+The homepage shows a Christmas block right after the hero (`#natal`, the hero pill
+scrolls to it) and the menu has a banner; both disappear after `until` (left out of
+new builds and removed in the browser). "Text us on WhatsApp" uses `contact.whatsapp`
+and the ready message `christmas.<lang>.wa_text`.
 Preview images for shared links: `photos/natal-og-pt.jpg`, `photos/natal-og-en.jpg`.
 Next year: update `until`, the copy and the menus; delete the block to remove the pages.
 

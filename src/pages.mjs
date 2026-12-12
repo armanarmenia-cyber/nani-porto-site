@@ -45,7 +45,7 @@ const T = {
     pressKicker: "imprensa", pressTitle: "Na imprensa",
     vegan: "vegan", vegetarian: "vegetariano",
     veganLegend: "sem produtos de origem animal", vegLegend: "sem carne nem peixe",
-    callUs: "Ligar", xmasMenus: "Menus de Natal",
+    textUs: "Mensagem no WhatsApp", xmasMenus: "Menus de Natal",
   },
   en: {
     subtitle: "Armenian and Georgian restaurant in Porto",
@@ -77,7 +77,7 @@ const T = {
     pressKicker: "press", pressTitle: "In the press",
     vegan: "vegan", vegetarian: "vegetarian",
     veganLegend: "no animal products", vegLegend: "no meat or fish",
-    callUs: "Call", xmasMenus: "Christmas menus",
+    textUs: "Text us on WhatsApp", xmasMenus: "Christmas menus",
   },
 };
 
@@ -107,10 +107,14 @@ const priceNumber = (v) => { const m = String(v ?? "").match(/\d+(?:[.,]\d+)?/);
 const xmasEnd = (d) => (d.christmas?.until ? `${d.christmas.until}T23:59:59` : null);
 const xmasLive = (d) => !!(d.christmas && xmasEnd(d) && Date.now() <= Date.parse(xmasEnd(d) + "Z"));
 const UNTIL_SCRIPT = `document.querySelectorAll('[data-until]').forEach(function(e){if(Date.now()>Date.parse(e.getAttribute('data-until')))e.remove()});`;
-const xmasBanner = (d, lang, cls) => {
+const xmasBanner = (d, lang, cls, href = URLS[lang].xmas) => {
   if (!xmasLive(d)) return "";
   const x = d.christmas[lang];
-  return `<a class="${cls}" href="${URLS[lang].xmas}" data-until="${xmasEnd(d)}"><span class="xb-k">${esc(x.title)}</span><span class="xb-t">${esc(x.banner)}</span><span class="xb-cta">${esc(x.banner_cta)} <span aria-hidden="true">&rarr;</span></span></a>`;
+  return `<a class="${cls}" href="${href}" data-until="${xmasEnd(d)}"><span class="xb-k">${esc(x.title)}</span><span class="xb-t">${esc(x.banner)}</span><span class="xb-cta">${esc(x.banner_cta)} <span aria-hidden="true">&rarr;</span></span></a>`;
+};
+const waLink = (d, text) => {
+  const n = String(d.contact.whatsapp || d.contact.phone || "").replace(/\D/g, "");
+  return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 };
 const DIET_URL = { vegan: "https://schema.org/VeganDiet", vegetarian: "https://schema.org/VegetarianDiet" };
 const dietPill = (diet, lang) =>
@@ -265,11 +269,12 @@ export function homePage(d, lang, css, warn) {
       <a href="${fork}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a href="${u.menu}" class="hero-cta ghost">${t.viewMenu}</a>
     </div>
-    ${xmasBanner(d, lang, "hero-xmas")}
+    ${xmasBanner(d, lang, "hero-xmas", "#natal")}
   </div>
   <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div></div>
 </section>
 
+${xmasHomeSection(d, lang)}
 <section class="section about" id="about">
   <div class="section-ghost" aria-hidden="true">SOBRE</div>
   <div class="story-grid">
@@ -637,7 +642,7 @@ export function xmasPage(d, lang, css) {
   const t = T[lang], u = URLS[lang], c = d.contact, x = d.christmas[lang];
   const fork = esc(c.thefork);
   const fonts = `<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n`;
-  const ctas = `<p class="xmas-ctas"><a class="nani-btn" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a><a class="nani-btn ghost" href="${tel(c.phone)}">${t.callUs}&nbsp;${phoneText(c.phone)}</a></p>`;
+  const ctas = `<p class="xmas-ctas"><a class="nani-btn" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a><a class="nani-btn ghost" href="${esc(waLink(d, x.wa_text))}" target="_blank" rel="noopener">${t.textUs}</a></p>`;
   const card = (m, i) => `
 <article class="xmas-card" id="${esc(m.id)}">
   ${m.photo ? `<div class="ph-wrap"><img class="ph" loading="lazy" src="${esc(img(m.photo, 800))}" alt="${esc(L(m, "name", lang))}"></div>` : ""}
@@ -687,4 +692,38 @@ ${LANG_LINK_SCRIPT}
 </body>
 </html>
 `;
+}
+
+// Homepage block (shown until christmas.until, like the pill).
+function xmasHomeSection(d, lang) {
+  if (!xmasLive(d)) return "";
+  const t = T[lang], u = URLS[lang], c = d.contact, x = d.christmas[lang];
+  const card = (m, i) => `
+      <a class="xh-card" href="${u.xmas}#${esc(m.id)}">
+        ${m.photo ? `<div class="xh-ph"><img src="${esc(img(m.photo, 700))}" alt="${esc(L(m, "name", lang))}" loading="lazy"></div>` : ""}
+        <div class="xh-body">
+          <span class="xh-num">${String(i + 1).padStart(2, "0")}</span>
+          <h3 class="xh-name">${esc(L(m, "name", lang))}</h3>
+          <ul class="xh-items">${m.items.map((it) => `<li>${esc(L(it, "name", lang))}</li>`).join("")}</ul>
+        </div>
+      </a>`;
+  return `
+<section class="section xmas-home" id="natal" data-until="${xmasEnd(d)}">
+  <div class="section-ghost" aria-hidden="true">24·25</div>
+  <div class="xh-wrap">
+    <span class="kicker center">${esc(x.kicker)}</span>
+    <h2 class="section-title">${esc(x.title)}</h2>
+    <span class="cursive-accent">~ ${esc(x.when_long)}</span>
+    <p class="xh-lede">${esc(x.lede)}</p>
+    <p class="xh-price"><span>${esc(x.price)}</span><small>${esc(x.per)}</small></p>
+    <div class="xh-grid">${d.christmas.menus.map(card).join("")}
+    </div>
+    <p class="xh-band"><span class="xb-k">${esc(x.included_label)}</span><span>${esc(x.included)}</span></p>
+    <div class="xh-ctas">
+      <a href="${esc(c.thefork)}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <a href="${esc(waLink(d, x.wa_text))}" target="_blank" rel="noopener" class="hero-cta ghost">${t.textUs}</a>
+    </div>
+    <a class="xh-more" href="${u.xmas}">${esc(x.more)} <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>`;
 }
