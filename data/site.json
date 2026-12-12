@@ -868,5 +868,165 @@
       "title_en": "Nani: Armenian-Georgian cooking arrives in Porto",
       "url": "https://www.timeout.pt/porto/pt/noticias/nani-bistrot-032024"
     }
-  ]
+  ],
+  "christmas": {
+    "until": "2026-12-25",
+    "og_photo_pt": "photos/natal-og-pt.jpg",
+    "og_photo_en": "photos/natal-og-en.jpg",
+    "pt": {
+      "title": "Natal no Nani",
+      "when": "24 e 25 de dezembro · jantar",
+      "lede": "Três menus. Cada um é pensado para duas pessoas e servido para partilhar.",
+      "price": "36 € por pessoa",
+      "per": "um menu por cada duas pessoas",
+      "tag": "para partilhar a dois",
+      "included_label": "Incluído em cada menu",
+      "included": "Uma garrafa de água e dois copos de vinho.",
+      "notes": [
+        "Ao jantar de 24 e 25 de dezembro, servimos apenas estes três menus.",
+        "Mesa para três ou cinco? A pessoa extra recebe meio menu: 2 khinkali, um prato do menu à escolha, gata e um copo de vinho, também a 36 €.",
+        "Avise-nos de alergias antes de fazer o pedido."
+      ],
+      "meta_title": "Jantar de Natal no Porto · 24 e 25 de dezembro | Nani Bistrot",
+      "meta_desc": "Natal no Nani Bistrot: três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. 24 e 25 de dezembro, ao jantar, na Rua da Torrinha, Porto.",
+      "banner": "24 e 25 de dezembro, ao jantar · menus para dois, 36 € por pessoa",
+      "banner_cta": "Ver menus de Natal"
+    },
+    "en": {
+      "title": "Christmas at Nani",
+      "when": "24 & 25 December · dinner",
+      "lede": "Three menus. Each one is made for two and served to share.",
+      "price": "€36 per person",
+      "per": "one menu for every two guests",
+      "tag": "for two, to share",
+      "included_label": "With every menu",
+      "included": "A bottle of water and two glasses of wine.",
+      "notes": [
+        "On the evenings of 24 and 25 December we serve only these three menus.",
+        "Table for three or five? The extra guest gets half a menu: 2 khinkali, one dish from the menu, gata and a glass of wine, also €36.",
+        "Tell us about any allergies before you order."
+      ],
+      "meta_title": "Christmas Dinner in Porto · 24 & 25 December | Nani Bistrot",
+      "meta_desc": "Christmas at Nani Bistrot: three Armenian-Georgian menus for two to share, €36 per person with water and wine. 24 & 25 December, dinner, Rua da Torrinha, Porto.",
+      "banner": "24 & 25 December, dinner · menus for two, €36 per person",
+      "banner_cta": "See the Christmas menus"
+    },
+    "menus": [
+      {
+        "id": "classico",
+        "name_pt": "Clássico",
+        "name_en": "Classic",
+        "photo": "photos/food-photography-2025-4-de-123.jpeg",
+        "items": [
+          {
+            "name_pt": "Legumes salteados",
+            "desc_pt": "à moda arménia, com ervas frescas",
+            "name_en": "Sautéed vegetables",
+            "desc_en": "Armenian style, with fresh herbs"
+          },
+          {
+            "name_pt": "Frango grelhado",
+            "desc_pt": "em espetadas, com uma pequena salada",
+            "name_en": "Chicken BBQ",
+            "desc_en": "grilled skewers with a small salad"
+          },
+          {
+            "name_pt": "Khinkali",
+            "desc_pt": "4 unidades, recheio à escolha",
+            "name_en": "Khinkali",
+            "desc_en": "4 pieces, filling of your choice"
+          },
+          {
+            "name_pt": "Lahmajo",
+            "desc_pt": "pão arménio fino com carne picada e especiarias",
+            "name_en": "Lahmajo",
+            "desc_en": "thin Armenian flatbread with spiced minced meat"
+          },
+          {
+            "name_pt": "Gata",
+            "desc_pt": "bolo doce arménio",
+            "name_en": "Gata",
+            "desc_en": "Armenian sweet pastry"
+          }
+        ]
+      },
+      {
+        "id": "vegetariano",
+        "name_pt": "Vegetariano",
+        "name_en": "Vegetarian",
+        "diet": "vegetarian",
+        "photo": "photos/58f691da9eaef86b0b51f9b2c483fe63-1.jpeg",
+        "items": [
+          {
+            "name_pt": "Legumes salteados",
+            "desc_pt": "à moda arménia, com ervas frescas",
+            "name_en": "Sautéed vegetables",
+            "desc_en": "Armenian style, with fresh herbs"
+          },
+          {
+            "name_pt": "Lobio",
+            "desc_pt": "feijão vermelho estufado com especiarias georgianas",
+            "name_en": "Lobio",
+            "desc_en": "slow-cooked red beans with Georgian spices"
+          },
+          {
+            "name_pt": "Khinkali de cogumelos",
+            "desc_pt": "4 unidades, com tomilho e um toque de natas",
+            "name_en": "Mushroom khinkali",
+            "desc_en": "4 pieces, with thyme and a touch of cream"
+          },
+          {
+            "name_pt": "Khachapuri com estragão",
+            "desc_pt": "pão redondo recheado com queijo e estragão",
+            "name_en": "Khachapuri with tarragon",
+            "desc_en": "round bread filled with cheese and tarragon"
+          },
+          {
+            "name_pt": "Gata",
+            "desc_pt": "bolo doce arménio",
+            "name_en": "Gata",
+            "desc_en": "Armenian sweet pastry"
+          }
+        ]
+      },
+      {
+        "id": "misto",
+        "name_pt": "Misto",
+        "name_en": "Mix",
+        "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg",
+        "items": [
+          {
+            "name_pt": "Lobio",
+            "desc_pt": "feijão vermelho estufado com especiarias georgianas",
+            "name_en": "Lobio",
+            "desc_en": "slow-cooked red beans with Georgian spices"
+          },
+          {
+            "name_pt": "Frango grelhado",
+            "desc_pt": "em espetadas, com uma pequena salada",
+            "name_en": "Chicken BBQ",
+            "desc_en": "grilled skewers with a small salad"
+          },
+          {
+            "name_pt": "Khinkali",
+            "desc_pt": "4 unidades: dois de cogumelos, dois de carne",
+            "name_en": "Khinkali",
+            "desc_en": "4 pieces: two mushroom, two meat"
+          },
+          {
+            "name_pt": "Khachapuri com estragão",
+            "desc_pt": "pão redondo recheado com queijo e estragão",
+            "name_en": "Khachapuri with tarragon",
+            "desc_en": "round bread filled with cheese and tarragon"
+          },
+          {
+            "name_pt": "Gata",
+            "desc_pt": "bolo doce arménio",
+            "name_en": "Gata",
+            "desc_en": "Armenian sweet pastry"
+          }
+        ]
+      }
+    ]
+  }
 }

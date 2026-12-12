@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { homePage, menuPage, winePage, ORIGIN } from "../src/pages.mjs";
+import { homePage, menuPage, winePage, xmasPage, ORIGIN } from "../src/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -47,9 +47,18 @@ if (hasWine) {
   pages["vinhos/index.html"] = winePage(site, "pt", css.menu);
   pages["en/wine/index.html"] = winePage(site, "en", css.menu);
 }
+const hasXmas = site.christmas?.menus?.length > 0;
+if (hasXmas) {
+  pages["natal/index.html"] = xmasPage(site, "pt", css.menu);
+  pages["en/christmas/index.html"] = xmasPage(site, "en", css.menu);
+}
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
 
-write("sitemap.xml", sitemap(["/", "/menu/", "/en/", "/en/menu/", ...(hasWine ? ["/vinhos/", "/en/wine/"] : [])]));
+write("sitemap.xml", sitemap([
+  "/", "/menu/", "/en/", "/en/menu/",
+  ...(hasWine ? ["/vinhos/", "/en/wine/"] : []),
+  ...(hasXmas ? ["/natal/", "/en/christmas/"] : []),
+]));
 write("robots.txt", [
   "User-agent: *",
   "Disallow: /admin/",
@@ -117,5 +126,15 @@ function validate(d) {
   for (const s of d.wine_list?.sections || [])
     for (const it of s.items || [])
       if (!(it.price || it.glass || it.bottle)) warn(`wine list: "${it.name || it.name_pt}" has no price`);
+  if (d.christmas) {
+    need(/^\d{4}-\d{2}-\d{2}$/.test(d.christmas.until || ""), "christmas.until must be YYYY-MM-DD");
+    need(d.christmas.pt?.title && d.christmas.en?.title, "christmas.pt / christmas.en missing");
+    for (const m of d.christmas.menus || []) {
+      need(m.id && /^[a-z0-9-]+$/.test(m.id), `christmas menu "${m.name_pt}" has invalid id`);
+      if (m.photo && !fs.existsSync(path.join(ROOT, m.photo))) warn(`photo not found: ${m.photo} (christmas menu "${m.name_pt}")`);
+    }
+    for (const k of ["og_photo_pt", "og_photo_en"])
+      if (d.christmas[k] && !fs.existsSync(path.join(ROOT, d.christmas[k]))) warn(`photo not found: ${d.christmas[k]}`);
+  }
   if (!ids.has("khinkali")) warn('no section with id "khinkali" — the khinkali guide will not be shown');
 }

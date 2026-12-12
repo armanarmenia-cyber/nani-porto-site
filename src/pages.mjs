@@ -5,8 +5,8 @@
 export const ORIGIN = "https://naniporto.pt";
 
 const URLS = {
-  pt: { home: "/", menu: "/menu/", wine: "/vinhos/" },
-  en: { home: "/en/", menu: "/en/menu/", wine: "/en/wine/" },
+  pt: { home: "/", menu: "/menu/", wine: "/vinhos/", xmas: "/natal/" },
+  en: { home: "/en/", menu: "/en/menu/", wine: "/en/wine/", xmas: "/en/christmas/" },
 };
 const HTML_LANG = { pt: "pt-PT", en: "en" };
 const OG_LOCALE = { pt: "pt_PT", en: "en_GB" };
@@ -45,6 +45,7 @@ const T = {
     pressKicker: "imprensa", pressTitle: "Na imprensa",
     vegan: "vegan", vegetarian: "vegetariano",
     veganLegend: "sem produtos de origem animal", vegLegend: "sem carne nem peixe",
+    callUs: "Ligar", xmasMenus: "Menus de Natal",
   },
   en: {
     subtitle: "Armenian and Georgian restaurant in Porto",
@@ -76,6 +77,7 @@ const T = {
     pressKicker: "press", pressTitle: "In the press",
     vegan: "vegan", vegetarian: "vegetarian",
     veganLegend: "no animal products", vegLegend: "no meat or fish",
+    callUs: "Call", xmasMenus: "Christmas menus",
   },
 };
 
@@ -99,12 +101,23 @@ const img = (p, w) => {
 };
 const money = (v, lang) => (lang === "pt" ? String(v).replace(".", ",") : String(v)) + " €";
 const priceNumber = (v) => { const m = String(v ?? "").match(/\d+(?:[.,]\d+)?/); return m ? m[0].replace(",", ".") : null; };
+// Christmas (site.christmas): the page stays online; the homepage pill and the
+// menu banner are left out of builds after "until" and removed in the browser
+// after that day too (the site is only rebuilt when someone publishes).
+const xmasEnd = (d) => (d.christmas?.until ? `${d.christmas.until}T23:59:59` : null);
+const xmasLive = (d) => !!(d.christmas && xmasEnd(d) && Date.now() <= Date.parse(xmasEnd(d) + "Z"));
+const UNTIL_SCRIPT = `document.querySelectorAll('[data-until]').forEach(function(e){if(Date.now()>Date.parse(e.getAttribute('data-until')))e.remove()});`;
+const xmasBanner = (d, lang, cls) => {
+  if (!xmasLive(d)) return "";
+  const x = d.christmas[lang];
+  return `<a class="${cls}" href="${URLS[lang].xmas}" data-until="${xmasEnd(d)}"><span class="xb-k">${esc(x.title)}</span><span class="xb-t">${esc(x.banner)}</span><span class="xb-cta">${esc(x.banner_cta)} <span aria-hidden="true">&rarr;</span></span></a>`;
+};
 const DIET_URL = { vegan: "https://schema.org/VeganDiet", vegetarian: "https://schema.org/VegetarianDiet" };
 const dietPill = (diet, lang) =>
   diet === "vegan" ? ` <small class="ddiet">${T[lang].vegan}</small>`
   : diet === "vegetarian" ? ` <small class="ddiet veg">${T[lang].vegetarian}</small>` : "";
 
-function head({ lang, title, desc, path, altPath, css, extra = "", themeColor }) {
+function head({ lang, title, desc, path, altPath, css, extra = "", themeColor, ogImage = "/photos/hero.jpg" }) {
   const other = lang === "pt" ? "en" : "pt";
   const ptPath = lang === "pt" ? path : altPath;
   const enPath = lang === "en" ? path : altPath;
@@ -124,7 +137,7 @@ function head({ lang, title, desc, path, altPath, css, extra = "", themeColor })
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN}${path}">
-<meta property="og:image" content="${ORIGIN}/photos/hero.jpg">
+<meta property="og:image" content="${ORIGIN}${ogImage}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta property="og:locale:alternate" content="${OG_LOCALE[other]}">
 <meta name="twitter:card" content="summary_large_image">
@@ -252,6 +265,7 @@ export function homePage(d, lang, css, warn) {
       <a href="${fork}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a href="${u.menu}" class="hero-cta ghost">${t.viewMenu}</a>
     </div>
+    ${xmasBanner(d, lang, "hero-xmas")}
   </div>
   <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div></div>
 </section>
@@ -390,6 +404,7 @@ function contactAndFooter(d, lang, typewriter) {
     else { c--; el.textContent=t.substring(0,c)||'\\u00a0'; if(c<=0){del=false; p++; setTimeout(tick,500); return;} setTimeout(tick,35); } }
   setTimeout(tick,2400);
 })();
+${UNTIL_SCRIPT}
 ${LANG_LINK_SCRIPT}
 </script>
 </body>
@@ -471,7 +486,7 @@ ${subHeader(d, lang, "menu", t.menuH1, t.subtitle)}
 
 <nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
 
-<main class="nani-wrap">${legend}${sections.map(section).join("")}${wineLink}
+<main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${legend}${sections.map(section).join("")}${wineLink}
 <p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
 </main>
 ${subFooter(d, lang)}
@@ -483,6 +498,7 @@ ${subFooter(d, lang)}
     var g=document.querySelector('details.howto'); if(!g) return; g.open=true; g.scrollIntoView(); }
   sync(); addEventListener('hashchange',sync);
 })();
+${UNTIL_SCRIPT}
 ${LANG_LINK_SCRIPT}
 </script>
 </body>
@@ -604,6 +620,65 @@ ${subHeader(d, lang, "wine", t.wineH1, t.wineTagline)}
 <p class="wine-intro">${esc(t.wineIntro)}</p>${sections.map(section).join("")}
 <p class="wine-teaser-cta"><a class="nani-btn" href="${u.menu}">${t.viewFullMenu} <span aria-hidden="true">&rarr;</span></a></p>
 <p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
+</main>
+${subFooter(d, lang)}
+<script>
+${LANG_LINK_SCRIPT}
+</script>
+</body>
+</html>
+`;
+}
+
+// =====================================================================
+// CHRISTMAS (site.christmas)
+// =====================================================================
+export function xmasPage(d, lang, css) {
+  const t = T[lang], u = URLS[lang], c = d.contact, x = d.christmas[lang];
+  const fork = esc(c.thefork);
+  const fonts = `<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n`;
+  const ctas = `<p class="xmas-ctas"><a class="nani-btn" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a><a class="nani-btn ghost" href="${tel(c.phone)}">${t.callUs}&nbsp;${phoneText(c.phone)}</a></p>`;
+  const card = (m, i) => `
+<article class="xmas-card" id="${esc(m.id)}">
+  ${m.photo ? `<div class="ph-wrap"><img class="ph" loading="lazy" src="${esc(img(m.photo, 800))}" alt="${esc(L(m, "name", lang))}"></div>` : ""}
+  <div class="xmas-card-body">
+    <div class="xmas-num">${String(i + 1).padStart(2, "0")}</div>
+    <h3 class="xmas-name">${esc(L(m, "name", lang))}</h3>
+    <div class="xmas-tag">${esc(x.tag)}</div>
+    <ul class="xmas-items">${m.items.map((it) => `
+      <li><span class="xi-name">${esc(L(it, "name", lang))}</span><span class="xi-desc">${esc(L(it, "desc", lang))}</span></li>`).join("")}
+    </ul>
+  </div>
+</article>`;
+
+  return `${head({
+    lang, title: x.meta_title, desc: x.meta_desc, path: u.xmas,
+    altPath: URLS[lang === "pt" ? "en" : "pt"].xmas, css, themeColor: "#0E5751", extra: fonts,
+    ogImage: src(d.christmas[`og_photo_${lang}`]) || "/photos/hero.jpg",
+  })}
+<body>
+${subHeader(d, lang, "xmas", x.title, t.subtitle)}
+
+<nav class="catnav" aria-label="${esc(t.xmasMenus)}"><div class="catnav-inner">${d.christmas.menus.map((m) => `<a href="#${esc(m.id)}">${esc(L(m, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
+
+<main class="nani-wrap">
+<section class="xmas-intro">
+  <h2 class="xmas-title">${esc(x.title)}</h2>
+  <p class="xmas-when">${esc(x.when)}</p>
+  <p class="xmas-lede">${esc(x.lede)}</p>
+  <p class="xmas-price"><span class="xp">${esc(x.price)}</span><span class="xp-per">${esc(x.per)}</span></p>
+  ${ctas}
+</section>
+
+<section class="xmas-menus" aria-label="${esc(t.xmasMenus)}">${d.christmas.menus.map(card).join("")}
+</section>
+
+<div class="xmas-band"><span class="xb-k">${esc(x.included_label)}</span><span class="xb-t">${esc(x.included)}</span></div>
+
+<ul class="xmas-notes">${(x.notes || []).map((n) => `
+  <li>${esc(n)}</li>`).join("")}
+</ul>
+${ctas}
 </main>
 ${subFooter(d, lang)}
 <script>

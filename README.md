@@ -16,6 +16,8 @@ Netlify runs the build → new HTML is online in about a minute.
 | `/en/menu/`  | menu, English            |
 | `/vinhos/`   | wine list, Portuguese    |
 | `/en/wine/`  | wine list, English       |
+| `/natal/`    | Christmas menus, Portuguese |
+| `/en/christmas/` | Christmas menus, English |
 
 plus `sitemap.xml`, `robots.txt` and copies of `photos/`, `data/`, `admin/`.
 Every page is complete HTML (dishes, prices, hours, contacts, khinkali guide) and works without JavaScript.
@@ -48,3 +50,13 @@ Local preview: `node scripts/build.mjs && npx serve dist` (or `python3 -m http.s
   edit them in `site.json`. Prices: `glass` / `bottle`, or `price` for a single price.
 - On Netlify, photos are served through the Netlify Image CDN (`/.netlify/images?...`),
   resized and in WebP/AVIF. Local builds use the original files (`IMG_CDN=1` to test the URLs).
+
+## Christmas page
+
+`christmas` in `site.json` (not in the admin): PT/EN copy, the three menus and
+`until` (YYYY-MM-DD). While it exists, `/natal/` and `/en/christmas/` are built.
+The pill in the homepage hero and the banner on top of the menu link to it and
+disappear after `until` (left out of new builds and removed in the browser).
+Preview images for shared links: `photos/natal-og-pt.jpg`, `photos/natal-og-en.jpg`.
+Next year: update `until`, the copy and the menus; delete the block to remove the pages.
+
