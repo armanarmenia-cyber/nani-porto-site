@@ -140,6 +140,9 @@
         <div class="row"><div><label>Telefone</label><input type="text" data-p="contact.phone"></div><div><label>Email</label><input type="text" data-p="contact.email"></div></div>
         <div class="row"><div><label>Instagram (só o nome)</label><input type="text" data-p="contact.instagram"></div><div><label>Link de reservas (TheFork)</label><input type="text" data-p="contact.thefork"></div></div>
         <div class="row"><div><label>Horário PT (uma linha por linha)</label><textarea rows="4" data-p="hours.lines_pt" data-lines></textarea></div><div><label>Hours EN (one line per line)</label><textarea rows="4" data-p="hours.lines_en" data-lines></textarea></div></div>
+        <label>Horário especial (feriados, dias fechados) — desaparece do site depois da data</label>
+        <div id="specialHours"></div>
+        <div style="margin:6px 0 14px"><button class="add" onclick="addSpecial()">+ Adicionar dia(s)</button></div>
         <div class="row"><div><label>Título da secção (PT)</label><input type="text" data-p="contact.title_pt"></div><div><label>Section title (EN)</label><input type="text" data-p="contact.title_en"></div></div>
         <div class="row"><div><label>Ano no rodapé</label><input type="text" data-p="site.year"></div><div></div></div>
       </div></div>
@@ -157,6 +160,9 @@
     <section class="pane" id="pane-hero">
       <div class="card"><div class="card-b">
         <div class="row"><div><label>Foto de fundo</label><div class="photo-field"><div class="thumb" data-photo="hero.photo"></div><input type="text" data-p="hero.photo"></div></div><div></div></div>
+        <label>Avaliações por baixo dos botões (atualize ~1× por mês)</label>
+        <div class="row"><div><label>Google — nota (ex.: 4.7)</label><input type="text" data-p="proof.google.rating"></div><div><label>Google — nº de avaliações (ex.: 580+)</label><input type="text" data-p="proof.google.reviews"></div></div>
+        <div class="row"><div><label>Tripadvisor — nota (vazio = esconder)</label><input type="text" data-p="proof.tripadvisor.rating"></div><div></div></div>
         <div class="row"><div><label>Frases animadas PT (uma por linha)</label><textarea rows="5" data-p="hero.typewriter_pt" data-lines></textarea></div><div><label>Typewriter phrases EN</label><textarea rows="5" data-p="hero.typewriter_en" data-lines></textarea></div></div>
         <div class="row"><div><label>Tagline (PT)</label><input type="text" data-p="site.tagline_pt"></div><div><label>Tagline (EN)</label><input type="text" data-p="site.tagline_en"></div></div>
         <div class="row"><div><label>Ementa — título (PT)</label><input type="text" data-p="menu_cta.title_pt"></div><div><label>Menu — title (EN)</label><input type="text" data-p="menu_cta.title_en"></div></div>
@@ -206,7 +212,7 @@ function renderAll(){
     el.value = el.hasAttribute('data-lines') ? (v||[]).join('\n') : (v??'');
     el.oninput=()=>{ set(SITE,el.dataset.p, el.hasAttribute('data-lines')? el.value.split('\n').map(s=>s.trim()).filter(Boolean) : el.value); markDirty(); syncThumbs(); };
   });
-  renderSections(); renderRegions(); renderIg(); syncThumbs();
+  renderSections(); renderRegions(); renderIg(); renderSpecial(); syncThumbs();
 }
 function thumbHtml(path,sel){ return `<div class="thumb" ${sel}>${path?`<img src="/${esc(path)}" alt="">`:''}<span>${path?'trocar':'+ foto'}</span></div>`; }
 function syncThumbs(){
@@ -278,6 +284,18 @@ function renderRegions(){
     <div class="grid g2" style="margin-top:8px"><div><label>Descrição PT</label><input type="text" value="${esc(r.desc_pt)}" data-r="${i}" data-k="desc_pt"></div><div><label>Description EN</label><input type="text" value="${esc(r.desc_en)}" data-r="${i}" data-k="desc_en"></div></div></div></div>`).join('');
   $('#wineRegions').querySelectorAll('[data-r]').forEach(el=>el.oninput=()=>{R[+el.dataset.r][el.dataset.k]=el.value; markDirty();});
 }
+function renderSpecial(){
+  const L=(SITE.hours.special=SITE.hours.special||[]);
+  const opt=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`;
+  $('#specialHours').innerHTML=L.map((s,i)=>`<div class="grid g3" style="grid-template-columns:1fr 1fr 1.2fr auto;gap:8px;margin-bottom:6px">
+    <div><label>De</label><input type="date" value="${esc(s.from||'')}" data-sh="${i}" data-k="from"></div>
+    <div><label>Até</label><input type="date" value="${esc(s.to||'')}" data-sh="${i}" data-k="to"></div>
+    <div><label>Estado</label><select data-sh="${i}" data-k="type">${opt('closed','encerrado',s.type)}${opt('lunch','só almoço',s.type)}${opt('dinner','só jantar',s.type)}${opt('open','aberto (horário normal)',s.type)}</select></div>
+    <div style="align-self:end"><button class="add" onclick="delSpecial(${i})">✕</button></div></div>`).join('');
+  $('#specialHours').querySelectorAll('[data-sh]').forEach(el=>el.onchange=el.oninput=()=>{const s=L[+el.dataset.sh]; s[el.dataset.k]=el.value; if(el.dataset.k==='from'&&!s.to) s.to=el.value; markDirty();});
+}
+function addSpecial(){(SITE.hours.special=SITE.hours.special||[]).push({from:'',to:'',type:'closed'}); markDirty(); renderSpecial();}
+function delSpecial(i){SITE.hours.special.splice(i,1); markDirty(); renderSpecial();}
 function addRegion(){SITE.wine.regions.push({region:'',name:'',desc_pt:'',desc_en:''}); markDirty(); renderRegions();}
 function delR(i){SITE.wine.regions.splice(i,1); markDirty(); renderRegions();}
 function mvR(i,d){const a=SITE.wine.regions,j=i+d; if(j<0||j>=a.length)return; [a[i],a[j]]=[a[j],a[i]]; markDirty(); renderRegions();}

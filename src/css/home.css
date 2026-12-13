@@ -751,3 +751,24 @@
   .bt-m{vertical-align:-.25em}
   .bt-a{vertical-align:-.3em}
   .vh{position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+  /* social proof under the hero buttons */
+  .hero-proof{
+    list-style:none; margin:30px 0 0; padding:0;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px 0;
+    font:500 11px/1.4 'Inconsolata', monospace; letter-spacing:.18em; text-transform:uppercase;
+  }
+  .hero-proof li{display:flex; align-items:center}
+  .hero-proof li + li::before{content:"·"; margin:0 14px; color:var(--coral); opacity:.8}
+  .hero-proof a{color:var(--cream); text-decoration:none; opacity:.92; transition:opacity .2s, color .2s}
+  .hero-proof a:hover{opacity:1; color:var(--coral)}
+  .hero-proof .hp-star{color:var(--coral); letter-spacing:0}
+  .hero-proof .hp-src{opacity:.8}
+  @media (max-width:640px){
+    .hero-proof{flex-direction:column; align-items:center; gap:10px; margin-top:24px; font-size:10.5px}
+    .hero-proof li + li::before{display:none}
+  }
+
+  /* holiday hours (contact section) */
+  .special-hours{margin-top:16px; display:flex; flex-direction:column; gap:2px; font-size:14px; line-height:1.5}
+  .special-hours .sh-k{font:600 10px/1.6 'Inconsolata', monospace; letter-spacing:.28em; text-transform:uppercase; color:var(--coral); margin-bottom:2px}

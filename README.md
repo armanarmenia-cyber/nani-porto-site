@@ -77,3 +77,12 @@ run (on the Mac with the fonts installed):
 A string without outlines falls back to plain text and the build prints a warning.
 Never commit the font files.
 
+## Reviews line and holiday hours
+
+- `proof` (admin → Página inicial): Google rating + review count, Tripadvisor rating and the
+  Time Out link, shown as one line under the hero buttons. Update the numbers about once a month;
+  an empty Tripadvisor rating hides it.
+- `hours.special` (admin → Contactos & Horário): days with different hours —
+  `closed`, `lunch` (first interval only), `dinner` (last interval only), `open` (normal hours).
+  Shown under the hours on every page and as `specialOpeningHoursSpecification` in JSON-LD;
+  past days drop out of new builds and disappear in the browser after their date.

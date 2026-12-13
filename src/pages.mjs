@@ -67,6 +67,9 @@ const T = {
     vegan: "vegan", vegetarian: "vegetariano",
     veganLegend: "sem produtos de origem animal", vegLegend: "sem carne nem peixe",
     textUs: "Mensagem no WhatsApp", xmasMenus: "Menus de Natal",
+    special: "Horário especial", reviews: "avaliações",
+    sp: { closed: "encerrado", lunch: "só almoço", dinner: "só jantar", open: "aberto" },
+    months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], and: " e ",
   },
   en: {
     subtitle: "Armenian and Georgian restaurant in Porto",
@@ -99,6 +102,9 @@ const T = {
     vegan: "vegan", vegetarian: "vegetarian",
     veganLegend: "no animal products", vegLegend: "no meat or fish",
     textUs: "Text us on WhatsApp", xmasMenus: "Christmas menus",
+    special: "Holiday hours", reviews: "reviews",
+    sp: { closed: "closed", lunch: "lunch only", dinner: "dinner only", open: "open" },
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], and: "–",
   },
 };
 
@@ -137,6 +143,55 @@ const waLink = (d, text) => {
   const n = String(d.contact.whatsapp || d.contact.phone || "").replace(/\D/g, "");
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 };
+// Social proof under the hero buttons (site.proof, editable in /admin → Página inicial).
+const proofLine = (d, lang) => {
+  const p = d.proof;
+  if (!p) return "";
+  const t = T[lang], num = (v) => (lang === "pt" ? String(v).replace(".", ",") : String(v));
+  const items = [];
+  if (p.google?.rating) items.push(`<a href="${esc(p.google.url)}" target="_blank" rel="noopener"><span class="hp-star" aria-hidden="true">★</span> ${esc(num(p.google.rating))} <span class="hp-src">Google${p.google.reviews ? ` · ${esc(p.google.reviews)} ${t.reviews}` : ""}</span></a>`);
+  if (p.timeout?.url) items.push(`<a href="${esc(p.timeout.url)}" target="_blank" rel="noopener" hreflang="pt"><span class="hp-src">${esc(L(p.timeout, "label", lang))}</span></a>`);
+  if (p.tripadvisor?.rating) items.push(`<a href="${esc(p.tripadvisor.url)}" target="_blank" rel="noopener"><span class="hp-star" aria-hidden="true">★</span> ${esc(num(p.tripadvisor.rating))} <span class="hp-src">Tripadvisor</span></a>`);
+  return items.length ? `<ul class="hero-proof">${items.map((i) => `<li>${i}</li>`).join("")}</ul>` : "";
+};
+
+// Holiday hours (hours.special, editable in /admin → Contactos & Horário).
+// Types: closed | lunch | dinner | open (normal hours). Past entries are left out
+// of builds and removed in the browser after their last day.
+const specialHours = (d) => {
+  const today = new Date().toISOString().slice(0, 10);
+  return (d.hours.special || []).filter((s) => s.from && (s.to || s.from) >= today && T.pt.sp[s.type])
+    .map((s) => ({ ...s, to: s.to || s.from })).sort((a, b) => a.from.localeCompare(b.from));
+};
+const regularIntervals = (d) => (parseHours(d.hours.lines_pt) || []).map((h) => [h.opens, h.closes]);
+const fmtDay = (iso, lang) => { const [, m, dd] = iso.split("-").map(Number); return lang === "pt" ? `${dd} ${T.pt.months[m - 1]}` : `${dd} ${T.en.months[m - 1]}`; };
+const fmtRange = (s, lang) => {
+  if (s.from === s.to) return fmtDay(s.from, lang);
+  const [y1, m1] = s.from.split("-"), [y2, m2] = s.to.split("-");
+  const sameMonth = y1 === y2 && m1 === m2;
+  return sameMonth ? `${Number(s.from.slice(8))}${T[lang].and}${fmtDay(s.to, lang)}` : `${fmtDay(s.from, lang)} – ${fmtDay(s.to, lang)}`;
+};
+const specialText = (s, d, lang) => {
+  const iv = regularIntervals(d), t = T[lang].sp;
+  const times = s.type === "lunch" ? [iv[0]] : s.type === "dinner" ? [iv[iv.length - 1]] : s.type === "open" ? iv : [];
+  return `${fmtRange(s, lang)} · ${t[s.type]}${times.filter(Boolean).map((x) => ` · ${x[0]}–${x[1]}`).join("")}`;
+};
+const specialBlock = (d, lang, cls) => {
+  const list = specialHours(d);
+  if (!list.length) return "";
+  const last = list.reduce((m, s) => (s.to > m ? s.to : m), "");
+  return `<div class="${cls}" data-until="${last}T23:59:59"><span class="sh-k">${T[lang].special}</span>${list.map((s) => `<span class="sh-row" data-until="${s.to}T23:59:59">${esc(specialText(s, d, lang))}</span>`).join("")}</div>`;
+};
+const specialJsonLd = (d) => {
+  const iv = regularIntervals(d), out = [];
+  for (const s of specialHours(d)) {
+    const base = { "@type": "OpeningHoursSpecification", validFrom: s.from, validThrough: s.to };
+    if (s.type === "closed") out.push({ ...base, opens: "00:00", closes: "00:00" });
+    else for (const x of s.type === "lunch" ? [iv[0]] : s.type === "dinner" ? [iv[iv.length - 1]] : iv) if (x) out.push({ ...base, opens: x[0], closes: x[1] });
+  }
+  return out.length ? out : undefined;
+};
+
 const DIET_URL = { vegan: "https://schema.org/VeganDiet", vegetarian: "https://schema.org/VegetarianDiet" };
 const dietPill = (diet, lang) =>
   diet === "vegan" ? ` <small class="ddiet">${T[lang].vegan}</small>`
@@ -243,6 +298,7 @@ function restaurantJsonLd(d, lang, warn) {
     hasMap: d.contact.maps || undefined,
     sameAs: d.contact.instagram ? [igUrl(d.contact.instagram)] : undefined,
     openingHoursSpecification: hours || undefined,
+    specialOpeningHoursSpecification: specialJsonLd(d),
   };
   return ldScript(data);
 }
@@ -290,6 +346,7 @@ export function homePage(d, lang, css, warn) {
       <a href="${fork}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a href="${u.menu}" class="hero-cta ghost">${t.viewMenu}</a>
     </div>
+    ${proofLine(d, lang)}
     ${xmasBanner(d, lang, "hero-xmas", "#natal")}
   </div>
   <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div></div>
@@ -374,6 +431,7 @@ function contactAndFooter(d, lang, typewriter) {
         <div class="contact-row">
           <h4>${t.hours}</h4>
           <p>${lines(d.hours[`lines_${lang}`] || d.hours.lines_pt)}</p>
+          ${specialBlock(d, lang, "special-hours")}
         </div>
         <div class="contact-row">
           <h4>${t.reservations}</h4>
@@ -553,7 +611,7 @@ function subFooter(d, lang) {
 <footer>
   <div class="footer-mark">Nani Bistrot</div>
   <div class="footer-grid">
-    <div><h4>${t.address}</h4><p><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></p><p>${lines(d.hours[`lines_${lang}`] || d.hours.lines_pt)}</p></div>
+    <div><h4>${t.address}</h4><p><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></p><p>${lines(d.hours[`lines_${lang}`] || d.hours.lines_pt)}</p>${specialBlock(d, lang, "special-hours")}<script>${UNTIL_SCRIPT}</script></div>
     <div><h4>${t.reservations}</h4><p><a href="${tel(c.phone)}">${phoneText(c.phone)}</a><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>
     <div><h4>Instagram</h4><p><a href="${ig}" target="_blank" rel="noopener">@${esc(c.instagram)}</a></p></div>
   </div>

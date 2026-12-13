@@ -40,6 +40,33 @@
     ],
     "lines_en": [
       "Every day · 12:00–16:30 · 18:30–23:00"
+    ],
+    "special": [
+      {
+        "from": "2026-12-17",
+        "to": "2026-12-17",
+        "type": "lunch"
+      },
+      {
+        "from": "2026-12-18",
+        "to": "2026-12-18",
+        "type": "dinner"
+      },
+      {
+        "from": "2026-12-24",
+        "to": "2026-12-25",
+        "type": "open"
+      },
+      {
+        "from": "2026-12-31",
+        "to": "2027-01-01",
+        "type": "closed"
+      },
+      {
+        "from": "2027-01-02",
+        "to": "2027-01-02",
+        "type": "dinner"
+      }
     ]
   },
   "about": {
@@ -1037,5 +1064,21 @@
         ]
       }
     ]
+  },
+  "proof": {
+    "google": {
+      "rating": "4.7",
+      "reviews": "580+",
+      "url": "https://search.google.com/local/reviews?placeid=ChIJJbnHCgBlJA0R4rNCXXheOQg"
+    },
+    "tripadvisor": {
+      "rating": "4.8",
+      "url": "https://www.tripadvisor.com/Restaurant_Review-g189180-d27453916-Reviews-Nani_Bistrot_Porto-Porto_Porto_District_Northern_Portugal.html"
+    },
+    "timeout": {
+      "label_pt": "Time Out · 50 melhores do Porto",
+      "label_en": "Time Out · Porto's 50 best",
+      "url": "https://www.timeout.pt/porto/pt/restaurantes/os-melhores-restaurantes-no-porto"
+    }
   }
 }
