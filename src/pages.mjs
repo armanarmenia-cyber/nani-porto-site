@@ -48,7 +48,7 @@ const T = {
     reserve: "Reservar", reserveTable: "Reservar Mesa", viewMenu: "Ver Ementa", viewFullMenu: "Ver Ementa Completa",
     kAbout: "sobre", kMenu: "ementa", kWine: "vinhos", kKitchen: "da nossa cozinha", kContact: "contactos",
     address: "Morada", hours: "Horário", reservations: "Reservas",
-    family: "Da mesma família:", langLabel: "Idioma", home: "Nani Bistrot — página inicial",
+    family: "Da mesma família:", langLabel: "Idioma", home: "Nani Bistrot — página inicial", homeShort: "Início",
     sections: "Secções da ementa", mapTitle: "Nani Bistrot — mapa",
     guideEyebrow: "Guia rápido", guideTitle: "Como comer Khinkali corretamente",
     guideSub: "4 passos. Sem garfo, sem pressa, sem perder o caldo.", guideRead: "Ler", guideClose: "Fechar",
@@ -83,7 +83,7 @@ const T = {
     reserve: "Book", reserveTable: "Book a Table", viewMenu: "View Menu", viewFullMenu: "View Full Menu",
     kAbout: "about", kMenu: "menu", kWine: "wine", kKitchen: "from our kitchen", kContact: "contact",
     address: "Address", hours: "Hours", reservations: "Reservations",
-    family: "From the same family:", langLabel: "Language", home: "Nani Bistrot — home",
+    family: "From the same family:", langLabel: "Language", home: "Nani Bistrot — home", homeShort: "Home",
     sections: "Menu sections", mapTitle: "Nani Bistrot — map",
     guideEyebrow: "Quick guide", guideTitle: "How to eat Khinkali properly",
     guideSub: "4 steps. No fork, no rush, don't spill the broth.", guideRead: "Read", guideClose: "Close",
@@ -568,7 +568,7 @@ export function menuPage(d, lang, css) {
 <body>
 ${subHeader(d, lang, "menu", t.menuH1, t.subtitle)}
 
-<nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
+<nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
 
 <main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${legend}${sections.map(section).join("")}${wineLink}
 <p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
@@ -596,7 +596,7 @@ function subHeader(d, lang, page, h1, tagline) {
   return `
 <header class="nani-hero">
   <div class="nani-hero-top">
-    <div class="nani-hero-info"><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></div>
+    <div class="nani-hero-info"><a class="nani-home" href="${u.home}"><span aria-hidden="true">&larr;</span> ${t.homeShort}</a><span class="nani-dot" aria-hidden="true"></span><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></div>
     ${langLinks(lang, URLS.pt[page], URLS.en[page], "nani-lang")}
   </div>
   <h1 class="nani-hero-logo"><a href="${u.home}" aria-label="${esc(t.home)}"><img src="/photos/logo.png" alt="${esc(d.site.name)} · ${esc(h1)}" /></a></h1>
@@ -698,7 +698,7 @@ export function winePage(d, lang, css) {
 <body>
 ${subHeader(d, lang, "wine", t.wineH1, t.wineTagline)}
 
-<nav class="catnav" aria-label="${esc(t.wineSections)}"><div class="catnav-inner">${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
+<nav class="catnav" aria-label="${esc(t.wineSections)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
 
 <main class="nani-wrap">
 <p class="wine-intro">${esc(t.wineIntro)}</p>${sections.map(section).join("")}
@@ -743,7 +743,7 @@ export function xmasPage(d, lang, css) {
 <body>
 ${subHeader(d, lang, "xmas", x.title, t.subtitle)}
 
-<nav class="catnav" aria-label="${esc(t.xmasMenus)}"><div class="catnav-inner">${d.christmas.menus.map((m) => `<a href="#${esc(m.id)}">${esc(L(m, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
+<nav class="catnav" aria-label="${esc(t.xmasMenus)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${d.christmas.menus.map((m) => `<a href="#${esc(m.id)}">${esc(L(m, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
 
 <main class="nani-wrap">
 <section class="xmas-intro">

@@ -623,3 +623,8 @@
   /* holiday hours in the footer */
   footer .special-hours{margin-top:10px; display:flex; flex-direction:column; gap:2px}
   footer .special-hours .sh-k{font-size:10px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:var(--coral)}
+
+  /* link back to the homepage (header + sticky section nav) */
+  .nani-hero-info .nani-home{color:var(--coral); font-weight:600}
+  .catnav-inner a.catnav-home{color:var(--coral); font-weight:600}
+  @media (max-width:640px){ .nani-hero-info{flex-direction:column; gap:8px} .nani-hero-info .nani-dot{display:none} }
