@@ -291,7 +291,9 @@ function renderSpecial(){
     <div><label>De</label><input type="date" value="${esc(s.from||'')}" data-sh="${i}" data-k="from"></div>
     <div><label>Até</label><input type="date" value="${esc(s.to||'')}" data-sh="${i}" data-k="to"></div>
     <div><label>Estado</label><select data-sh="${i}" data-k="type">${opt('closed','encerrado',s.type)}${opt('lunch','só almoço',s.type)}${opt('dinner','só jantar',s.type)}${opt('open','aberto (horário normal)',s.type)}</select></div>
-    <div style="align-self:end"><button class="add" onclick="delSpecial(${i})">✕</button></div></div>`).join('');
+    <div style="align-self:end"><button class="add" onclick="delSpecial(${i})">✕</button></div>
+    <div style="grid-column:1/3"><label>Nota PT (opcional)</label><input type="text" value="${esc(s.note_pt||'')}" data-sh="${i}" data-k="note_pt" placeholder="ex.: só menus de Natal"></div>
+    <div style="grid-column:3/5"><label>Nota EN</label><input type="text" value="${esc(s.note_en||'')}" data-sh="${i}" data-k="note_en" placeholder="e.g. Christmas menus only"></div></div>`).join('');
   $('#specialHours').querySelectorAll('[data-sh]').forEach(el=>el.onchange=el.oninput=()=>{const s=L[+el.dataset.sh]; s[el.dataset.k]=el.value; if(el.dataset.k==='from'&&!s.to) s.to=el.value; markDirty();});
 }
 function addSpecial(){(SITE.hours.special=SITE.hours.special||[]).push({from:'',to:'',type:'closed'}); markDirty(); renderSpecial();}

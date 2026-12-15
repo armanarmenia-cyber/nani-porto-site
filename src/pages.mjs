@@ -174,7 +174,8 @@ const fmtRange = (s, lang) => {
 const specialText = (s, d, lang) => {
   const iv = regularIntervals(d), t = T[lang].sp;
   const times = s.type === "lunch" ? [iv[0]] : s.type === "dinner" ? [iv[iv.length - 1]] : s.type === "open" ? iv : [];
-  return `${fmtRange(s, lang)} · ${t[s.type]}${times.filter(Boolean).map((x) => ` · ${x[0]}–${x[1]}`).join("")}`;
+  const note = s[`note_${lang}`] || s.note_pt;
+  return `${fmtRange(s, lang)} · ${t[s.type]}${times.filter(Boolean).map((x) => ` · ${x[0]}–${x[1]}`).join("")}${note ? ` · ${note}` : ""}`;
 };
 const specialBlock = (d, lang, cls) => {
   const list = specialHours(d);
@@ -753,7 +754,8 @@ ${subHeader(d, lang, "xmas", x.title, t.subtitle)}
   <p class="xmas-price"><span class="xp">${bt("m", x.price)}</span><span class="xp-per">${bt("a", x.per.toUpperCase(), x.per)}</span></p>
   ${ctas}
 </section>
-
+${d.christmas.photo_wide ? `
+<figure class="xmas-photo"><img src="${esc(img(d.christmas.photo_wide, 1600))}" alt="${esc(x.photo_alt || x.title)}" loading="lazy"></figure>` : ""}
 <section class="xmas-menus" aria-label="${esc(t.xmasMenus)}">${d.christmas.menus.map(card).join("")}
 </section>
 

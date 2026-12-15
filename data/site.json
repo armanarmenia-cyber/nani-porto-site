@@ -55,7 +55,9 @@
       {
         "from": "2026-12-24",
         "to": "2026-12-25",
-        "type": "open"
+        "type": "open",
+        "note_pt": "só menus de Natal",
+        "note_en": "Christmas menus only"
       },
       {
         "from": "2026-12-31",
@@ -903,7 +905,7 @@
     "og_photo_en": "photos/natal-og-en.jpg",
     "pt": {
       "title": "Natal no Nani",
-      "when": "24 e 25 de dezembro · jantar",
+      "when": "24 e 25 de dezembro · almoço e jantar",
       "lede": "Três menus. Cada um é pensado para duas pessoas e servido para partilhar.",
       "price": "36 € por pessoa",
       "per": "um menu por cada duas pessoas",
@@ -911,22 +913,23 @@
       "included_label": "Incluído em cada menu",
       "included": "Uma garrafa de água e dois copos de vinho.",
       "notes": [
-        "Ao jantar de 24 e 25 de dezembro, servimos apenas estes três menus.",
+        "Nos dias 24 e 25 de dezembro, ao almoço e ao jantar, servimos apenas estes três menus: não há ementa à la carte.",
         "Mesa para três ou cinco? A pessoa extra recebe meio menu: 2 khinkali, um prato do menu à escolha, gata e um copo de vinho, também a 36 €.",
         "Avise-nos de alergias antes de fazer o pedido."
       ],
-      "meta_title": "Jantar de Natal no Porto · 24 e 25 de dezembro | Nani Bistrot",
-      "meta_desc": "Natal no Nani Bistrot: três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. 24 e 25 de dezembro, ao jantar, na Rua da Torrinha, Porto.",
-      "banner": "24 e 25 de dezembro, ao jantar · menus para dois, 36 € por pessoa",
+      "meta_title": "Almoço e jantar de Natal no Porto · 24 e 25 de dezembro | Nani Bistrot",
+      "meta_desc": "Natal no Nani Bistrot: três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. 24 e 25 de dezembro, ao almoço e ao jantar, na Rua da Torrinha, Porto.",
+      "banner": "24 e 25 de dezembro, almoço e jantar: só menus de Natal · 36 € por pessoa",
       "banner_cta": "Ver menus de Natal",
       "kicker": "natal",
-      "when_long": "24 e 25 de dezembro, ao jantar",
+      "when_long": "24 e 25 de dezembro, ao almoço e ao jantar",
       "wa_text": "Olá! Gostaria de reservar uma mesa para o Natal.",
-      "more": "Ver os menus em detalhe"
+      "more": "Ver os menus em detalhe",
+      "photo_alt": "Mesa de Natal no Nani: khinkali, khachapuri, lahmajo, frango grelhado e vinho tinto"
     },
     "en": {
       "title": "Christmas at Nani",
-      "when": "24 & 25 December · dinner",
+      "when": "24 & 25 December · lunch & dinner",
       "lede": "Three menus. Each one is made for two and served to share.",
       "price": "€36 per person",
       "per": "one menu for every two guests",
@@ -934,25 +937,26 @@
       "included_label": "With every menu",
       "included": "A bottle of water and two glasses of wine.",
       "notes": [
-        "On the evenings of 24 and 25 December we serve only these three menus.",
+        "On 24 and 25 December, lunch and dinner, we serve only these three menus: no à la carte.",
         "Table for three or five? The extra guest gets half a menu: 2 khinkali, one dish from the menu, gata and a glass of wine, also €36.",
         "Tell us about any allergies before you order."
       ],
-      "meta_title": "Christmas Dinner in Porto · 24 & 25 December | Nani Bistrot",
-      "meta_desc": "Christmas at Nani Bistrot: three Armenian-Georgian menus for two to share, €36 per person with water and wine. 24 & 25 December, dinner, Rua da Torrinha, Porto.",
-      "banner": "24 & 25 December, dinner · menus for two, €36 per person",
+      "meta_title": "Christmas Lunch & Dinner in Porto · 24 & 25 December | Nani Bistrot",
+      "meta_desc": "Christmas at Nani Bistrot: three Armenian-Georgian menus for two to share, €36 per person with water and wine. 24 & 25 December, lunch and dinner, Rua da Torrinha, Porto.",
+      "banner": "24 & 25 December, lunch & dinner: Christmas menus only · €36 per person",
       "banner_cta": "See the Christmas menus",
       "kicker": "christmas",
-      "when_long": "24 & 25 December, dinner",
+      "when_long": "24 & 25 December, lunch and dinner",
       "wa_text": "Hello, I'd like to book a table for Christmas.",
-      "more": "See the menus in detail"
+      "more": "See the menus in detail",
+      "photo_alt": "Christmas table at Nani: khinkali, khachapuri, lahmajo, grilled chicken and red wine"
     },
     "menus": [
       {
         "id": "classico",
         "name_pt": "Clássico",
         "name_en": "Classic",
-        "photo": "photos/food-photography-2025-4-de-123.jpeg",
+        "photo": "photos/natal-classico.jpg",
         "items": [
           {
             "name_pt": "Legumes salteados",
@@ -991,7 +995,7 @@
         "name_pt": "Vegetariano",
         "name_en": "Vegetarian",
         "diet": "vegetarian",
-        "photo": "photos/2782ecd2-ea34-4845-9795-3def8c19eb62.jpeg",
+        "photo": "photos/natal-vegetariano.jpg",
         "items": [
           {
             "name_pt": "Legumes salteados",
@@ -1029,7 +1033,7 @@
         "id": "misto",
         "name_pt": "Misto",
         "name_en": "Mix",
-        "photo": "photos/khachapuri-estragao.jpg",
+        "photo": "photos/natal-misto.jpg",
         "items": [
           {
             "name_pt": "Lobio",
@@ -1063,7 +1067,8 @@
           }
         ]
       }
-    ]
+    ],
+    "photo_wide": "photos/natal-mesa.jpg"
   },
   "proof": {
     "google": {

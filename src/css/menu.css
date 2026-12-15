@@ -628,3 +628,10 @@
   .nani-hero-info .nani-home{color:var(--coral); font-weight:600}
   .catnav-inner a.catnav-home{color:var(--coral); font-weight:600}
   @media (max-width:640px){ .nani-hero-info{flex-direction:column; gap:8px} .nani-hero-info .nani-dot{display:none} }
+
+  /* Christmas: wide table photo between the intro and the menus */
+  .xmas-photo{margin:8px auto 40px; border-radius:22px; overflow:hidden; aspect-ratio:21/9; background:var(--teal-deep)}
+  .xmas-photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 60%}
+  @media (max-width:640px){ .xmas-photo{aspect-ratio:4/3; border-radius:14px; margin-bottom:0} }
+  /* holiday hours in the footer: same size as the regular hours */
+  footer .special-hours .sh-row{font-size:14px; line-height:1.5}
