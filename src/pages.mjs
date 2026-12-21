@@ -139,6 +139,11 @@ const xmasBanner = (d, lang, cls, href = URLS[lang].xmas) => {
   const x = d.christmas[lang];
   return `<a class="${cls}" href="${href}" data-until="${xmasEnd(d)}"><span class="xb-k">${bt("m", x.title.toUpperCase(), x.title)}</span><span class="xb-t">${esc(x.banner)}</span><span class="xb-cta">${esc(x.banner_cta)} <span aria-hidden="true">&rarr;</span></span></a>`;
 };
+// Delivery apps (contact.uber_eats / contact.bolt_food); empty fields are skipped.
+const deliveryLinks = (c) => [["Uber Eats", c.uber_eats], ["Bolt Food", c.bolt_food]].filter(([, u]) => u);
+const DELIVERY = { pt: { title: "Entrega em casa", line: "Também em casa:" }, en: { title: "Delivery", line: "Also at home:" } };
+const deliveryA = (c, cls = "") => deliveryLinks(c).map(([n, u]) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`);
+
 const waLink = (d, text) => {
   const n = String(d.contact.whatsapp || d.contact.phone || "").replace(/\D/g, "");
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
@@ -243,7 +248,7 @@ const LANG_LINK_SCRIPT = `document.querySelectorAll('[data-lang-link]').forEach(
 
 // Anonymous statistics (netlify/functions/hit.mjs): page views, booking clicks and
 // postcard events. No cookies; window.naniHit(type, data) is used by the postcards.
-const TRACK_SCRIPT = `(function(){function send(t,x){try{var o={t:t,p:location.pathname,r:document.referrer,q:location.search,l:document.documentElement.lang};for(var k in x)o[k]=x[k];var b=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon('/api/hit',new Blob([b],{type:'text/plain'}));else fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}window.naniHit=send;if(/^(localhost|127\\.|0\\.0\\.0\\.0)/.test(location.hostname)||navigator.webdriver)window.naniHit=function(){};else send('pv',{});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/thefork\\./i.test(h))naniHit('reserve',{to:'thefork'});else if(/^tel:/.test(h))naniHit('reserve',{to:'phone'});else if(/wa\\.me\\/\\d/.test(h))naniHit('reserve',{to:'whatsapp'})},true)})();`;
+const TRACK_SCRIPT = `(function(){function send(t,x){try{var o={t:t,p:location.pathname,r:document.referrer,q:location.search,l:document.documentElement.lang};for(var k in x)o[k]=x[k];var b=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon('/api/hit',new Blob([b],{type:'text/plain'}));else fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}window.naniHit=send;if(/^(localhost|127\\.|0\\.0\\.0\\.0)/.test(location.hostname)||navigator.webdriver)window.naniHit=function(){};else send('pv',{});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/thefork\\./i.test(h))naniHit('reserve',{to:'thefork'});else if(/ubereats\\.com/i.test(h))naniHit('order',{to:'uber'});else if(/food\\.bolt\\.eu/i.test(h))naniHit('order',{to:'bolt'});else if(/^tel:/.test(h))naniHit('reserve',{to:'phone'});else if(/wa\\.me\\/\\d/.test(h))naniHit('reserve',{to:'whatsapp'})},true)})();`;
 
 // ---------- Christmas postcards (site.christmas.postcards) ----------
 // Shown on the homepage (hero stack + strip) and on the Christmas page until
@@ -438,6 +443,11 @@ function restaurantJsonLd(d, lang, warn) {
     email: d.contact.email,
     menu: ORIGIN + URLS[lang].menu,
     acceptsReservations: true,
+    potentialAction: deliveryLinks(d.contact).length ? deliveryLinks(d.contact).map(([n, u]) => ({
+      "@type": "OrderAction", name: `${lang === "pt" ? "Encomendar no" : "Order on"} ${n}`,
+      target: { "@type": "EntryPoint", urlTemplate: u, actionPlatform: ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
+      deliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
+    })) : undefined,
     address: { "@type": "PostalAddress", ...parseAddress(d.contact.address), addressCountry: "PT" },
     hasMap: d.contact.maps || undefined,
     sameAs: d.contact.instagram ? [igUrl(d.contact.instagram)] : undefined,
@@ -583,6 +593,10 @@ function contactAndFooter(d, lang, typewriter) {
           <a href="${tel(c.phone)}">${phoneText(c.phone)}</a>
           <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>
         </div>
+        ${deliveryLinks(c).length ? `<div class="contact-row">
+          <h4>${DELIVERY[lang].title}</h4>
+          ${deliveryA(c).join("\n          ")}
+        </div>` : ""}
         <div class="contact-row">
           <h4>Instagram</h4>
           <a href="${ig}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>
@@ -715,7 +729,7 @@ ${subHeader(d, lang, "menu", t.menuH1, t.subtitle)}
 
 <nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
 
-<main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${legend}${sections.map(section).join("")}${wineLink}
+<main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${deliveryLinks(c).length ? `\n<p class="delivery-strip"><span>${DELIVERY[lang].line}</span> ${deliveryA(c, "dl-pill").join(" ")}</p>` : ""}${legend}${sections.map(section).join("")}${wineLink}
 <p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
 </main>
 ${subFooter(d, lang)}
@@ -755,9 +769,10 @@ function subFooter(d, lang) {
   return `
 <footer>
   <div class="footer-mark">Nani Bistrot</div>
-  <div class="footer-grid">
+  <div class="footer-grid${deliveryLinks(c).length ? " has-delivery" : ""}">
     <div><h4>${t.address}</h4><p><a href="${esc(c.maps)}" target="_blank" rel="noopener">${esc(c.address)}</a></p><p>${lines(d.hours[`lines_${lang}`] || d.hours.lines_pt)}</p>${specialBlock(d, lang, "special-hours")}<script>${UNTIL_SCRIPT}</script></div>
     <div><h4>${t.reservations}</h4><p><a href="${tel(c.phone)}">${phoneText(c.phone)}</a><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>
+    ${deliveryLinks(c).length ? `<div><h4>${DELIVERY[lang].title}</h4><p>${deliveryA(c).join("<br>")}</p></div>` : ""}
     <div><h4>Instagram</h4><p><a href="${ig}" target="_blank" rel="noopener">@${esc(c.instagram)}</a></p></div>
   </div>
   <div class="footer-cta"><a class="footer-reserve" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a></div>

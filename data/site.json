@@ -32,7 +32,9 @@
     "thefork": "https://widget.thefork.com/5e418a0f-9cc2-47ca-a62c-bd1ace24f1eb",
     "title_pt": "Até já, no Porto",
     "title_en": "See you in Porto",
-    "whatsapp": "+351 934 258 359"
+    "whatsapp": "+351 934 258 359",
+    "uber_eats": "https://www.ubereats.com/store/nani-bistrot-porto/QCBdqTgTUECYDr-Xjjl_VQ?diningMode=DELIVERY",
+    "bolt_food": "https://food.bolt.eu/en-US/437/p/127918-nani-bistrot-porto"
   },
   "hours": {
     "lines_pt": [

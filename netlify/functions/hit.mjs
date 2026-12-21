@@ -2,6 +2,7 @@
 // The pages send small events with navigator.sendBeacon to /api/hit:
 //   { t:"pv" }                         page view
 //   { t:"reserve", to:"thefork" }      click on a booking link (thefork | phone | whatsapp)
+//   { t:"order", to:"uber" }           click on a delivery app (uber | bolt)
 //   { t:"postal", a:"open|share|download", n:3, ch:"native|whatsapp" }
 // Each event only increases counters in one document per day (Netlify Blobs,
 // store "stats", key "day/YYYY-MM-DD"). No IP address, cookie or identifier is kept.
@@ -35,7 +36,7 @@ export default async (req, context) => {
   if (!ua || BOT.test(ua)) return ok();
   let b;
   try { b = JSON.parse((await req.text()).slice(0, 2000)); } catch { return ok(); }
-  if (!["pv", "reserve", "postal"].includes(b?.t)) return ok();
+  if (!["pv", "reserve", "order", "postal"].includes(b?.t)) return ok();
 
   const host = new URL(req.url).hostname.replace(/^www\./, "");
   const day = new Date().toISOString().slice(0, 10);
@@ -54,6 +55,8 @@ export default async (req, context) => {
       if (c) inc((s.country ||= {}), clean(c, 2).toUpperCase());
     } else if (b.t === "reserve") {
       inc((s.reserve ||= {}), ["thefork", "phone", "whatsapp"].includes(b.to) ? b.to : "outro");
+    } else if (b.t === "order") {
+      inc((s.order ||= {}), ["uber", "bolt"].includes(b.to) ? b.to : "outro");
     } else if (b.t === "postal") {
       const a = ["open", "share", "download"].includes(b.a) ? b.a : null;
       const n = Math.max(0, Math.min(99, parseInt(b.n, 10) || 0));

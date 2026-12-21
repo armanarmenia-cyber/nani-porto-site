@@ -635,3 +635,14 @@
   @media (max-width:640px){ .xmas-photo{aspect-ratio:4/3; border-radius:14px; margin-bottom:0} }
   /* holiday hours in the footer: same size as the regular hours */
   footer .special-hours .sh-row{font-size:14px; line-height:1.5}
+
+  /* delivery apps (contact.uber_eats / contact.bolt_food) */
+  footer .footer-grid.has-delivery{grid-template-columns:repeat(4, 1fr); max-width:960px}
+  @media (max-width:760px){ footer .footer-grid.has-delivery{grid-template-columns:1fr 1fr} }
+  @media (max-width:420px){ footer .footer-grid.has-delivery{grid-template-columns:1fr} }
+  .delivery-strip{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 10px; margin:28px auto 0;
+    font-size:13px; color:var(--muted); text-align:center}
+  .delivery-strip span{letter-spacing:.02em}
+  .delivery-strip .dl-pill{display:inline-block; padding:6px 14px; border:1px solid var(--teal); border-radius:999px;
+    color:var(--teal); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; transition:background .2s, color .2s}
+  .delivery-strip .dl-pill:hover, .delivery-strip .dl-pill:focus-visible{background:var(--teal); color:#fff}

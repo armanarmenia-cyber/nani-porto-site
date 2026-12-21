@@ -158,6 +158,7 @@
         <div class="row"><div><label>Morada</label><input type="text" data-p="contact.address"></div><div><label>Link Google Maps</label><input type="text" data-p="contact.maps"></div></div>
         <div class="row"><div><label>Nota da morada (PT)</label><input type="text" data-p="contact.address_note_pt"></div><div><label>Address note (EN)</label><input type="text" data-p="contact.address_note_en"></div></div>
         <div class="row"><div><label>Telefone</label><input type="text" data-p="contact.phone"></div><div><label>Email</label><input type="text" data-p="contact.email"></div></div>
+        <div class="row"><div><label>Link Uber Eats (vazio = não aparece)</label><input type="text" data-p="contact.uber_eats"></div><div><label>Link Bolt Food (vazio = não aparece)</label><input type="text" data-p="contact.bolt_food"></div></div>
         <div class="row"><div><label>Instagram (só o nome)</label><input type="text" data-p="contact.instagram"></div><div><label>Link de reservas (TheFork)</label><input type="text" data-p="contact.thefork"></div></div>
         <div class="row"><div><label>Horário PT (uma linha por linha)</label><textarea rows="4" data-p="hours.lines_pt" data-lines></textarea></div><div><label>Hours EN (one line per line)</label><textarea rows="4" data-p="hours.lines_en" data-lines></textarea></div></div>
         <label>Horário especial (feriados, dias fechados) — desaparece do site depois da data</label>
@@ -389,6 +390,7 @@ async function loadStats(){
     out.innerHTML=`<div class="st-kpis">
       <div class="st-kpi"><b>${tot('pv')}</b><span>páginas vistas</span></div>
       <div class="st-kpi"><b>${resT}</b><span>cliques em reservar</span></div>
+      <div class="st-kpi"><b>${Object.values(stSum(D,'order')).reduce((a,b)=>a+b,0)}</b><span>cliques em entrega</span></div>
       <div class="st-kpi"><b>${pc.open}</b><span>postais abertos</span></div>
       <div class="st-kpi"><b>${pc.share}</b><span>postais enviados</span></div>
       <div class="st-kpi"><b>${pc.download}</b><span>postais guardados</span></div>
@@ -399,6 +401,7 @@ async function loadStats(){
       ${stList('De onde vêm',src,12)}
       ${stList('Páginas mais vistas',stSum(D,'pages'),12,{})}
       ${stList('Reservar — onde clicam',res,5,{thefork:'TheFork',phone:'Telefone',whatsapp:'WhatsApp'})}
+      ${stList('Entrega — onde clicam',stSum(D,'order'),3,{uber:'Uber Eats',bolt:'Bolt Food'})}
       ${stList('Postais mais enviados',byCard,9,{})}
       ${stList('Como enviam postais',stSum(D,'postal_ch'),4)}
       ${stList('Dispositivo',stSum(D,'dev'),3,{})}
