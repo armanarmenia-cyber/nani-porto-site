@@ -773,3 +773,30 @@
   /* holiday hours (contact section) */
   .special-hours{margin-top:16px; display:flex; flex-direction:column; gap:2px; font-size:14px; line-height:1.5}
   .special-hours .sh-k{font:600 10px/1.6 'Inconsolata', monospace; letter-spacing:.28em; text-transform:uppercase; color:var(--coral); margin-bottom:2px}
+
+  /* ============ DELIVERY (as visible as booking) ============ */
+  .hdr-order{position:relative}
+  .hdr-order summary{list-style:none}
+  .hdr-order summary::-webkit-details-marker{display:none}
+  .hdr-order summary::after{content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) translateY(-3px); margin-left:2px}
+  .hdr-order[open] summary{background:var(--coral); color:var(--teal-darker)}
+  .hdr-order-pop{position:absolute; right:0; top:calc(100% + 8px); min-width:100%; display:grid; background:var(--teal-darker, #06332D);
+    border:1px solid var(--coral); box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .hdr-order-pop a{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 18px; white-space:nowrap;
+    color:var(--cream) !important; opacity:1 !important; font:600 12px/1 'Inconsolata', monospace; letter-spacing:.2em; text-transform:uppercase; text-decoration:none}
+  .hdr-order-pop a + a{border-top:1px solid rgba(238,140,117,.35)}
+  .hdr-order-pop a:hover{background:rgba(238,140,117,.14); color:var(--coral) !important}
+  .hero-cta.cream{background:var(--cream); border-color:var(--cream); color:var(--teal-darker)}
+  .hero-cta.cream:hover{background:#fff; border-color:#fff}
+  .hero-cta .ext, .hdr-order-pop .ext{flex:none}
+  .hero-delivery{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:14px}
+  .hd-label{font:600 11px/1 'Inconsolata', monospace; letter-spacing:.3em; text-transform:uppercase; color:var(--coral); margin-right:4px}
+  .hero.has-postal .hero-delivery{justify-content:flex-start}
+  @media (max-width:900px){ .hdr-order{display:none} }
+  @media (max-width:640px){
+    .hero-delivery{display:grid; grid-template-columns:1fr 1fr; padding:0 24px; gap:10px}
+    .hero-delivery .hd-label{grid-column:1 / -1; text-align:center; margin:6px 0 2px}
+    .hero-delivery .hero-cta{justify-content:center; padding:14px 10px}
+  }
+  .contact-delivery{justify-content:flex-start; margin-top:14px}
+  @media (max-width:640px){ .contact-delivery{padding:0} }

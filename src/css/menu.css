@@ -646,3 +646,22 @@
   .delivery-strip .dl-pill{display:inline-block; padding:6px 14px; border:1px solid var(--teal); border-radius:999px;
     color:var(--teal); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; transition:background .2s, color .2s}
   .delivery-strip .dl-pill:hover, .delivery-strip .dl-pill:focus-visible{background:var(--teal); color:#fff}
+
+  /* delivery as visible as booking */
+  .order-bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:28px auto 0}
+  .ob-btn{display:inline-flex; align-items:center; gap:10px; padding:13px 24px; border-radius:999px; text-decoration:none;
+    font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; background:var(--teal); color:#fff; border:1px solid var(--teal);
+    transition:background .2s, transform .2s}
+  .ob-btn:hover{transform:translateY(-1px); background:#0a4742}
+  .ob-btn.ob-res{background:var(--coral); border-color:var(--coral); color:var(--teal-darker, #06332D)}
+  .ob-btn.ob-res:hover{background:#e67a61}
+  .ob-or{font-size:13px; color:var(--muted)}
+  @media (max-width:640px){
+    .order-bar{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .order-bar .ob-res{grid-column:1 / -1; justify-content:center}
+    .order-bar .ob-or{grid-column:1 / -1; text-align:center}
+    .order-bar .ob-btn{justify-content:center; padding:13px 10px}
+  }
+  footer .footer-cta{display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
+  footer .footer-reserve.alt{background:transparent; color:var(--cream) !important; border:1px solid rgba(245,237,224,.5)}
+  footer .footer-reserve.alt:hover{border-color:var(--coral); color:var(--coral) !important}

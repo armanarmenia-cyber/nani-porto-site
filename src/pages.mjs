@@ -141,7 +141,28 @@ const xmasBanner = (d, lang, cls, href = URLS[lang].xmas) => {
 };
 // Delivery apps (contact.uber_eats / contact.bolt_food); empty fields are skipped.
 const deliveryLinks = (c) => [["Uber Eats", c.uber_eats], ["Bolt Food", c.bolt_food]].filter(([, u]) => u);
-const DELIVERY = { pt: { title: "Entrega em casa", line: "Também em casa:" }, en: { title: "Delivery", line: "Also at home:" } };
+const DELIVERY = {
+  pt: { title: "Entrega em casa", line: "Também em casa:", short: "Entrega", reserve: "Reservar" },
+  en: { title: "Delivery", line: "Also at home:", short: "Delivery", reserve: "Book" },
+};
+const ICON_OUT = `<svg class="ext" aria-hidden="true" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 2 10"/></svg>`;
+// Delivery buttons styled like the booking buttons next to them.
+const deliveryBtns = (c, cls) => deliveryLinks(c).map(([n, u]) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${n} ${ICON_OUT}</a>`).join("\n      ");
+// Header: "Entrega" opens the two apps (a details/summary popover, no script).
+const deliveryMenu = (c, lang) => deliveryLinks(c).length ? `<details class="hdr-order">
+      <summary class="btn-reserve">${DELIVERY[lang].short}</summary>
+      <div class="hdr-order-pop">${deliveryLinks(c).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n} ${ICON_OUT}</a>`).join("")}</div>
+    </details>` : "";
+// Phones: a bar fixed to the bottom of the screen with booking and both apps.
+const mobileOrderBar = (d, lang) => {
+  const c = d.contact;
+  if (!deliveryLinks(c).length) return "";
+  return `
+<nav class="m-order" aria-label="${DELIVERY[lang].reserve} · ${DELIVERY[lang].title}">
+  <a class="m-res" href="${esc(c.thefork)}" target="_blank" rel="noopener">${DELIVERY[lang].reserve}</a>${deliveryLinks(c).map(([n, u]) => `
+  <a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}
+</nav>`;
+};
 const deliveryA = (c, cls = "") => deliveryLinks(c).map(([n, u]) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`);
 
 const waLink = (d, text) => {
@@ -486,6 +507,7 @@ export function homePage(d, lang, css, warn) {
   <a href="${u.home}" aria-label="${esc(t.home)}"><img class="header-logo" src="/photos/logo.png" alt="Nani Bistrot"></a>
   <div class="nav-right">
     ${langLinks(lang, URLS.pt.home, URLS.en.home, "lang-switch")}
+    ${deliveryMenu(c, lang)}
     <a href="${fork}" target="_blank" rel="noopener" class="btn-reserve">${t.reserve}</a>
   </div>
 </header>
@@ -499,7 +521,10 @@ export function homePage(d, lang, css, warn) {
     <div class="hero-ctas">
       <a href="${fork}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
       <a href="${u.menu}" class="hero-cta ghost">${t.viewMenu}</a>
-    </div>
+    </div>${deliveryLinks(c).length ? `
+    <div class="hero-delivery"><span class="hd-label">${DELIVERY[lang].title}</span>
+      ${deliveryBtns(c, "hero-cta cream")}
+    </div>` : ""}
     ${proofLine(d, lang)}
     ${xmasBanner(d, lang, "hero-xmas", "#natal")}
   </div>${heroPostal(d, lang)}
@@ -593,10 +618,6 @@ function contactAndFooter(d, lang, typewriter) {
           <a href="${tel(c.phone)}">${phoneText(c.phone)}</a>
           <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>
         </div>
-        ${deliveryLinks(c).length ? `<div class="contact-row">
-          <h4>${DELIVERY[lang].title}</h4>
-          ${deliveryA(c).join("\n          ")}
-        </div>` : ""}
         <div class="contact-row">
           <h4>Instagram</h4>
           <a href="${ig}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>
@@ -605,7 +626,10 @@ function contactAndFooter(d, lang, typewriter) {
       <div class="contact-ctas">
         <a href="${fork}" target="_blank" rel="noopener" class="hero-cta">${t.reserveTable} <span class="arr" aria-hidden="true">&rarr;</span></a>
         <a href="${u.menu}" class="hero-cta ghost">${t.viewMenu}</a>
-      </div>
+      </div>${deliveryLinks(c).length ? `
+      <div class="hero-delivery contact-delivery"><span class="hd-label">${DELIVERY[lang].title}</span>
+        ${deliveryBtns(c, "hero-cta cream")}
+      </div>` : ""}
     </div>
     <div class="contact-map">
       <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="${esc(mapSrc)}" title="${esc(t.mapTitle)}"></iframe>
@@ -632,6 +656,7 @@ function contactAndFooter(d, lang, typewriter) {
     <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
   </div>
 </footer>
+${mobileOrderBar(d, lang)}
 ${postcardsModal(d, lang)}
 <script>
 (function(){
@@ -649,6 +674,9 @@ ${postcardsModal(d, lang)}
 })();
 ${UNTIL_SCRIPT}
 ${LANG_LINK_SCRIPT}
+(function(){var o=document.querySelector('.hdr-order');if(!o)return;
+  document.addEventListener('click',function(e){if(o.open&&!o.contains(e.target))o.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')o.open=false});})();
 </script>
 </body>
 </html>
@@ -729,7 +757,12 @@ ${subHeader(d, lang, "menu", t.menuH1, t.subtitle)}
 
 <nav class="catnav" aria-label="${esc(t.sections)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${sections.map((s) => `<a href="#${esc(s.id)}">${esc(L(s, "name", lang))}</a>`).join("")}${d.wine_list ? `<a href="${u.wine}">${t.wine} &rarr;</a>` : ""}</div></nav>
 
-<main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${deliveryLinks(c).length ? `\n<p class="delivery-strip"><span>${DELIVERY[lang].line}</span> ${deliveryA(c, "dl-pill").join(" ")}</p>` : ""}${legend}${sections.map(section).join("")}${wineLink}
+<main class="nani-wrap">${xmasBanner(d, lang, "xmas-banner")}${deliveryLinks(c).length ? `
+<div class="order-bar">
+  <a class="ob-btn ob-res" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a>
+  <span class="ob-or">${lang === "pt" ? "ou em casa" : "or at home"}</span>
+  ${deliveryBtns(c, "ob-btn")}
+</div>` : ""}${legend}${sections.map(section).join("")}${wineLink}
 <p class="course-note" style="border-top:0">${esc(t.pricesNote)}</p>
 </main>
 ${subFooter(d, lang)}
@@ -775,9 +808,10 @@ function subFooter(d, lang) {
     ${deliveryLinks(c).length ? `<div><h4>${DELIVERY[lang].title}</h4><p>${deliveryA(c).join("<br>")}</p></div>` : ""}
     <div><h4>Instagram</h4><p><a href="${ig}" target="_blank" rel="noopener">@${esc(c.instagram)}</a></p></div>
   </div>
-  <div class="footer-cta"><a class="footer-reserve" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="footer-cta"><a class="footer-reserve" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a>${deliveryLinks(c).length ? `
+    ${deliveryBtns(c, "footer-reserve alt")}` : ""}</div>
   <div class="copyright">© ${esc(d.site.year)} Nani Porto · ${esc(L(d.site, "tagline", lang))}</div>
-</footer>
+</footer>${mobileOrderBar(d, lang)}
 `;
 }
 
