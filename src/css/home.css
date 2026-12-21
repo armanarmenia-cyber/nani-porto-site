@@ -800,3 +800,34 @@
   }
   .contact-delivery{justify-content:flex-start; margin-top:14px}
   @media (max-width:640px){ .contact-delivery{padding:0} }
+
+  /* ============ hero & contact buttons on wider screens: one tidy column ============
+     Booking + menu, then the delivery label and the two apps, all on the same
+     two-column grid; the proof line and the Christmas pill share its width.
+     Phones (≤640px) keep their own layout above. */
+  @media (min-width:641px){
+    .hero-ctas, .hero-delivery, .contact-ctas{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px;
+      width:min(100%, 560px); margin-left:auto; margin-right:auto; padding:0;
+    }
+    .hero-ctas .hero-cta, .hero-delivery .hero-cta, .contact-ctas .hero-cta{justify-content:center; padding:16px 18px}
+    .hero-delivery{margin-top:26px; row-gap:10px}
+    .hero-delivery .hd-label{grid-column:1 / -1; margin:0; text-align:center}
+    .hero-proof{width:min(100%, 560px); margin-left:auto; margin-right:auto}
+    .hero-xmas{display:flex; width:min(100%, 560px); box-sizing:border-box; margin-left:auto; margin-right:auto;
+      flex-direction:column; align-items:center; gap:6px; border-radius:22px; padding:16px 24px; text-align:center}
+    /* contact block: starts at the left edge */
+    .contact-ctas, .contact-delivery{margin-left:0; margin-right:0}
+    .contact-delivery .hd-label{text-align:left}
+    .contact-delivery{margin-top:22px; width:min(100%, 560px)}
+  }
+  /* hero next to the postcards (wide screens): everything starts at the left edge */
+  @media (min-width:1100px){
+    .hero.has-postal .hero-ctas, .hero.has-postal .hero-delivery, .hero.has-postal .hero-xmas{margin-left:0; margin-right:0}
+    .hero.has-postal .hero-delivery .hd-label{text-align:left}
+    /* every item carries its "·"; the list is shifted left by one separator and
+       clipped, so a line that wraps never starts with a dot */
+    .hero.has-postal .hero-proof{justify-content:flex-start; width:calc(min(100%, 620px) + 24px); margin-left:-24px; clip-path:inset(0 0 0 24px); letter-spacing:.11em}
+    .hero.has-postal .hero-proof li::before{content:"·"; display:inline-block; width:24px; margin:0; text-align:center; color:var(--coral); opacity:.8}
+    .hero.has-postal .hero-xmas{align-items:flex-start; text-align:left}
+  }
