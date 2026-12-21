@@ -167,7 +167,7 @@
             "desc_pt": "Pão feito em casa.",
             "desc_en": "Bread made in-house.",
             "price": "2 €",
-            "photo": ""
+            "photo": "photos/pao-caseiro.jpg"
           },
           {
             "name_pt": "Pkhali",
@@ -429,7 +429,7 @@
             "desc_pt": "Khachapuri imeretiano: pão redondo recheado com queijo, com um toque de estragão.",
             "desc_en": "Imeretian khachapuri: round bread filled with cheese, with a touch of tarragon.",
             "price": "17 €",
-            "photo": "",
+            "photo": "photos/khachapuri-estragao-2026.jpg",
             "diet": "vegetarian"
           }
         ]
@@ -562,7 +562,10 @@
           }
         ]
       }
-    ]
+    ],
+    "wine_photo": "photos/vinhos-garrafas.jpg",
+    "wine_photo_alt_pt": "Vinhos da Arménia e da Geórgia da carta do Nani: Keush, Zorah, Chona’s Marani, Glekhuri, Grand Karas, Tsinandali",
+    "wine_photo_alt_en": "Armenian and Georgian wines from the Nani list: Keush, Zorah, Chona’s Marani, Glekhuri, Grand Karas, Tsinandali"
   },
   "khinkali_guide": {
     "steps": [

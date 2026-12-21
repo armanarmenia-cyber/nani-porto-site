@@ -745,7 +745,7 @@ export function menuPage(d, lang, css) {
     ? `\n<p class="diet-legend"><small class="ddiet">${t.vegan}</small> ${esc(t.veganLegend)} &nbsp;·&nbsp; <small class="ddiet veg">${t.vegetarian}</small> ${esc(t.vegLegend)}</p>`
     : "";
   const wineLink = d.wine_list
-    ? `\n<section class="course wine-teaser" id="vinhos"><div class="course-head"><h2 class="course-title">${t.wine}</h2><div class="course-sub">${esc(t.wineTagline)}</div></div><p class="wine-teaser-text">${esc(t.wineIntro)}</p><p class="wine-teaser-cta"><a class="nani-btn" href="${u.wine}">${t.wineCta} <span aria-hidden="true">&rarr;</span></a></p></section>`
+    ? `\n<section class="course wine-teaser${d.menu.wine_photo ? " has-photo" : ""}" id="vinhos"><div class="course-head"><h2 class="course-title">${t.wine}</h2><div class="course-sub">${esc(t.wineTagline)}</div></div><div class="wine-teaser-body">${d.menu.wine_photo ? `<img class="wine-teaser-photo" src="${esc(img(d.menu.wine_photo, 900))}" alt="${esc(L(d.menu, "wine_photo_alt", lang))}" loading="lazy" width="1200" height="1600">` : ""}<div><p class="wine-teaser-text">${esc(t.wineIntro)}</p><p class="wine-teaser-cta"><a class="nani-btn" href="${u.wine}">${t.wineCta} <span aria-hidden="true">&rarr;</span></a></p></div></div></section>`
     : "";
 
   return `${head({
