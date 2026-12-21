@@ -1,0 +1,134 @@
+
+  /* ============ POSTCARDS (Natal 2026, site.christmas.postcards) ============ */
+  .bt{max-width:100%; height:auto}
+  .pc-sec{padding:96px 0 104px; position:relative}
+  .pc-sec.dark{background:var(--teal-darker, #06332D); color:var(--cream)}
+  .pc-sec.light{background:transparent; color:var(--ink)}
+  .pc-wrap{max-width:1180px; margin:0 auto; padding:0 32px}
+  .pc-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 40px; margin-bottom:40px}
+  .pc-kicker{display:block; font-size:12px; line-height:1; color:var(--coral)}
+  .pc-sec.light .pc-kicker{color:#B4614D}
+  .pc-title{margin:16px 0 0; font-weight:400; font-size:clamp(24px, 6.6vw, 58px); line-height:1}
+  .pc-sec.dark .pc-title{color:var(--cream)}
+  .pc-sec.light .pc-title{color:var(--teal)}
+  .pc-text{margin:16px 0 0; max-width:560px; font-size:17px; font-weight:300; line-height:1.6}
+  .pc-sec.dark .pc-text{color:rgba(245,237,224,.82)}
+  .pc-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:16px}
+  .pc-grid li{min-width:0}
+  .pc-card{display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; border-radius:2px;
+    transition:transform .25s ease, box-shadow .25s ease}
+  .pc-card img{display:block; width:100%; aspect-ratio:1055/1491; object-fit:cover; border:5px solid #F4EADB;
+    box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .pc-sec.light .pc-card img{border-color:#fff; box-shadow:0 8px 20px rgba(31,42,39,.18)}
+  .pc-grid li:nth-child(odd) .pc-card{transform:rotate(-1.5deg)}
+  .pc-grid li:nth-child(even) .pc-card{transform:rotate(1.5deg)}
+  .pc-card:hover, .pc-card:focus-visible{transform:rotate(0) translateY(-6px) !important}
+  .pc-card:focus-visible{outline:2px solid var(--coral); outline-offset:6px}
+  @media (max-width:1000px){ .pc-grid{grid-template-columns:repeat(5, minmax(0, 1fr))} }
+  @media (max-width:640px){
+    .pc-sec{padding:64px 0 72px}
+    .pc-wrap{padding:0 20px}
+    .pc-grid{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; margin:0 -20px; padding:8px 20px 18px; scroll-padding-inline:20px; scrollbar-width:none}
+    .pc-grid::-webkit-scrollbar{display:none}
+    .pc-grid li{flex:0 0 42%; scroll-snap-align:start}
+    .pc-text{font-size:16px}
+  }
+
+  /* lightbox */
+  .pc-modal{border:0; padding:0; background:transparent; max-width:min(92vw, 520px); width:100%; color:#F5EDE0; overflow:visible}
+  .pc-modal::backdrop{background:rgba(4,30,26,.86); backdrop-filter:blur(4px)}
+  .pc-modal-in{display:flex; flex-direction:column; align-items:center; gap:18px}
+  .pc-big{display:block; width:auto; max-width:100%; max-height:68vh; border:10px solid #F4EADB; box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .pc-n{margin:0; font:500 12px/1 'Inconsolata', ui-monospace, monospace; letter-spacing:.24em; text-transform:uppercase; color:#F4B5A2}
+  .pc-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  .pc-btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:0 24px; border-radius:999px;
+    background:#EE8C75; color:#06332D; border:1px solid #EE8C75; font:600 13px/1 Inter, system-ui, sans-serif; letter-spacing:.04em; text-decoration:none; cursor:pointer}
+  .pc-btn:hover{background:#F4B5A2; border-color:#F4B5A2}
+  .pc-btn.ghost{background:transparent; color:#F5EDE0; border-color:rgba(245,237,224,.5)}
+  .pc-btn.ghost:hover{border-color:#EE8C75; color:#EE8C75}
+  .pc-btn svg{width:18px; height:18px; flex:none}
+  .pc-x{position:absolute; top:-14px; right:-14px; width:44px; height:44px; border-radius:50%; border:0; background:#F4EADB; color:#06332D; font-size:24px; line-height:1; cursor:pointer; z-index:2}
+  .pc-nav{position:absolute; top:40%; width:44px; height:44px; border-radius:50%; border:1px solid rgba(245,237,224,.4); background:rgba(6,51,45,.6); color:#F5EDE0; font-size:20px; cursor:pointer}
+  .pc-nav.prev{left:-58px} .pc-nav.next{right:-58px}
+  @media (max-width:700px){ .pc-nav.prev{left:-6px} .pc-nav.next{right:-6px} .pc-x{right:-4px} }
+
+  /* homepage hero: postcard stack next to the title */
+  .hero-postal{display:none}
+  @media (min-width:1100px){
+    .hero.has-postal{justify-content:center; gap:5vw; padding:0 6vw}
+    .hero.has-postal .hero-content{text-align:left; max-width:620px; padding:140px 0 110px}
+    .hero.has-postal .hero-ctas, .hero.has-postal .hero-proof{justify-content:flex-start}
+    .hero.has-postal .hero-xmas{justify-content:flex-start}
+    .hero.has-postal .hero-postal{display:flex}
+  }
+  @media (max-width:1099px){
+    .hero.has-postal{flex-direction:column}
+    .hero.has-postal .hero-content{padding-bottom:24px}
+    .hero.has-postal .hero-postal{display:flex; margin-bottom:96px}
+    .hero.has-postal .hp-stack{width:230px; height:330px}
+  }
+  .hero-postal{position:relative; z-index:2; flex-direction:column; align-items:center; gap:16px}
+  .hp-stack{position:relative; width:min(30vw, 380px); aspect-ratio:380/540}
+  .hp-stack img{position:absolute; width:86%; height:auto; aspect-ratio:1055/1491; object-fit:cover; border:10px solid #E9DCC4; box-shadow:0 22px 44px rgba(0,0,0,.42)}
+  .hp-b1{left:16%; top:2%; transform:rotate(7deg)}
+  .hp-b2{left:-4%; top:5%; transform:rotate(-8deg)}
+  .hp-front{position:absolute; left:4%; top:0; width:92%; padding:0; border:0; background:none; cursor:pointer; transform:rotate(-1.5deg); transition:transform .3s ease}
+  .hp-front:hover, .hp-front:focus-visible{transform:rotate(0) translateY(-6px)}
+  .hp-front:focus-visible{outline:2px solid var(--coral); outline-offset:8px}
+  .hp-front img{position:static; width:100%; height:auto; border:12px solid #F4EADB; box-shadow:0 30px 60px rgba(0,0,0,.55)}
+  .hp-cap{margin:0; font:500 11px/1.4 'Inconsolata', ui-monospace, monospace; letter-spacing:.2em; text-transform:uppercase; color:rgba(245,237,224,.78); text-align:center}
+
+  /* Christmas page (theme C): painted header + band, postcard-like menu cards, FAQ */
+  .xp-top{position:relative; margin:0; height:min(62vh, 620px); min-height:380px; overflow:hidden; background:#06332D}
+  .xp-top img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .xp-top::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,51,45,0) 22%, rgba(6,51,45,.72) 58%, rgba(6,51,45,.93) 100%)}
+  .xp-top-text{position:absolute; left:0; right:0; bottom:48px; z-index:1; text-align:center; color:#F5EDE0; padding:0 20px}
+  .xp-top-text .xmas-title{color:#F5EDE0}
+  .xp-top-text .xmas-when{color:#F5EDE0}
+  .xp-theme .xmas-intro{padding-top:52px}
+  .xp-theme .xmas-card{background:#fff; padding:14px 14px 22px; border-radius:2px; box-shadow:0 12px 32px rgba(31,42,39,.12)}
+  .xp-theme .xmas-card .ph-wrap{border-radius:0}
+  .xp-theme .xmas-menus .xmas-card:nth-child(1){transform:rotate(-.8deg)}
+  .xp-theme .xmas-menus .xmas-card:nth-child(2){transform:rotate(.6deg); margin-top:18px}
+  .xp-theme .xmas-menus .xmas-card:nth-child(3){transform:rotate(-.4deg)}
+  .xp-band{position:relative; margin:80px 0 0; min-height:440px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; color:#F5EDE0}
+  .xp-band img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .xp-band::after{content:""; position:absolute; inset:0; background:rgba(6,51,45,.74)}
+  .xp-band-in{position:relative; z-index:1; padding:64px 20px}
+  .xp-band h2{margin:0; font-weight:400; font-size:clamp(26px, 7vw, 66px); line-height:1; color:#F5EDE0}
+  .xp-band p{margin:16px 0 28px; font-size:18px; font-weight:300}
+  .xp-band .xmas-ctas{margin:0}
+  .xp-band .nani-btn.ghost{color:#F5EDE0 !important; border-color:rgba(245,237,224,.6)}
+  .xp-faq{max-width:760px; margin:0 auto; padding:24px 32px 88px}
+  .xp-faq h2{margin:0 0 24px; text-align:center; font-weight:400; font-size:clamp(28px, 6vw, 48px); line-height:1; color:var(--teal)}
+  .xp-faq details{border-top:1px solid var(--line); padding:18px 0}
+  .xp-faq details:last-child{border-bottom:1px solid var(--line)}
+  .xp-faq summary{cursor:pointer; font-weight:600; font-size:17px; list-style:none; display:flex; justify-content:space-between; gap:16px}
+  .xp-faq summary::-webkit-details-marker{display:none}
+  .xp-faq summary::after{content:"+"; color:#B4614D; font-weight:400; font-size:22px; line-height:1}
+  .xp-faq details[open] summary::after{content:"–"}
+  .xp-faq details p{margin:10px 0 0; font-size:16px; line-height:1.6; color:#3B4A46}
+  @media (max-width:640px){
+    .xp-top{height:440px}
+    .xp-top-text{bottom:32px}
+    .xp-theme .xmas-menus .xmas-card{transform:none !important; margin-top:0 !important}
+    .xp-band{min-height:380px}
+    .xp-band p{font-size:16px}
+    .xp-faq{padding:16px 20px 64px}
+  }
+
+  /* postcard landing page (/postal/N/) */
+  .pl{min-height:100vh; background:#06332D; color:#F5EDE0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:48px 20px; text-align:center}
+  .pl img.pl-card{width:min(78vw, 420px); border:12px solid #F4EADB; box-shadow:0 30px 60px rgba(0,0,0,.5); transform:rotate(-1.5deg)}
+  .pl h1{margin:8px 0 0; font:400 clamp(28px, 5vw, 44px)/1.1 'DM Serif Display', Georgia, serif}
+  .pl p{margin:0; max-width:480px; font-size:17px; font-weight:300; line-height:1.6; color:rgba(245,237,224,.85)}
+  .pl .pc-actions{margin-top:8px}
+  .pl-logo img{height:44px}
+
+  @media (prefers-reduced-motion: reduce){
+    .pc-card, .hp-front{transition:none}
+  }
+
+/* width/height attributes are only for layout reservation: keep the real ratio */
+.pc-card img, .pl-card, .pc-big{height:auto}
+@media (max-width:640px){.hp-cap{font-size:10px; letter-spacing:.12em; padding:0 18px}}

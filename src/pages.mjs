@@ -228,6 +228,7 @@ function head({ lang, title, desc, path, altPath, css, extra = "", themeColor, o
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${extra}<style>
 ${css}</style>
+<script>${TRACK_SCRIPT}</script>
 </head>`;
 }
 
@@ -239,6 +240,134 @@ function langLinks(lang, ptPath, enPath, cls) {
   return `<div class="${cls}" role="group" aria-label="${esc(T[lang].langLabel)}">${a("pt", ptPath)}${a("en", enPath)}</div>`;
 }
 const LANG_LINK_SCRIPT = `document.querySelectorAll('[data-lang-link]').forEach(function(a){a.addEventListener('click',function(){var h=location.hash;if(!h)return;var en=a.getAttribute('hreflang')==='en';if(h==='#como-comer-khinkali'&&en)h='#how-to-eat-khinkali';else if(h==='#how-to-eat-khinkali'&&!en)h='#como-comer-khinkali';a.href=a.href.split('#')[0]+h;})});`;
+
+// Anonymous statistics (netlify/functions/hit.mjs): page views, booking clicks and
+// postcard events. No cookies; window.naniHit(type, data) is used by the postcards.
+const TRACK_SCRIPT = `(function(){function send(t,x){try{var o={t:t,p:location.pathname,r:document.referrer,q:location.search,l:document.documentElement.lang};for(var k in x)o[k]=x[k];var b=JSON.stringify(o);if(navigator.sendBeacon)navigator.sendBeacon('/api/hit',new Blob([b],{type:'text/plain'}));else fetch('/api/hit',{method:'POST',body:b,keepalive:true})}catch(e){}}window.naniHit=send;if(/^(localhost|127\\.|0\\.0\\.0\\.0)/.test(location.hostname)||navigator.webdriver)window.naniHit=function(){};else send('pv',{});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/thefork\\./i.test(h))naniHit('reserve',{to:'thefork'});else if(/^tel:/.test(h))naniHit('reserve',{to:'phone'});else if(/wa\\.me\\/\\d/.test(h))naniHit('reserve',{to:'whatsapp'})},true)})();`;
+
+// ---------- Christmas postcards (site.christmas.postcards) ----------
+// Shown on the homepage (hero stack + strip) and on the Christmas page until
+// christmas.postcards_until. Each postcard also gets a small page (/postal/N/)
+// whose link preview is the postcard itself, used when someone sends it.
+const postcardsEnd = (d) => (d.christmas?.postcards_until ? `${d.christmas.postcards_until}T23:59:59` : null);
+const postcardsLive = (d) => !!(d.christmas?.postcards?.length && postcardsEnd(d) && Date.now() <= Date.parse(postcardsEnd(d) + "Z"));
+export const POSTAL_PATH = { pt: (n) => `/postal/${n}/`, en: (n) => `/en/postcard/${n}/` };
+const pcLabel = (x, n, total) => x.postcard_of.replace("{n}", n).replace("{total}", total);
+const pcData = (d, lang) => d.christmas.postcards.map((p, i) => ({
+  n: i + 1, alt: L(p, "alt", lang), page: POSTAL_PATH[lang](i + 1),
+  thumb: img(p.photo, 400), back: img(p.photo, 560), hero: img(p.photo, 760), big: img(p.photo, 1100), full: src(p.photo),
+}));
+const ICON_SEND = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg>`;
+const ICON_SAVE = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+
+function heroPostal(d, lang) {
+  if (!postcardsLive(d)) return "";
+  const x = d.christmas[lang], P = pcData(d, lang);
+  // The front card is picked at random in the browser (a new one on every visit).
+  return `
+  <div class="hero-postal" data-until="${postcardsEnd(d)}">
+    <div class="hp-stack">
+      <img class="hp-b1" data-hp="1" alt="" width="1055" height="1491">
+      <img class="hp-b2" data-hp="2" alt="" width="1055" height="1491">
+      <button type="button" class="hp-front" data-postal-open="1" aria-label="${esc(pcLabel(x, 1, P.length))}"><img data-hp="0" alt="" width="1055" height="1491"></button>
+    </div>
+    <p class="hp-cap"><span data-hp-n>${esc(pcLabel(x, 1, P.length))}</span> · ${esc(x.postcard_note)}</p>
+  </div>
+  <script>(function(){var P=${jsonForScript(P.map((p) => ({ n: p.n, hero: p.hero, back: p.back, alt: p.alt })))},of=${jsonForScript(x.postcard_of)},r=Math.floor(Math.random()*P.length),q=function(k){return P[(r+k)%P.length]},s=document.currentScript.previousElementSibling,l=of.replace('{n}',q(0).n).replace('{total}',P.length);
+  s.querySelector('[data-hp="0"]').src=q(0).hero;s.querySelector('[data-hp="1"]').src=q(1).back;s.querySelector('[data-hp="2"]').src=q(2).back;
+  var f=s.querySelector('.hp-front');f.setAttribute('data-postal-open',q(0).n);f.setAttribute('aria-label',l+': '+q(0).alt);s.querySelector('[data-hp-n]').textContent=l;})();</script>`;
+}
+
+function postcardsSection(d, lang, tone) {
+  if (!postcardsLive(d)) return "";
+  const x = d.christmas[lang], P = pcData(d, lang);
+  return `
+<section class="pc-sec ${tone}" id="${lang === "pt" ? "postais" : "postcards"}" data-until="${postcardsEnd(d)}">
+  <div class="pc-wrap">
+    <div class="pc-head"><div>
+      <span class="pc-kicker">${bt("a", x.postcards_kicker.toUpperCase(), x.postcards_kicker)}</span>
+      <h2 class="pc-title">${bt("m", x.postcards_title.toUpperCase(), x.postcards_title)}</h2>
+      <p class="pc-text">${esc(x.postcards_text)}</p>
+    </div></div>
+    <ul class="pc-grid">${P.map((p) => `
+      <li><button type="button" class="pc-card" data-postal-open="${p.n}" aria-label="${esc(pcLabel(x, p.n, P.length))}: ${esc(p.alt)}"><img src="${esc(p.thumb)}" alt="" loading="lazy" width="1055" height="1491"></button></li>`).join("")}
+    </ul>
+  </div>
+</section>`;
+}
+
+// One lightbox per page: open a postcard, browse, send (the image itself through
+// the phone's share sheet when possible, else a WhatsApp link to /postal/N/) or save it.
+function postcardsModal(d, lang) {
+  if (!postcardsLive(d)) return "";
+  const x = d.christmas[lang], P = pcData(d, lang);
+  return `
+<dialog class="pc-modal" id="pcModal" aria-label="${esc(x.postcards_kicker)}">
+  <div class="pc-modal-in">
+    <button type="button" class="pc-x" data-pc-close aria-label="${esc(x.close)}">&times;</button>
+    <button type="button" class="pc-nav prev" data-pc-step="-1" aria-label="${lang === "pt" ? "Postal anterior" : "Previous postcard"}">&lsaquo;</button>
+    <button type="button" class="pc-nav next" data-pc-step="1" aria-label="${lang === "pt" ? "Postal seguinte" : "Next postcard"}">&rsaquo;</button>
+    <img class="pc-big" alt="">
+    <p class="pc-n" aria-live="polite"></p>
+    <div class="pc-actions">
+      <button type="button" class="pc-btn" data-pc-share>${ICON_SEND}${esc(x.share)}</button>
+      <a class="pc-btn ghost" data-pc-dl href="#" download>${ICON_SAVE}${esc(x.download)}</a>
+    </div>
+  </div>
+</dialog>
+<script>
+(function(){
+  var P=${jsonForScript(P.map((p) => ({ n: p.n, big: p.big, full: p.full, alt: p.alt, page: p.page })))}, of=${jsonForScript(x.postcard_of)}, text=${jsonForScript(x.share_text)}, O=${jsonForScript(ORIGIN)};
+  var m=document.getElementById('pcModal'); if(!m||!m.showModal) return;
+  var cur=0, files={}, big=m.querySelector('.pc-big'), num=m.querySelector('.pc-n'), dl=m.querySelector('[data-pc-dl]');
+  function hit(a,ch){ if(window.naniHit) naniHit('postal',{a:a,n:P[cur].n,ch:ch||''}); }
+  function link(s){ return O+P[cur].page+'?utm_source='+s+'&utm_medium=postal&utm_campaign=natal'; }
+  function prep(i){ var p=P[i]; if(files[i]||!window.File||!navigator.canShare) return;
+    files[i]='loading'; fetch(p.full).then(function(r){return r.blob()}).then(function(b){ files[i]=new File([b],'nani-postal-'+p.n+'.jpg',{type:'image/jpeg'}); }).catch(function(){ files[i]=null; }); }
+  function show(i){ cur=(i+P.length)%P.length; var p=P[cur]; big.src=p.big; big.alt=p.alt;
+    num.textContent=of.replace('{n}',p.n).replace('{total}',P.length); dl.href=p.full; dl.setAttribute('download','nani-postal-'+p.n+'.jpg'); prep(cur); }
+  document.addEventListener('click',function(e){ var o=e.target.closest&&e.target.closest('[data-postal-open]'); if(!o) return;
+    show(+o.getAttribute('data-postal-open')-1); m.showModal(); hit('open'); });
+  m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('[data-pc-close]')) return m.close();
+    var s=e.target.closest('[data-pc-step]'); if(s) show(cur+(+s.getAttribute('data-pc-step'))); });
+  m.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); });
+  dl.addEventListener('click',function(){ hit('download'); });
+  m.querySelector('[data-pc-share]').addEventListener('click',function(){
+    var f=files[cur], data=f&&f!=='loading'?{files:[f],text:text+' '+link('share')}:null;
+    if(data&&navigator.canShare(data)){ navigator.share(data).then(function(){ hit('share','native'); }).catch(function(){}); return; }
+    hit('share','whatsapp'); window.open('https://wa.me/?text='+encodeURIComponent(text+' '+link('whatsapp')),'_blank','noopener');
+  });
+})();
+</script>`;
+}
+
+export function postalPage(d, lang, n, css) {
+  const x = d.christmas[lang], p = d.christmas.postcards[n - 1], u = URLS[lang], t = T[lang];
+  const fonts = `<meta name="robots" content="noindex, follow">\n<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inconsolata:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">\n`;
+  return `${head({
+    lang, title: x.postcard_page_title, desc: x.postcard_page_text, path: POSTAL_PATH[lang](n),
+    altPath: POSTAL_PATH[lang === "pt" ? "en" : "pt"](n), css, themeColor: "#06332D", extra: fonts, ogImage: src(p.og || p.photo),
+  })}
+<body>
+<main class="pl">
+  <a class="pl-logo" href="${u.home}" aria-label="${esc(t.home)}"><img src="/photos/logo.png" alt="Nani Bistrot"></a>
+  <img class="pl-card" src="${esc(img(p.photo, 900))}" alt="${esc(L(p, "alt", lang))}" width="1055" height="1491">
+  <h1>${esc(x.postcard_page_title)}</h1>
+  <p>${esc(x.postcard_page_text)}</p>
+  <div class="pc-actions">
+    <a class="pc-btn" href="${u.xmas}">${esc(x.banner_cta)} <span aria-hidden="true">&rarr;</span></a>
+    <a class="pc-btn ghost" href="${esc(d.contact.thefork)}" target="_blank" rel="noopener">${t.reserveTable}</a>
+  </div>
+</main>
+</body>
+</html>
+`;
+}
+
+const faqJsonLd = (x) => (x.faq?.length ? ldScript({
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: x.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+}) : "");
 
 // ---------- opening hours: parse the admin-editable lines ----------
 // Supports "Toda a semana · 12:00–16:30 · 18:30–23:00", "Todos os dias …",
@@ -337,7 +466,7 @@ export function homePage(d, lang, css, warn) {
   </div>
 </header>
 
-<section class="hero" id="top">
+<section class="hero${postcardsLive(d) ? " has-postal" : ""}" id="top">
   <div class="hero-bg" aria-hidden="true" style="background-image:url('${esc(img(d.hero.photo, 1800))}')"></div>
   <div class="hero-content">
     <h1 class="hero-title" data-text="${esc(d.site.name)}">${esc(d.site.name)}</h1>
@@ -349,10 +478,11 @@ export function homePage(d, lang, css, warn) {
     </div>
     ${proofLine(d, lang)}
     ${xmasBanner(d, lang, "hero-xmas", "#natal")}
-  </div>
+  </div>${heroPostal(d, lang)}
   <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div></div>
 </section>
 
+${postcardsSection(d, lang, "dark")}
 ${xmasHomeSection(d, lang)}
 <section class="section about" id="about">
   <div class="section-ghost" aria-hidden="true">SOBRE</div>
@@ -474,7 +604,7 @@ function contactAndFooter(d, lang, typewriter) {
     <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a>
   </div>
 </footer>
-
+${postcardsModal(d, lang)}
 <script>
 (function(){
   var h=document.getElementById('siteHeader');
@@ -721,7 +851,7 @@ ${LANG_LINK_SCRIPT}
 export function xmasPage(d, lang, css) {
   const t = T[lang], u = URLS[lang], c = d.contact, x = d.christmas[lang];
   const fork = esc(c.thefork);
-  const fonts = `<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n`;
+  const fonts = `<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inconsolata:wght@500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">\n`;
   const ctas = `<p class="xmas-ctas"><a class="nani-btn" href="${fork}" target="_blank" rel="noopener">${t.reserveTable} <span aria-hidden="true">&rarr;</span></a><a class="nani-btn ghost" href="${esc(waLink(d, x.wa_text))}" target="_blank" rel="noopener">${t.textUs}</a></p>`;
   const card = (m, i) => `
 <article class="xmas-card" id="${esc(m.id)}">
@@ -738,18 +868,20 @@ export function xmasPage(d, lang, css) {
 
   return `${head({
     lang, title: x.meta_title, desc: x.meta_desc, path: u.xmas,
-    altPath: URLS[lang === "pt" ? "en" : "pt"].xmas, css, themeColor: "#0E5751", extra: fonts,
+    altPath: URLS[lang === "pt" ? "en" : "pt"].xmas, css, themeColor: "#0E5751", extra: fonts + faqJsonLd(x) + restaurantJsonLd(d, lang, () => {}),
     ogImage: src(d.christmas[`og_photo_${lang}`]) || "/photos/hero.jpg",
   })}
-<body>
+<body class="xp-theme">
 ${subHeader(d, lang, "xmas", x.title, t.subtitle)}
 
-<nav class="catnav" aria-label="${esc(t.xmasMenus)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${d.christmas.menus.map((m) => `<a href="#${esc(m.id)}">${esc(L(m, "name", lang))}</a>`).join("")}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
+<nav class="catnav" aria-label="${esc(t.xmasMenus)}"><div class="catnav-inner"><a class="catnav-home" href="${u.home}">&larr; ${t.homeShort}</a>${d.christmas.menus.map((m) => `<a href="#${esc(m.id)}">${esc(L(m, "name", lang))}</a>`).join("")}${postcardsLive(d) ? `<a href="#${lang === "pt" ? "postais" : "postcards"}">${lang === "pt" ? "Postais" : "Postcards"}</a>` : ""}${x.faq?.length ? `<a href="#faq">${esc(x.faq_title)}</a>` : ""}<a href="${u.menu}">${t.menu} &rarr;</a></div></nav>
 
+${d.christmas.photo_top ? `
+<figure class="xp-top"><img src="${esc(img(d.christmas.photo_top, 2000))}" alt="${esc(x.top_alt || "")}" fetchpriority="high"><figcaption class="xp-top-text"><h2 class="xmas-title">${bt("m", x.title.toUpperCase(), x.title)}</h2><p class="xmas-when">${bt("a", x.when.toUpperCase(), x.when)}</p></figcaption></figure>` : ""}
 <main class="nani-wrap">
-<section class="xmas-intro">
+<section class="xmas-intro">${d.christmas.photo_top ? "" : `
   <h2 class="xmas-title">${bt("m", x.title.toUpperCase(), x.title)}</h2>
-  <p class="xmas-when">${bt("a", x.when.toUpperCase(), x.when)}</p>
+  <p class="xmas-when">${bt("a", x.when.toUpperCase(), x.when)}</p>`}
   <p class="xmas-lede">${esc(x.lede)}</p>
   <p class="xmas-price"><span class="xp">${bt("m", x.price)}</span><span class="xp-per">${bt("a", x.per.toUpperCase(), x.per)}</span></p>
   ${ctas}
@@ -764,8 +896,20 @@ ${d.christmas.photo_wide ? `
 <ul class="xmas-notes">${(x.notes || []).map((n) => `
   <li>${esc(n)}</li>`).join("")}
 </ul>
-${ctas}
+${d.christmas.photo_band ? "" : ctas}
 </main>
+${d.christmas.photo_band ? `
+<section class="xp-band"><img src="${esc(img(d.christmas.photo_band, 2000))}" alt="${esc(x.band_alt || "")}" loading="lazy"><div class="xp-band-in">
+  <h2>${bt("m", x.band_title.toUpperCase(), x.band_title)}</h2>
+  <p>${esc((d.hours[`lines_${lang}`] || d.hours.lines_pt)[0])} · ${esc(String(d.contact.address).split(",")[0])}</p>
+  ${ctas}
+</div></section>` : ""}
+${postcardsSection(d, lang, "light")}
+${x.faq?.length ? `
+<section class="xp-faq" id="faq"><h2>${bt("m", x.faq_title.toUpperCase(), x.faq_title)}</h2>${x.faq.map((f) => `
+  <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}
+</section>` : ""}
+${postcardsModal(d, lang)}
 ${subFooter(d, lang)}
 <script>
 ${LANG_LINK_SCRIPT}

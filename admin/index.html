@@ -74,6 +74,25 @@
   #toast.show{opacity:1}#toast.ok{background:var(--ok)}#toast.err{background:var(--err)}
   #overlay{position:fixed;inset:0;background:rgba(6,51,45,.6);display:none;align-items:center;justify-content:center;z-index:90;color:#fff;font-weight:600}
   @media (max-width:760px){.g2,.g3,.row{grid-template-columns:1fr}.dish{grid-template-columns:72px 1fr}.actions{grid-column:1/-1;flex-direction:row}.igrid{grid-template-columns:repeat(3,1fr)}}
+  .st-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .st-top select{width:auto}
+  .st-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .st-kpi{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .st-kpi b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
+  .st-kpi span{font-size:12px;color:#6b6b6b}
+  .st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .st-box{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .st-box h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal)}
+  .st-row{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+  .st-bar{position:relative;padding:3px 8px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .st-bar i{position:absolute;inset:0 auto 0 0;background:rgba(14,87,81,.12);z-index:0}
+  .st-bar em{position:relative;font-style:normal}
+  .st-row b{text-align:right;font-variant-numeric:tabular-nums}
+  .st-days{display:flex;align-items:flex-end;gap:2px;height:120px;margin-top:6px}
+  .st-days div{flex:1;background:var(--teal);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}
+  .st-days div:hover{opacity:1}
+  .st-axis{display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:4px}
+  .st-note{font-size:12px;color:#777;margin-top:14px}
 </style>
 </head>
 <body>
@@ -104,6 +123,7 @@
     <button class="tab" data-tab="contact">Contactos &amp; Horário</button>
     <button class="tab" data-tab="ig">Instagram</button>
     <button class="tab" data-tab="hero">Página inicial</button>
+    <button class="tab" data-tab="stats">Estatísticas</button>
   </nav>
 
   <main>
@@ -169,6 +189,16 @@
         <div class="row"><div><label>Ementa — cursivo (PT)</label><input type="text" data-p="menu_cta.cursive_pt"></div><div><label>Menu — cursive (EN)</label><input type="text" data-p="menu_cta.cursive_en"></div></div>
         <div class="row"><div><label>Ementa — texto (PT)</label><textarea rows="3" data-p="menu_cta.text_pt"></textarea></div><div><label>Menu — text (EN)</label><textarea rows="3" data-p="menu_cta.text_en"></textarea></div></div>
       </div></div>
+    </section>
+    <section class="pane" id="pane-stats">
+      <div class="st-top">
+        <label style="margin:0">Período</label>
+        <select id="stDays" onchange="loadStats()"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select>
+        <button class="btn ghost small" onclick="loadStats()">↻ Atualizar</button>
+        <span class="status" id="stStatus"></span>
+      </div>
+      <div id="stOut"></div>
+      <p class="st-note">Estatísticas anónimas do site: sem cookies, sem dados pessoais. Conta visitas, de onde vêm, cliques em reservar (TheFork / telefone / WhatsApp) e os postais de Natal (abertos, enviados, guardados). Os robôs não contam. Contagem a partir de 21 dez 2026.</p>
     </section>
   </main>
 </div>
@@ -336,7 +366,48 @@ async function publish(){
   b.disabled=false;
 }
 // tabs
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+t.dataset.tab));});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t)); document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+t.dataset.tab)); if(t.dataset.tab==='stats'&&!window._stLoaded) loadStats();});
+
+// ---------- Estatísticas (anonymous counters from /api/hit) ----------
+const ST_NAMES={direto:'Direto / app',gbp:'Google — perfil (publicações)',interno:'Dentro do site',google:'Google',instagram:'Instagram',facebook:'Facebook',tripadvisor:'Tripadvisor',thefork:'TheFork',bing:'Bing',chatgpt:'ChatGPT',whatsapp:'WhatsApp',timeout:'Time Out',duckduckgo:'DuckDuckGo','postal:share':'Postal enviado (partilha)','postal:whatsapp':'Postal enviado (WhatsApp)','postal:link':'Link de postal',thefork_r:'TheFork',phone:'Telefone',native:'Partilha do telemóvel',open:'Abertos',share:'Enviados',download:'Guardados'};
+const stEsc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function stSum(days,key){const o={};days.forEach(d=>{const m=d[key];if(m)for(const k in m)o[k]=(o[k]||0)+m[k];});return o;}
+function stList(title,obj,limit,names){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,limit||10);const max=e.length?e[0][1]:1;
+  return `<div class="st-box"><h3>${title}</h3>${e.length?e.map(([k,v])=>`<div class="st-row"><div class="st-bar"><i style="width:${Math.max(3,v/max*100)}%"></i><em>${stEsc((names||ST_NAMES)[k]||k)}</em></div><b>${v}</b></div>`).join(''):'<p class="st-note" style="margin:0">Ainda sem dados.</p>'}</div>`;}
+async function loadStats(){
+  const st=document.getElementById('stStatus'), out=document.getElementById('stOut'), n=document.getElementById('stDays').value;
+  st.textContent='a carregar…';
+  try{
+    const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:PW,days:n})});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+    window._stLoaded=true; const D=j.days, tot=k=>D.reduce((a,d)=>a+(d[k]||0),0);
+    const res=stSum(D,'reserve'), resT=Object.values(res).reduce((a,b)=>a+b,0);
+    const pc={}; ['open','share','download'].forEach(a=>{pc[a]=0;D.forEach(d=>{const m=d.postal&&d.postal[a];if(m)for(const k in m)pc[a]+=m[k];});});
+    const byCard={}; D.forEach(d=>{const m=d.postal&&d.postal.share;if(m)for(const k in m)byCard['Postal '+k]=(byCard['Postal '+k]||0)+m[k];});
+    const src=stSum(D,'src'), back=Object.entries(src).filter(([k])=>k.startsWith('postal:')).reduce((a,[,v])=>a+v,0);
+    const max=Math.max(1,...D.map(d=>d.pv||0));
+    out.innerHTML=`<div class="st-kpis">
+      <div class="st-kpi"><b>${tot('pv')}</b><span>páginas vistas</span></div>
+      <div class="st-kpi"><b>${resT}</b><span>cliques em reservar</span></div>
+      <div class="st-kpi"><b>${pc.open}</b><span>postais abertos</span></div>
+      <div class="st-kpi"><b>${pc.share}</b><span>postais enviados</span></div>
+      <div class="st-kpi"><b>${pc.download}</b><span>postais guardados</span></div>
+      <div class="st-kpi"><b>${back}</b><span>visitas vindas de postais</span></div>
+    </div>
+    <div class="st-box" style="margin-bottom:12px"><h3>Páginas vistas por dia</h3><div class="st-days">${D.map(d=>`<div title="${d.day}: ${d.pv||0}" style="height:${(d.pv||0)/max*100}%"></div>`).join('')}</div><div class="st-axis"><span>${D[0].day}</span><span>${D[D.length-1].day}</span></div></div>
+    <div class="st-grid">
+      ${stList('De onde vêm',src,12)}
+      ${stList('Páginas mais vistas',stSum(D,'pages'),12,{})}
+      ${stList('Reservar — onde clicam',res,5,{thefork:'TheFork',phone:'Telefone',whatsapp:'WhatsApp'})}
+      ${stList('Postais mais enviados',byCard,9,{})}
+      ${stList('Como enviam postais',stSum(D,'postal_ch'),4)}
+      ${stList('Dispositivo',stSum(D,'dev'),3,{})}
+      ${stList('Idioma da página',stSum(D,'lang'),2,{})}
+      ${stList('Países',stSum(D,'country'),10,{})}
+    </div>`;
+    st.textContent='atualizado '+new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){ st.textContent='erro: '+e.message; }
+}
 window.addEventListener('beforeunload',e=>{ if(dirty){e.preventDefault(); e.returnValue='';} });
 // auto-login if session has pw
 (async()=>{ const s=sessionStorage.getItem('nani_admin_pw'); if(s){ $('#pw').value=s; login(new Event('submit')); } })();

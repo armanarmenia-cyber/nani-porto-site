@@ -40,6 +40,11 @@ def strings(site):
             out.add(("m", (m.get(f"name_{lang}") or m["name_pt"]).upper()))
         for k in ("when", "tag", "included_label", "per"):
             out.add(("a", c[k].upper()))
+        for k in ("band_title", "postcards_title", "faq_title"):
+            if c.get(k):
+                out.add(("m", c[k].upper()))
+        if c.get("postcards_kicker"):
+            out.add(("a", c["postcards_kicker"].upper()))
     return out
 
 
@@ -54,7 +59,9 @@ def outline(path, items):
     res = {}
     for key, text in items:
         buf = hb.Buffer()
-        buf.add_str(text)
+        # Maltiner joins "HE" into one ligature that, after an L, reads like "LIE"
+        # ("GUARDAMOS-LHE"): a zero-width non-joiner keeps H and E apart there.
+        buf.add_str(text.replace("LHE", "LH\u200cE"))
         buf.guess_segment_properties()
         hb.shape(font, buf, {"kern": True, "liga": True})
         track = round(TRACK[key] * upm)
@@ -63,6 +70,8 @@ def outline(path, items):
         n = len(buf.glyph_infos)
         for i, (info, pos) in enumerate(zip(buf.glyph_infos, buf.glyph_positions)):
             name = order[info.codepoint]
+            if pos.x_advance == 0 and name == "space":
+                continue  # the hidden zero-width non-joiner
             tp = TransformPen(RoundingPen(pen), (1, 0, 0, -1, x + pos.x_offset, -pos.y_offset))
             gs[name].draw(tp)
             x += pos.x_advance + (track if i < n - 1 else 0)

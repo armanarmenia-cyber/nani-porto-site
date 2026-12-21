@@ -1,0 +1,9 @@
+{
+  "name": "nani-porto-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site for Nani Bistrot. The build itself has no dependencies; @netlify/blobs is used only by the statistics functions.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}

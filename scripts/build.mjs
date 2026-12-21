@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { homePage, menuPage, winePage, xmasPage, ORIGIN } from "../src/pages.mjs";
+import { homePage, menuPage, winePage, xmasPage, postalPage, ORIGIN } from "../src/pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -27,9 +27,10 @@ site.menu.sections = site.menu.sections
   .map((s) => ({ ...s, dishes: (s.dishes || []).filter((x) => !x.hidden) }))
   .filter((s) => s.dishes.length);
 
+const postaisCss = fs.readFileSync(path.join(ROOT, "src/css/postais.css"), "utf8");
 const css = {
-  home: fs.readFileSync(path.join(ROOT, "src/css/home.css"), "utf8"),
-  menu: fs.readFileSync(path.join(ROOT, "src/css/menu.css"), "utf8"),
+  home: fs.readFileSync(path.join(ROOT, "src/css/home.css"), "utf8") + postaisCss,
+  menu: fs.readFileSync(path.join(ROOT, "src/css/menu.css"), "utf8") + postaisCss,
 };
 
 // ---------- output ----------
@@ -51,6 +52,11 @@ const hasXmas = site.christmas?.menus?.length > 0;
 if (hasXmas) {
   pages["natal/index.html"] = xmasPage(site, "pt", css.menu);
   pages["en/christmas/index.html"] = xmasPage(site, "en", css.menu);
+  // One small page per postcard (its link preview is the postcard), not in the sitemap.
+  (site.christmas.postcards || []).forEach((_, i) => {
+    pages[`postal/${i + 1}/index.html`] = postalPage(site, "pt", i + 1, css.menu);
+    pages[`en/postcard/${i + 1}/index.html`] = postalPage(site, "en", i + 1, css.menu);
+  });
 }
 for (const [rel, html] of Object.entries(pages)) write(rel, html);
 

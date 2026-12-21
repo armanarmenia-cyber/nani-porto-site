@@ -917,15 +917,52 @@
         "Mesa para três ou cinco? A pessoa extra recebe meio menu: 2 khinkali, um prato do menu à escolha, gata e um copo de vinho, também a 36 €.",
         "Avise-nos de alergias antes de fazer o pedido."
       ],
-      "meta_title": "Almoço e jantar de Natal no Porto · 24 e 25 de dezembro | Nani Bistrot",
-      "meta_desc": "Natal no Nani Bistrot: três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. 24 e 25 de dezembro, ao almoço e ao jantar, na Rua da Torrinha, Porto.",
+      "meta_title": "Almoço e jantar de Natal no Porto · aberto 24 e 25 dez | Nani Bistrot",
+      "meta_desc": "Aberto no Natal: o Nani Bistrot serve almoço e jantar a 24 e 25 de dezembro. Três menus arménio-georgianos para partilhar a dois, 36 € por pessoa com água e vinho. Rua da Torrinha, Porto.",
       "banner": "24 e 25 de dezembro, almoço e jantar: só menus de Natal · 36 € por pessoa",
       "banner_cta": "Ver menus de Natal",
       "kicker": "natal",
       "when_long": "24 e 25 de dezembro, ao almoço e ao jantar",
       "wa_text": "Olá! Gostaria de reservar uma mesa para o Natal.",
       "more": "Ver os menus em detalhe",
-      "photo_alt": "Mesa de Natal no Nani: khinkali, khachapuri, lahmajo, frango grelhado e vinho tinto"
+      "photo_alt": "Mesa de Natal no Nani: khinkali, khachapuri, lahmajo, frango grelhado e vinho tinto",
+      "top_alt": "Pintura: janela iluminada de uma casa do Porto com neve, pessoas a brindar",
+      "band_alt": "Pintura: sala de restaurante com luzes, tapete arménio e neve na janela",
+      "band_title": "Guardamos-lhe a mesa",
+      "postcards_kicker": "Postais de Natal do Nani",
+      "postcards_title": "Envie um postal a quem gosta",
+      "postcards_text": "Nove postais pintados à mão para o Nani. Escolha um e envie por WhatsApp ou guarde a imagem para as stories.",
+      "postcard_of": "Postal {n} de {total}",
+      "postcard_note": "um postal novo a cada visita",
+      "share": "Enviar postal",
+      "download": "Guardar imagem",
+      "close": "Fechar",
+      "share_text": "Boas Festas! Um postal de Natal do Nani Bistrot, no Porto.",
+      "postcard_page_title": "Um postal de Natal do Nani Bistrot",
+      "postcard_page_text": "Alguém lhe enviou um postal pintado à mão para o Nani. Boas Festas!",
+      "faq_title": "Perguntas frequentes",
+      "faq": [
+        {
+          "q": "O Nani está aberto no Natal?",
+          "a": "Sim. A 24 e 25 de dezembro estamos abertos ao almoço (12:00–16:30) e ao jantar (18:30–23:00), só com os menus de Natal."
+        },
+        {
+          "q": "Quanto custa o menu de Natal?",
+          "a": "36 € por pessoa. Cada menu é para duas pessoas e inclui uma garrafa de água e dois copos de vinho."
+        },
+        {
+          "q": "Há menu vegetariano no Natal?",
+          "a": "Sim: legumes salteados, lobio, khinkali de cogumelos, khachapuri com estragão e gata."
+        },
+        {
+          "q": "É preciso reservar?",
+          "a": "Recomendamos. Pode reservar online pelo TheFork, por telefone ou por WhatsApp."
+        },
+        {
+          "q": "Estão abertos na passagem de ano?",
+          "a": "A 31 de dezembro e a 1 de janeiro estamos fechados. A 2 de janeiro abrimos ao jantar."
+        }
+      ]
     },
     "en": {
       "title": "Christmas at Nani",
@@ -941,15 +978,52 @@
         "Table for three or five? The extra guest gets half a menu: 2 khinkali, one dish from the menu, gata and a glass of wine, also €36.",
         "Tell us about any allergies before you order."
       ],
-      "meta_title": "Christmas Lunch & Dinner in Porto · 24 & 25 December | Nani Bistrot",
-      "meta_desc": "Christmas at Nani Bistrot: three Armenian-Georgian menus for two to share, €36 per person with water and wine. 24 & 25 December, lunch and dinner, Rua da Torrinha, Porto.",
+      "meta_title": "Christmas lunch & dinner in Porto · open 24 & 25 Dec | Nani Bistrot",
+      "meta_desc": "Open on Christmas: Nani Bistrot serves lunch and dinner on 24 & 25 December. Three Armenian-Georgian menus for two to share, €36 per person with water and wine. Rua da Torrinha, Porto.",
       "banner": "24 & 25 December, lunch & dinner: Christmas menus only · €36 per person",
       "banner_cta": "See the Christmas menus",
       "kicker": "christmas",
       "when_long": "24 & 25 December, lunch and dinner",
       "wa_text": "Hello, I'd like to book a table for Christmas.",
       "more": "See the menus in detail",
-      "photo_alt": "Christmas table at Nani: khinkali, khachapuri, lahmajo, grilled chicken and red wine"
+      "photo_alt": "Christmas table at Nani: khinkali, khachapuri, lahmajo, grilled chicken and red wine",
+      "top_alt": "Painting: a lit window of a snowy Porto house, people raising a toast",
+      "band_alt": "Painting: a restaurant room with lights, an Armenian rug and snow outside",
+      "band_title": "We'll keep a table for you",
+      "postcards_kicker": "Nani's Christmas postcards",
+      "postcards_title": "Send a postcard to someone you love",
+      "postcards_text": "Nine postcards hand-painted for Nani. Pick one and send it on WhatsApp, or save the image for your stories.",
+      "postcard_of": "Postcard {n} of {total}",
+      "postcard_note": "a new postcard every visit",
+      "share": "Send postcard",
+      "download": "Save image",
+      "close": "Close",
+      "share_text": "Happy holidays! A Christmas postcard from Nani Bistrot in Porto.",
+      "postcard_page_title": "A Christmas postcard from Nani Bistrot",
+      "postcard_page_text": "Someone sent you a postcard hand-painted for Nani. Happy holidays!",
+      "faq_title": "Questions",
+      "faq": [
+        {
+          "q": "Is Nani open on Christmas?",
+          "a": "Yes. On 24 and 25 December we are open for lunch (12:00–16:30) and dinner (18:30–23:00), serving the Christmas menus only."
+        },
+        {
+          "q": "How much is the Christmas menu?",
+          "a": "€36 per person. Each menu is for two people and includes a bottle of water and two glasses of wine."
+        },
+        {
+          "q": "Is there a vegetarian Christmas menu?",
+          "a": "Yes: sautéed vegetables, lobio, mushroom khinkali, khachapuri with tarragon and gata."
+        },
+        {
+          "q": "Do I need to book?",
+          "a": "We recommend it. Book online on TheFork, by phone or on WhatsApp."
+        },
+        {
+          "q": "Are you open on New Year's Eve?",
+          "a": "We are closed on 31 December and 1 January. On 2 January we open for dinner."
+        }
+      ]
     },
     "menus": [
       {
@@ -1068,7 +1142,66 @@
         ]
       }
     ],
-    "photo_wide": "photos/natal-mesa.jpg"
+    "photo_wide": "photos/natal-mesa.jpg",
+    "postcards_until": "2027-01-06",
+    "photo_top": "photos/postais/natal-topo.jpg",
+    "photo_band": "photos/postais/natal-mesa-pintura.jpg",
+    "postcards": [
+      {
+        "photo": "photos/postais/postal-1.jpg",
+        "og": "photos/postais/og-postal-1.jpg",
+        "alt_pt": "Casal num bistrô ao pé da janela, com neve lá fora",
+        "alt_en": "A couple in a bistro by a snowy window"
+      },
+      {
+        "photo": "photos/postais/postal-2.jpg",
+        "og": "photos/postais/og-postal-2.jpg",
+        "alt_pt": "Duas crianças à janela a ver a cidade com neve",
+        "alt_en": "Two children at a window looking out at the snowy city"
+      },
+      {
+        "photo": "photos/postais/postal-3.jpg",
+        "og": "photos/postais/og-postal-3.jpg",
+        "alt_pt": "Janela iluminada de uma casa de azulejos, com pessoas a brindar",
+        "alt_en": "A lit window in a tiled house, people raising a toast"
+      },
+      {
+        "photo": "photos/postais/postal-4.jpg",
+        "og": "photos/postais/og-postal-4.jpg",
+        "alt_pt": "Avó e neta a fazer khinkali na cozinha",
+        "alt_en": "A grandmother and granddaughter making khinkali"
+      },
+      {
+        "photo": "photos/postais/postal-5.jpg",
+        "og": "photos/postais/og-postal-5.jpg",
+        "alt_pt": "Sala de restaurante com luzes, tapete arménio e neve na janela",
+        "alt_en": "A restaurant room with lights, an Armenian rug and snow outside"
+      },
+      {
+        "photo": "photos/postais/postal-6.jpg",
+        "og": "photos/postais/og-postal-6.jpg",
+        "alt_pt": "Família à mesa de Natal, a brindar",
+        "alt_en": "A family at the Christmas table, raising a glass"
+      },
+      {
+        "photo": "photos/postais/postal-7.jpg",
+        "og": "photos/postais/og-postal-7.jpg",
+        "alt_pt": "Menina corre para a avó numa rua do Porto com neve",
+        "alt_en": "A girl runs to her grandmother on a snowy Porto street"
+      },
+      {
+        "photo": "photos/postais/postal-8.jpg",
+        "og": "photos/postais/og-postal-8.jpg",
+        "alt_pt": "Crianças à montra de uma padaria com neve",
+        "alt_en": "Children at a snowy bakery window"
+      },
+      {
+        "photo": "photos/postais/postal-9.jpg",
+        "og": "photos/postais/og-postal-9.jpg",
+        "alt_pt": "Avó lê uma carta junto a uma caixa de presentes da Arménia",
+        "alt_en": "A grandmother reads a letter beside a parcel from Armenia"
+      }
+    ]
   },
   "proof": {
     "google": {
