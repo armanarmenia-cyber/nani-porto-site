@@ -22,8 +22,7 @@
   .pc-sec.light .pc-card img{border-color:#fff; box-shadow:0 8px 20px rgba(31,42,39,.18)}
   .pc-grid li:nth-child(odd) .pc-card{transform:rotate(-1.5deg)}
   .pc-grid li:nth-child(even) .pc-card{transform:rotate(1.5deg)}
-  .pc-card:hover, .pc-card:focus-visible{transform:rotate(0) translateY(-6px) !important}
-  .pc-card:focus-visible{outline:2px solid var(--coral); outline-offset:6px}
+    .pc-card:focus-visible{outline:2px solid var(--coral); outline-offset:6px}
   @media (max-width:1000px){ .pc-grid{grid-template-columns:repeat(5, minmax(0, 1fr))} }
   @media (max-width:640px){
     .pc-sec{padding:64px 0 72px}
@@ -132,3 +131,45 @@
 /* width/height attributes are only for layout reservation: keep the real ratio */
 .pc-card img, .pl-card, .pc-big{height:auto}
 @media (max-width:640px){.hp-cap{font-size:10px; letter-spacing:.12em; padding:0 18px}}
+
+/* twine with wooden pegs: the postcards hang on a string */
+.pc-sec.dark{--rope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q50 19 100 3' fill='none' stroke='%23CDB28A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 3 Q50 19 100 3' fill='none' stroke='%237A5C3A' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E"); --rope-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q55 17 100 3' fill='none' stroke='%23CDB28A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 0 Q55 17 100 3' fill='none' stroke='%237A5C3A' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E"); --rope-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q45 17 100 0' fill='none' stroke='%23CDB28A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 3 Q45 17 100 0' fill='none' stroke='%237A5C3A' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E")}
+.pc-sec.light{--rope:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q50 19 100 3' fill='none' stroke='%23B0916A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 3 Q50 19 100 3' fill='none' stroke='%236E5234' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E"); --rope-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q55 17 100 3' fill='none' stroke='%23B0916A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 0 Q55 17 100 3' fill='none' stroke='%236E5234' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E"); --rope-r:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q45 17 100 0' fill='none' stroke='%23B0916A' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linecap='round'/%3E%3Cpath d='M0 3 Q45 17 100 0' fill='none' stroke='%236E5234' stroke-width='2' stroke-dasharray='1 3' vector-effect='non-scaling-stroke' opacity='.7'/%3E%3C/svg%3E")}
+.pc-grid{--gap:16px; gap:28px var(--gap); padding-top:18px}
+.pc-grid li{position:relative; padding-top:4px}
+.pc-grid li::before, .pc-grid li:first-child::after, .pc-grid li:last-child::after{content:""; position:absolute; top:0; height:24px; background:var(--rope) 0 0/100% 100% no-repeat; pointer-events:none}
+.pc-grid li::before{left:50%; width:calc(100% + var(--gap))}
+.pc-grid li:last-child::before{display:none}
+.pc-grid li:first-child::after{right:50%; width:calc(50% + 40px); background-image:var(--rope-l)}
+.pc-grid li:last-child::after{left:50%; width:calc(50% + 40px); background-image:var(--rope-r)}
+.pc-card{position:relative; z-index:1}
+.pc-card::before{content:""; position:absolute; z-index:2; top:-13px; left:50%; width:9px; height:25px; margin-left:-4.5px; border-radius:2px;
+  background:linear-gradient(90deg,#A97F4E,#DDB988 45%,#B88C59); box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.pc-card::after{content:""; position:absolute; z-index:3; top:-4px; left:50%; width:13px; height:3px; margin-left:-6.5px; border-radius:2px; background:#8B8478}
+.pc-grid li:nth-child(n) .pc-card:hover, .pc-grid li:nth-child(n) .pc-card:focus-visible{transform:rotate(0)}
+@media (max-width:1000px){
+  .pc-grid li:nth-child(5n)::before{display:none}
+}
+@media (max-width:640px){
+  .pc-grid{--gap:14px; padding-top:22px}
+  .pc-grid li:nth-child(5n)::before{display:block}
+  .pc-grid li:last-child::before{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pc-card{transform-origin:50% 0}
+  .pc-card:hover{animation:pc-swing 1.4s ease-in-out}
+  @keyframes pc-swing{0%{transform:rotate(0)}30%{transform:rotate(2.2deg)}60%{transform:rotate(-1.2deg)}100%{transform:rotate(0)}}
+}
+
+/* wide screens: one garland across all nine (see pcRope in pages.mjs) */
+.pc-line{position:relative}
+.pc-rope{display:none; position:absolute; left:0; top:0; width:100%; height:60px; overflow:visible; pointer-events:none}
+.pc-rope path{fill:none; stroke:currentColor; stroke-width:2; vector-effect:non-scaling-stroke; stroke-linecap:round}
+.pc-rope path.tw{stroke:rgba(60,40,20,.55); stroke-dasharray:1 3}
+.pc-sec.dark .pc-rope{color:#CDB28A}
+.pc-sec.light .pc-rope{color:#B0916A}
+@media (min-width:1001px){
+  .pc-rope{display:block}
+  .pc-grid li::before, .pc-grid li:first-child::after, .pc-grid li:last-child::after{display:none}
+  .pc-grid li:nth-child(1){padding-top:13px}.pc-grid li:nth-child(2){padding-top:21px}.pc-grid li:nth-child(3){padding-top:26px}.pc-grid li:nth-child(4){padding-top:29px}.pc-grid li:nth-child(5){padding-top:30px}.pc-grid li:nth-child(6){padding-top:29px}.pc-grid li:nth-child(7){padding-top:26px}.pc-grid li:nth-child(8){padding-top:21px}.pc-grid li:nth-child(9){padding-top:13px}
+}

@@ -263,19 +263,32 @@ const ICON_SAVE = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" strok
 function heroPostal(d, lang) {
   if (!postcardsLive(d)) return "";
   const x = d.christmas[lang], P = pcData(d, lang);
-  // The front card is picked at random in the browser (a new one on every visit).
+  // The first postcard (the red one) is in front; the next two peek out behind it.
   return `
   <div class="hero-postal" data-until="${postcardsEnd(d)}">
     <div class="hp-stack">
-      <img class="hp-b1" data-hp="1" alt="" width="1055" height="1491">
-      <img class="hp-b2" data-hp="2" alt="" width="1055" height="1491">
-      <button type="button" class="hp-front" data-postal-open="1" aria-label="${esc(pcLabel(x, 1, P.length))}"><img data-hp="0" alt="" width="1055" height="1491"></button>
+      <img class="hp-b1" src="${esc(P[1].back)}" alt="" width="1055" height="1491">
+      <img class="hp-b2" src="${esc(P[2].back)}" alt="" width="1055" height="1491">
+      <button type="button" class="hp-front" data-postal-open="1" aria-label="${esc(pcLabel(x, 1, P.length))}: ${esc(P[0].alt)}"><img src="${esc(P[0].hero)}" alt="" width="1055" height="1491" fetchpriority="high"></button>
     </div>
-    <p class="hp-cap"><span data-hp-n>${esc(pcLabel(x, 1, P.length))}</span> · ${esc(x.postcard_note)}</p>
-  </div>
-  <script>(function(){var P=${jsonForScript(P.map((p) => ({ n: p.n, hero: p.hero, back: p.back, alt: p.alt })))},of=${jsonForScript(x.postcard_of)},r=Math.floor(Math.random()*P.length),q=function(k){return P[(r+k)%P.length]},s=document.currentScript.previousElementSibling,l=of.replace('{n}',q(0).n).replace('{total}',P.length);
-  s.querySelector('[data-hp="0"]').src=q(0).hero;s.querySelector('[data-hp="1"]').src=q(1).back;s.querySelector('[data-hp="2"]').src=q(2).back;
-  var f=s.querySelector('.hp-front');f.setAttribute('data-postal-open',q(0).n);f.setAttribute('aria-label',l+': '+q(0).alt);s.querySelector('[data-hp-n]').textContent=l;})();</script>`;
+    <p class="hp-cap">${esc(pcLabel(x, 1, P.length))} · ${esc(x.postcard_note)}</p>
+  </div>`;
+}
+
+// The twine of the postcard garland on wide screens: it sags towards the middle and
+// a little between pegs. Peg i sits at the top centre of card i; PC_SAG(i) is how
+// far that card hangs below the ends (the same numbers are in postais.css).
+const PC_SAG = (i, n) => { const c = (n - 1) / 2; return Math.round(26 * (1 - ((i - c) / (c + 1)) ** 2)); };
+function pcRope(n) {
+  const W = 900, top = 20, pts = [[-10, 0]];
+  for (let i = 0; i < n; i++) pts.push([((i + 0.5) / n) * W, top + PC_SAG(i, n)]);
+  pts.push([W + 10, 0]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${((x0 + x1) / 2).toFixed(1)} ${((y0 + y1) / 2 + 7).toFixed(1)} ${x1.toFixed(1)} ${y1}`;
+  }
+  return `<svg class="pc-rope" aria-hidden="true" viewBox="0 0 ${W} 60" preserveAspectRatio="none"><path d="${d}"/><path class="tw" d="${d}"/></svg>`;
 }
 
 function postcardsSection(d, lang, tone) {
@@ -289,9 +302,10 @@ function postcardsSection(d, lang, tone) {
       <h2 class="pc-title">${bt("m", x.postcards_title.toUpperCase(), x.postcards_title)}</h2>
       <p class="pc-text">${esc(x.postcards_text)}</p>
     </div></div>
+    <div class="pc-line">${pcRope(P.length)}
     <ul class="pc-grid">${P.map((p) => `
       <li><button type="button" class="pc-card" data-postal-open="${p.n}" aria-label="${esc(pcLabel(x, p.n, P.length))}: ${esc(p.alt)}"><img src="${esc(p.thumb)}" alt="" loading="lazy" width="1055" height="1491"></button></li>`).join("")}
-    </ul>
+    </ul></div>
   </div>
 </section>`;
 }

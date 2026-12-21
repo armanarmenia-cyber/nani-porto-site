@@ -933,7 +933,7 @@
       "postcards_title": "Envie um postal a quem gosta",
       "postcards_text": "Nove postais pintados à mão para o Nani. Escolha um e envie por WhatsApp ou guarde a imagem para as stories.",
       "postcard_of": "Postal {n} de {total}",
-      "postcard_note": "um postal novo a cada visita",
+      "postcard_note": "toque para ver os nove",
       "share": "Enviar postal",
       "download": "Guardar imagem",
       "close": "Fechar",
@@ -994,7 +994,7 @@
       "postcards_title": "Send a postcard to someone you love",
       "postcards_text": "Nine postcards hand-painted for Nani. Pick one and send it on WhatsApp, or save the image for your stories.",
       "postcard_of": "Postcard {n} of {total}",
-      "postcard_note": "a new postcard every visit",
+      "postcard_note": "tap to see all nine",
       "share": "Send postcard",
       "download": "Save image",
       "close": "Close",
@@ -1148,56 +1148,56 @@
     "photo_band": "photos/postais/natal-mesa-pintura.jpg",
     "postcards": [
       {
-        "photo": "photos/postais/postal-1.jpg",
-        "og": "photos/postais/og-postal-1.jpg",
-        "alt_pt": "Casal num bistrô ao pé da janela, com neve lá fora",
-        "alt_en": "A couple in a bistro by a snowy window"
-      },
-      {
-        "photo": "photos/postais/postal-2.jpg",
-        "og": "photos/postais/og-postal-2.jpg",
-        "alt_pt": "Duas crianças à janela a ver a cidade com neve",
-        "alt_en": "Two children at a window looking out at the snowy city"
-      },
-      {
-        "photo": "photos/postais/postal-3.jpg",
-        "og": "photos/postais/og-postal-3.jpg",
-        "alt_pt": "Janela iluminada de uma casa de azulejos, com pessoas a brindar",
-        "alt_en": "A lit window in a tiled house, people raising a toast"
-      },
-      {
-        "photo": "photos/postais/postal-4.jpg",
-        "og": "photos/postais/og-postal-4.jpg",
-        "alt_pt": "Avó e neta a fazer khinkali na cozinha",
-        "alt_en": "A grandmother and granddaughter making khinkali"
-      },
-      {
-        "photo": "photos/postais/postal-5.jpg",
-        "og": "photos/postais/og-postal-5.jpg",
-        "alt_pt": "Sala de restaurante com luzes, tapete arménio e neve na janela",
-        "alt_en": "A restaurant room with lights, an Armenian rug and snow outside"
-      },
-      {
-        "photo": "photos/postais/postal-6.jpg",
-        "og": "photos/postais/og-postal-6.jpg",
+        "photo": "photos/postais/postal-6-2026.jpg",
+        "og": "photos/postais/og-postal-6-2026.jpg",
         "alt_pt": "Família à mesa de Natal, a brindar",
         "alt_en": "A family at the Christmas table, raising a glass"
       },
       {
-        "photo": "photos/postais/postal-7.jpg",
-        "og": "photos/postais/og-postal-7.jpg",
+        "photo": "photos/postais/postal-1-2026.jpg",
+        "og": "photos/postais/og-postal-1-2026.jpg",
+        "alt_pt": "Casal num bistrô ao pé da janela, com neve lá fora",
+        "alt_en": "A couple in a bistro by a snowy window"
+      },
+      {
+        "photo": "photos/postais/postal-2-2026.jpg",
+        "og": "photos/postais/og-postal-2-2026.jpg",
+        "alt_pt": "Duas crianças à janela a ver a cidade com neve",
+        "alt_en": "Two children at a window looking out at the snowy city"
+      },
+      {
+        "photo": "photos/postais/postal-3-2026.jpg",
+        "og": "photos/postais/og-postal-3-2026.jpg",
+        "alt_pt": "Janela iluminada de uma casa de azulejos, com pessoas a brindar",
+        "alt_en": "A lit window in a tiled house, people raising a toast"
+      },
+      {
+        "photo": "photos/postais/postal-4-2026.jpg",
+        "og": "photos/postais/og-postal-4-2026.jpg",
+        "alt_pt": "Avó e neta a fazer khinkali na cozinha",
+        "alt_en": "A grandmother and granddaughter making khinkali"
+      },
+      {
+        "photo": "photos/postais/postal-5-2026.jpg",
+        "og": "photos/postais/og-postal-5-2026.jpg",
+        "alt_pt": "Sala de restaurante com luzes, tapete arménio e neve na janela",
+        "alt_en": "A restaurant room with lights, an Armenian rug and snow outside"
+      },
+      {
+        "photo": "photos/postais/postal-7-2026.jpg",
+        "og": "photos/postais/og-postal-7-2026.jpg",
         "alt_pt": "Menina corre para a avó numa rua do Porto com neve",
         "alt_en": "A girl runs to her grandmother on a snowy Porto street"
       },
       {
-        "photo": "photos/postais/postal-8.jpg",
-        "og": "photos/postais/og-postal-8.jpg",
+        "photo": "photos/postais/postal-8-2026.jpg",
+        "og": "photos/postais/og-postal-8-2026.jpg",
         "alt_pt": "Crianças à montra de uma padaria com neve",
         "alt_en": "Children at a snowy bakery window"
       },
       {
-        "photo": "photos/postais/postal-9.jpg",
-        "og": "photos/postais/og-postal-9.jpg",
+        "photo": "photos/postais/postal-9-2026.jpg",
+        "og": "photos/postais/og-postal-9-2026.jpg",
         "alt_pt": "Avó lê uma carta junto a uma caixa de presentes da Arménia",
         "alt_en": "A grandmother reads a letter beside a parcel from Armenia"
       }
